@@ -1,19 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { pageMeta } from '@/lib/seo';
 import { BackToTop, Footer, Nav } from '../_components/shared';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy – Shenzhen SEO Conference 2026',
+export const metadata: Metadata = pageMeta({
+  path: '/privacy-policy',
+  title: 'Privacy Policy | Shenzhen SEO Conference 2027',
   description:
     'How the Shenzhen SEO Conference collects, uses, and safeguards your personal information when you visit our website, buy a ticket, or attend the event.',
-  openGraph: {
-    title: 'Privacy Policy – Shenzhen SEO Conference 2026',
-    description:
-      'How the Shenzhen SEO Conference collects, uses, and safeguards your personal information.',
-    type: 'website',
-  },
-};
+});
 
 const body = {
   color: '#F9F9F9',
@@ -95,7 +91,7 @@ export default function PrivacyPolicyPage() {
               fontWeight: 500,
             }}
           >
-            Last Updated: June 28, 2026
+            Last Updated: December 27, 2026
           </p>
         </div>
       </section>
@@ -164,6 +160,8 @@ export default function PrivacyPolicyPage() {
               <Bullets
                 items={[
                   'Payment processors (e.g., Stripe, PayPal, WeChat Pay) to handle transactions.',
+                  'Our ticket platform (Luma), which handles ticket sales and registration details.',
+                  'Our event app provider (EventMobi), which receives the attendee details needed to run the conference app.',
                   'Venue and catering partners (only sharing anonymized dietary or accessibility data).',
                   <>
                     <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>Sponsor Sharing:</strong> If

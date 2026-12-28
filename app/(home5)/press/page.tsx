@@ -3,7 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ArrowUpRight, BackToTop, Footer, LinkedInIcon, Nav } from '../_components/shared';
+import { EVENT } from '@/lib/event-2027';
+import { ArrowUpRight, BackToTop, Footer, LinkedInIcon, Nav, PAST_EVENTS } from '../_components/shared';
 
 /* ────────────────────────────────── HERO ─────────────────────────────────── */
 
@@ -127,10 +128,9 @@ function AboutEvent() {
                   and is vetted for having shipped real SEO work.
                 </p>
                 <p>
-                  The 2026 edition features five days of intensive knowledge sharing and networking
-                  – starting with city tours and SEO masterminds, moving into two full days of
-                  conference talks, and concluding with a full day of VIP networking. More than a
-                  standard business conference, it is a blended experience designed for global
+                  The 2027 edition runs for six days, from a free side event, city tours, workshops
+                  and masterminds to two days of main stage talks and a VIP networking day. More than
+                  a standard business conference, it is a blended experience designed for global
                   brands and entrepreneurs serious about organic growth.
                 </p>
               </div>
@@ -189,13 +189,16 @@ function FactCell({ label, value }: { label: string; value: React.ReactNode }) {
 function QuickFacts() {
   const cells: { kind: 'logo' | 'fact'; label?: string; value?: React.ReactNode }[] = [
     { kind: 'logo' },
-    { kind: 'fact', label: 'Event Name', value: 'Shenzhen SEO Conference 2026' },
-    { kind: 'fact', label: 'Dates', value: 'September 14–18, 2026' },
+    { kind: 'fact', label: 'Event Name', value: EVENT.name },
+    { kind: 'fact', label: 'Dates', value: EVENT.dates },
     {
       kind: 'fact',
       label: 'Location',
       value: (
         <span style={{ fontSize: 13 }}>
+          Side event{' '}
+          <span style={{ fontSize: 11, fontWeight: 500, opacity: 0.6 }}>(Day 0)</span>: to be announced
+          <br />
           The St. Regis Shenzhen{' '}
           <span style={{ fontSize: 11, fontWeight: 500, opacity: 0.6 }}>(Day 1-4)</span>
           <br />
@@ -204,10 +207,22 @@ function QuickFacts() {
         </span>
       ),
     },
-    { kind: 'fact', label: 'Expected Attendance', value: '500+ global attendees' },
-    { kind: 'fact', label: 'Speakers', value: '50+ industry leaders' },
-    { kind: 'fact', label: 'Countries Represented', value: '30+' },
-    { kind: 'fact', label: 'Founded', value: '2025' },
+    { kind: 'fact', label: 'Expected in 2027', value: 'About 500 people' },
+    { kind: 'fact', label: 'In 2026', value: '481 attendees, 49 countries, 53 speakers' },
+    { kind: 'fact', label: 'History', value: 'First event in 2019, relaunched in 2025' },
+    {
+      kind: 'fact',
+      label: 'Past events',
+      value: (
+        <span className="flex gap-5">
+          {PAST_EVENTS.map((e) => (
+            <Link key={e.href} href={e.href} className="underline underline-offset-4 hover:text-[#EB3030]">
+              {e.label}
+            </Link>
+          ))}
+        </span>
+      ),
+    },
   ];
 
   return (
@@ -514,7 +529,8 @@ function Founder() {
                   in Shenzhen. Following a global pause, the conference returned in 2025 with a major
                   shift in scale: four days, 500 attendees, and a full English track. With 35% flying
                   in internationally, his vision was validated as Western and East Asian SEO
-                  entrepreneurs sat side-by-side to build real, cross-border partnerships.
+                  entrepreneurs sat side-by-side to build real, cross-border partnerships. In 2026, 481 people from 49
+                  countries attended.
                 </p>
                 <p>
                   Beyond the conference, JP runs SEO Connector, a service matching Chinese companies
@@ -826,17 +842,22 @@ type Photo = {
 
 const KEY_PHOTOS: Photo[] = [
   { title: 'Founder Headshot', img: '/assets/press-founder-headshot.webp' },
-  { title: 'City Tour (Visit DJI)', img: '/assets/press-city-dji.webp' },
-  { title: 'City Tour (Splendid China)', img: '/assets/press-city-splendid-china.webp' },
-  { title: 'City Tour (Lianhuashan Park)', img: '/assets/press-city-lianhuashan.webp' },
-  { title: 'Main Stage Talk (Gary Illyes)', img: '/assets/press-gary-illyes.webp' },
-  { title: 'Main Stage Talk (Aleyda Solis)', img: '/assets/press-aleyda-solis.webp' },
-  { title: 'Main Stage Panel', img: '/assets/press-main-panel.webp' },
-  { title: 'VIP Networking (Roundtable)', img: '/assets/press-vip-roundtable.webp' },
-  { title: 'Attendee Photo', img: '/assets/press-attendee-photo.webp' },
-  { title: 'Attendee Networking', img: '/assets/press-attendee-networking.webp' },
-  { title: 'Attendee Group Photo', img: '/assets/press-attendee-group.webp' },
-  { title: 'Opening Party', img: '/assets/press-opening-party.webp' },
+  { title: 'Main Stage (2026)', img: '/assets/2026/opening-stage.webp' },
+  { title: 'Main Hall (2026)', img: '/assets/2026/main-hall.webp' },
+  { title: 'Sponsor Expo (2026)', img: '/assets/2026/sponsor-expo.webp' },
+  { title: 'Main Stage Talk (2026)', img: '/assets/2026/stage-duo.webp' },
+  { title: 'Audience (2026)', img: '/assets/2026/audience-applause.webp' },
+  { title: 'City Tour (Visit DJI, 2025)', img: '/assets/press-city-dji.webp' },
+  { title: 'City Tour (Splendid China, 2025)', img: '/assets/press-city-splendid-china.webp' },
+  { title: 'City Tour (Lianhuashan Park, 2025)', img: '/assets/press-city-lianhuashan.webp' },
+  { title: 'Main Stage Talk (Gary Illyes, 2025)', img: '/assets/press-gary-illyes.webp' },
+  { title: 'Main Stage Talk (Aleyda Solis, 2025)', img: '/assets/press-aleyda-solis.webp' },
+  { title: 'Main Stage Panel (2025)', img: '/assets/press-main-panel.webp' },
+  { title: 'VIP Networking (Roundtable, 2025)', img: '/assets/press-vip-roundtable.webp' },
+  { title: 'Attendee Photo (2025)', img: '/assets/press-attendee-photo.webp' },
+  { title: 'Attendee Networking (2025)', img: '/assets/press-attendee-networking.webp' },
+  { title: 'Attendee Group Photo (2025)', img: '/assets/press-attendee-group.webp' },
+  { title: 'Opening Party (2025)', img: '/assets/press-opening-party.webp' },
 ];
 
 function PhotoCard({ photo }: { photo: Photo }) {

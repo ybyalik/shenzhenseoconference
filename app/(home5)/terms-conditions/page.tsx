@@ -1,19 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { pageMeta } from '@/lib/seo';
 import { BackToTop, Footer, Nav } from '../_components/shared';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions – Shenzhen SEO Conference 2026',
+export const metadata: Metadata = pageMeta({
+  path: '/terms-conditions',
+  title: 'Terms & Conditions | Shenzhen SEO Conference 2027',
   description:
-    'The terms and conditions for purchasing a ticket, registering, and attending the Shenzhen SEO Conference 2026.',
-  openGraph: {
-    title: 'Terms & Conditions – Shenzhen SEO Conference 2026',
-    description:
-      'Ticketing, refunds, code of conduct, media release, and liability terms for the Shenzhen SEO Conference.',
-    type: 'website',
-  },
-};
+    'The terms and conditions for buying a ticket, registering, and attending the Shenzhen SEO Conference 2027.',
+});
 
 const body = {
   color: '#F9F9F9',
@@ -95,7 +91,7 @@ export default function TermsConditionsPage() {
               fontWeight: 500,
             }}
           >
-            Last Updated: June 28, 2026
+            Last Updated: December 27, 2026
           </p>
         </div>
       </section>
@@ -113,34 +109,40 @@ export default function TermsConditionsPage() {
               <Bullets
                 items={[
                   <>
-                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>
-                      100% Refund Policy (30+ Days):
-                    </strong>{' '}
-                    We offer a complete, 100% refund for any ticket cancellations made 30 days or
-                    more before the official start date of the conference.
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>Full Refund Until August 20, 2027:</strong>{' '}
+                    You can get a full refund until August 20, 2027. Contact our team and we will
+                    arrange it.
                   </>,
                   <>
-                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>
-                      Strictly Non-Transferable:
-                    </strong>{' '}
-                    To maintain the security and integrity of the event, tickets cannot be
-                    transferred, sold, or reassigned to another individual under any circumstances.
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>Name Changes Until August 20, 2027:</strong>{' '}
+                    You can transfer your ticket to another person until August 20, 2027. Contact our
+                    team and we will check the details and change the name. A ticket transferred
+                    privately is not valid for entry.
                   </>,
                   <>
-                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>
-                      On-Site ID Verification:
-                    </strong>{' '}
-                    A valid government-issued ID or passport matching the exact name on your ticket
-                    registration is strictly required to pick up your badge at check-in. If your ID
-                    does not match the ticket record, you will be denied entry without a refund.
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>Team Bundles:</strong>{' '}
+                    Everyone in a bundle registers with the same company email domain. Bundle tickets
+                    cannot be split or resold between companies.
                   </>,
                   <>
-                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>
-                      Cancellations &amp; Support:
-                    </strong>{' '}
-                    If you are unable to attend and have missed the 30-day full refund window (e.g.,
-                    due to an unexpected visa denial or emergency), please contact our support team
-                    immediately to discuss your specific situation and potential options.
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>Hit-Your-Goal Guarantee:</strong>{' '}
+                    This applies if you buy a ticket, tell us your goal by August 20, 2027, and attend
+                    the conference in Shenzhen. If we do not do what we promised, you get a full
+                    refund. If we do and you still do not reach your goal, you get half of your ticket
+                    price back.
+                  </>,
+                  <>
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>On-Site ID Verification:</strong>{' '}
+                    A valid government-issued ID or passport is required to pick up your badge at
+                    check-in, and it must match the name on your ticket. If the ticket was transferred
+                    through our team, this is the updated name. If your ID does not match the ticket
+                    record, you will be denied entry without a refund.
+                  </>,
+                  <>
+                    <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>After August 20, 2027:</strong>{' '}
+                    If you can no longer attend (for example because of a visa denial or an
+                    emergency), please contact our support team as soon as possible to discuss your
+                    situation and the possible options.
                   </>,
                 ]}
               />
@@ -178,8 +180,8 @@ export default function TermsConditionsPage() {
               <p style={body}>
                 In the event the conference must be postponed or cancelled due to circumstances
                 beyond our control (e.g., natural disasters, global pandemics, government mandates),
-                we will roll tickets over to the next year and offer partial or full refunds by
-                requests.
+                we will roll tickets over to the next year and offer partial or full refunds on
+                request.
               </p>
             </Section>
 

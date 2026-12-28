@@ -2,79 +2,15 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
-import { ArrowUpRight, BackToTop, Footer, Nav } from '../_components/shared';
+import { EVENT } from '@/lib/event-2027';
+import { CtaButton, PhotoGrid, SectionHead, TicketBanner } from '../_components/blocks';
 import { KingswayCarousel } from '../_components/KingswayVideo';
-import { KEYNOTES, WORKSHOPS, FIELD_TALKS, LIGHTNING_TALKS, VIP_NETWORKING, SIDE_EVENTS, visibleSpeakers, type Speaker } from '@/lib/lineup';
-import { PROFILE_BY_NAME } from '@/lib/speaker-profiles';
+import { FeaturedSpeakers } from '../_components/lineup-cards';
+import { ArrowUpRight, BackToTop, Footer, Nav } from '../_components/shared';
 
-/* ────────────────────── DATA (placeholder — swap with real list) ─────────────────── */
-
-// Map full country names (as used in the speaker data) to ISO 3166-1 alpha-2 codes,
-// then to flag emoji — matching how the home page renders speaker flags.
-const COUNTRY_CODES: Record<string, string> = {
-  'united states': 'US',
-  usa: 'US',
-  'united kingdom': 'GB',
-  uk: 'GB',
-  spain: 'ES',
-  china: 'CN',
-  denmark: 'DK',
-  australia: 'AU',
-  canada: 'CA',
-  france: 'FR',
-  switzerland: 'CH',
-  japan: 'JP',
-  'south korea': 'KR',
-  germany: 'DE',
-  russia: 'RU',
-  luxembourg: 'LU',
-  'hong kong': 'HK',
-  egypt: 'EG',
-  italy: 'IT',
-  estonia: 'EE',
-  india: 'IN',
-  indonesia: 'ID',
-  qatar: 'QA',
-  singapore: 'SG',
-  sweden: 'SE',
-  thailand: 'TH',
-  turkey: 'TR',
-  belgium: 'BE',
-};
-
-const flagEmoji = (name: string) => {
-  const cc = COUNTRY_CODES[name.trim().toLowerCase()];
-  if (!cc) return name.trim(); // fall back to text for anything unmapped
-  return String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-};
-
-// Handles single countries and combos like "China & Australia" or "Egypt · Italy".
-const countryFlags = (country: string) =>
-  country
-    .split(/[&·]/)
-    .map((c) => flagEmoji(c))
-    .join(' ');
-
-const WHO_TOOK_STAGE = [
-  { name: 'Terry Kyle', title: 'Ex-eBay, WPX.net', img: '/figma-assets/jp-avatar.png' },
-  { name: 'Stewart Vickers', title: 'SEO Practitioner', img: '/assets/stewart-vickers.jpg' },
-  { name: 'Nathan Witczyk', title: 'Technical SEO Audits', img: '/assets/mads-singers.webp' },
-  { name: 'Charles Floate', title: 'SEO Consultant', img: '/assets/zack-franklin.webp' },
-  { name: 'Gary Illyes', title: 'Search Relations, Google', img: '/assets/gary-illyes.jpg' },
-  { name: 'Lily Ray', title: 'VP SEO Strategy & Research', img: '/assets/lily-ray.jpg' },
-  { name: 'Eli Schwartz', title: 'Growth Advisor', img: '/assets/eli-schwartz.jpg' },
-  { name: 'Lars Lofgren', title: 'CEO, Stone Press', img: '/assets/lars-lofgren.jpg' },
-  { name: 'Bernard Huang', title: 'Co-founder, Clearscope', img: '/assets/bernard-huang.jpg' },
-  { name: 'Doug Pierce', title: 'SEO Consultant', img: '/assets/doug-pierce.jpg' },
-  { name: 'Loki Yan', title: 'SEO Practitioner', img: '/assets/loki-yan.jpg' },
-  { name: 'Mads Singers', title: 'Management Consultant', img: '/assets/mads-singers.jpg' },
-  { name: 'Megan Gougeon', title: 'SEO Strategist', img: '/assets/megan-gougeon-2026.jpg' },
-  { name: 'Mike Dee', title: 'SEO Consultant', img: '/assets/mike-dee.jpg' },
-  { name: 'Nick Drewe', title: 'Founder, WeThrift', img: '/assets/nick-drewe.jpg' },
-  { name: 'Victor Huynh', title: 'SEO Consultant', img: '/assets/victor-huynh.jpg' },
-];
+/* ─────────────────────────────────── DATA ─────────────────────────────────── */
 
 const BENEFITS = [
   {
@@ -84,12 +20,12 @@ const BENEFITS = [
   },
   {
     title: '1 Full Day of Guided Shenzhen.',
-    body: 'Huaqiangbei, Nantou walled city, tech companies, the bay, the factories. Not a tourist loop — the working city.',
+    body: 'Huaqiangbei, Nantou walled city, tech companies, the bay, the factories. Not a tourist loop: the working city.',
     img: '/assets/guided-shenzhen.webp',
   },
   {
     title: "A Chinese Audience You Won't Find at Brighton or Pubcon.",
-    body: "300+ in-house SEO decision makers from brands going global. They don't travel to London or San Diego.",
+    body: "In 2026, 51% of our 481 attendees were Chinese.",
     img: '/assets/chinese-audience.webp',
   },
   {
@@ -153,13 +89,6 @@ const DONT_WANT = [
   },
 ];
 
-const DAYS = [
-  { label: 'Day 1 of 4', heading: 'Curated Shenzhen Tours', a: '/assets/day1a.png', b: '/assets/day1b.webp', c: '/assets/day1c.webp' },
-  { label: 'Day 2 of 4', heading: 'Breakout Session & VIP Networking', a: '/assets/day2a.webp', b: '/assets/day2b.webp', c: '/assets/day2c.webp' },
-  { label: 'Day 3 of 4', heading: 'Main Stage Talks', a: '/assets/day3a.webp', b: '/assets/day3b.webp', c: '/assets/day3c.webp' },
-  { label: 'Day 4 of 4', heading: 'Main Stage Talks', a: '/assets/day4a.webp', b: '/assets/day4b.webp', c: '/assets/day4c.webp' },
-];
-
 const SPEAKER_QUOTES = [
   {
     text:
@@ -199,86 +128,6 @@ function CheckCircleIcon({ className = '' }: { className?: string }) {
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-function ArrowLeftIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M14 6l-6 6 6 6"
-      />
-    </svg>
-  );
-}
-
-function ArrowRightIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M10 6l6 6-6 6"
-      />
-    </svg>
-  );
-}
-
-/* ─────────────────────────────── SPEAKER CARD ─────────────────────────────── */
-
-function SpeakerCard({ s }: { s: Speaker }) {
-  // Everyone with a profile page gets a linked card; anyone still without one
-  // renders exactly as before, so an added profile turns the link on by itself.
-  const profile = PROFILE_BY_NAME.get(s.name.toLowerCase());
-  const cardClass =
-    'group block rounded-2xl bg-[#06101a]/60 p-4 md:p-6 border border-white/[0.06] hover:border-[var(--red)] transition-colors';
-
-  const inner = (
-    <>
-      <div className="relative aspect-square rounded-xl overflow-hidden bg-white/5">
-        <Image
-          src={s.img}
-          alt={s.name}
-          fill
-          className="object-cover grayscale-[12%]"
-          sizes="(max-width: 768px) 50vw, 246px"
-        />
-      </div>
-      <div className="mt-5 flex items-center justify-between gap-3">
-        <div className="text-[18px] leading-none" title={s.country}>
-          {countryFlags(s.country)}
-        </div>
-        {s.tag && (
-          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] uppercase bg-[var(--teal)] text-white">
-            {s.tag}
-          </span>
-        )}
-      </div>
-      <div className="mt-3 text-[16px] md:text-[20px] font-bold text-white leading-tight group-hover:text-[var(--red)] transition-colors">
-        {s.name}
-      </div>
-      {s.title ? (
-        <div className="mt-1.5 text-[12px] md:text-[14px] text-white/55 leading-snug line-clamp-2">
-          {s.title}
-        </div>
-      ) : null}
-    </>
-  );
-
-  return profile ? (
-    <Link href={`/speakers/${profile.slug}`} className={cardClass}>
-      {inner}
-    </Link>
-  ) : (
-    <div className={cardClass}>{inner}</div>
   );
 }
 
@@ -328,7 +177,7 @@ function Hero() {
               opacity: 0.8,
             }}
           >
-            September 14–18, 2026
+            {EVENT.dates}
           </span>
           <span className="hidden sm:block w-1 h-1 rounded-full bg-white" aria-hidden />
           <span
@@ -342,7 +191,7 @@ function Hero() {
               opacity: 0.67,
             }}
           >
-            The St. Regis Shenzhen + MGM Shenzhen
+            {EVENT.venues}
           </span>
         </div>
 
@@ -351,7 +200,7 @@ function Hero() {
           className="display uppercase text-white text-[24px] leading-[140%] md:text-[clamp(40px,7vw,64px)] md:leading-[120%]"
           style={{ letterSpacing: '-0.01em', fontWeight: 600 }}
         >
-          <span className="block">50+ Practitioners.</span>
+          <span className="block">Real Practitioners.</span>
           <span
             className="gradient-text-brand"
             style={{
@@ -385,49 +234,198 @@ function Hero() {
   );
 }
 
-/* ─────────────────────────────────── LINEUP ───────────────────────────────── */
+/* ───────────────────────────── CALL FOR SPEAKERS ──────────────────────────── */
 
-function Lineup() {
+function CallForSpeakers() {
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  const handleSpeakerInterest = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus('submitting');
+    try {
+      const res = await fetch('/api/speaker-interest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      form.reset();
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    }
+  };
+
   return (
-    <section id="speakers" className="bg-[#03060d]">
-      <div className="container py-12 md:py-24 lg:py-[96px] flex flex-col" style={{ gap: 16 }}>
-        <h2
-          className="display uppercase text-white"
+    <section className="bg-[#03060d]">
+      <div className="container py-12 md:py-24">
+        <div
+          id="apply"
+          className="flex flex-col md:flex-row md:items-stretch self-stretch gap-16 md:gap-6"
           style={{
-            fontSize: 'clamp(28px, 5vw, 48px)',
-            fontWeight: 600,
-            lineHeight: '120%',
-            letterSpacing: '-2px',
+            padding: 'clamp(24px, 5vw, 64px)',
+            justifyContent: 'space-between',
+            borderRadius: 48,
+            border: '1px solid rgba(249, 249, 249, 0.20)',
+            background: '#03060D',
           }}
         >
-          2026 Lineup
-        </h2>
-
-        <div className="flex flex-col items-start" style={{ gap: 48 }}>
-          <p
+          <div
+            className="shrink-0 w-[297px] h-[297px] md:w-[505px] md:h-[517px] max-w-full"
+            aria-hidden
             style={{
-              width: '100%',
-              maxWidth: 768,
-              color: 'var(--White, #F9F9F9)',
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 16,
-              fontStyle: 'normal',
-              fontWeight: 400,
-              lineHeight: '24px',
-              opacity: 0.8,
+              borderRadius: 24,
+              background:
+                "url('/assets/jp-talk.webp') 50% / cover no-repeat #d3d3d3",
             }}
-          >
-            Each speaker is vetted for three things: a real case study, one concrete tactic
-            attendees can run Monday morning, and willingness to take hard questions from the floor.
-          </p>
+          />
+          <div className="flex flex-col gap-6 md:max-w-[560px] md:w-full md:flex-1">
+            <div className="flex flex-col gap-4 md:gap-3">
+              <span
+                className="uppercase"
+                style={{
+                  color: '#eb3030',
+                  fontFamily: 'General Sans, system-ui, sans-serif',
+                  fontSize: 11,
+                  fontWeight: 600,
+                  letterSpacing: 2,
+                }}
+              >
+                Call for Speakers
+              </span>
+              <h3
+                className="display uppercase text-white"
+                style={{ fontSize: 'clamp(28px, 3vw, 36px)', fontWeight: 800, lineHeight: '110%' }}
+              >
+                Interested in speaking in 2027?
+              </h3>
+              <p
+                style={{
+                  color: '#F9F9F9',
+                  opacity: 0.56,
+                  fontFamily: 'General Sans, system-ui, sans-serif',
+                  fontSize: 18,
+                  fontWeight: 500,
+                  lineHeight: '160%',
+                }}
+              >
+                Fill out the form below, and you&rsquo;ll be notified as soon as the speaker
+                pitch form is ready.
+              </p>
+            </div>
 
-          <div className="flex flex-col items-start self-stretch" style={{ gap: 48 }}>
-            <LineupSection title="Keynotes" speakers={KEYNOTES} cols={3} />
-            <LineupSection title="Workshops" speakers={WORKSHOPS} cols={4} />
-            <LineupSection title="Field Talks" speakers={FIELD_TALKS} cols={4} />
-            <LineupSection title="Lightning Talks" speakers={LIGHTNING_TALKS} cols={5} />
-            <LineupSection title="VIP Networking" speakers={VIP_NETWORKING} cols={4} />
-            <LineupSection title="Side Events" speakers={SIDE_EVENTS} cols={5} />
+            <form className="space-y-4" onSubmit={handleSpeakerInterest}>
+              <input
+                type="text"
+                name="firstName"
+                placeholder="First Name *"
+                required
+                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
+                style={{
+                  display: 'flex',
+                  height: '64px',
+                  padding: '22px 24px',
+                  alignItems: 'center',
+                  gap: '8px',
+                  alignSelf: 'stretch',
+                  borderRadius: '20px',
+                  border: '1px solid rgba(249, 249, 249, 0.10)',
+                  background: 'transparent',
+                }}
+              />
+              <input
+                type="text"
+                name="lastName"
+                placeholder="Last Name *"
+                required
+                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
+                style={{
+                  display: 'flex',
+                  height: '64px',
+                  padding: '22px 24px',
+                  alignItems: 'center',
+                  gap: '8px',
+                  alignSelf: 'stretch',
+                  borderRadius: '20px',
+                  border: '1px solid rgba(249, 249, 249, 0.10)',
+                  background: 'transparent',
+                }}
+              />
+              <input
+                type="url"
+                name="linkedin"
+                placeholder="Your LinkedIn profile URL (optional)"
+                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
+                style={{
+                  display: 'flex',
+                  height: '64px',
+                  padding: '22px 24px',
+                  alignItems: 'center',
+                  gap: '8px',
+                  alignSelf: 'stretch',
+                  borderRadius: '20px',
+                  border: '1px solid rgba(249, 249, 249, 0.10)',
+                  background: 'transparent',
+                }}
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="E-mail Address *"
+                required
+                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
+                style={{
+                  display: 'flex',
+                  height: '64px',
+                  padding: '22px 24px',
+                  alignItems: 'center',
+                  gap: '8px',
+                  alignSelf: 'stretch',
+                  borderRadius: '20px',
+                  border: '1px solid rgba(249, 249, 249, 0.10)',
+                  background: 'transparent',
+                }}
+              />
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="display inline-flex w-full md:w-auto md:self-start rounded-full gradient-cta uppercase disabled:opacity-60"
+                style={{
+                  padding: '16px 32px',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: '12px',
+                  textAlign: 'center',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  lineHeight: '150%',
+                }}
+              >
+                {status === 'submitting' ? 'Sending…' : 'Yes, Keep Me Updated'}
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+
+              {status === 'success' && (
+                <p
+                  role="status"
+                  className="text-[15px] leading-[150%] text-[var(--teal)]"
+                  style={{ fontFamily: 'General Sans, system-ui, sans-serif' }}
+                >
+                  Thank you for your interest in speaking in 2027, we&rsquo;ll be in touch soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p
+                  role="status"
+                  className="text-[15px] leading-[150%] text-[#eb3030]"
+                  style={{ fontFamily: 'General Sans, system-ui, sans-serif' }}
+                >
+                  Something went wrong. Please try again or email jp@shenzhenseoconference.com.
+                </p>
+              )}
+            </form>
           </div>
         </div>
       </div>
@@ -435,256 +433,48 @@ function Lineup() {
   );
 }
 
-function LineupSection({
-  title,
-  speakers,
-  cols,
-}: {
-  title: string;
-  speakers: Speaker[];
-  cols: 3 | 4 | 5;
-}) {
-  const gridClass =
-    cols === 5
-      ? 'grid gap-4 md:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
-      : cols === 3
-        ? 'grid gap-4 md:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-3'
-        : 'grid gap-4 md:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4';
+/* ─────────────────────────────── PAST SPEAKERS ────────────────────────────── */
+
+function PastSpeakers() {
   return (
-    <div className="flex flex-col gap-6 self-stretch">
-      <h3
-        className="display uppercase text-white"
-        style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 700, lineHeight: '100%' }}
-      >
-        {title}
-      </h3>
-      <div className={gridClass}>
-        {visibleSpeakers(speakers).map((s, i) => (
-          <SpeakerCard key={`${title}-${s.name}-${i}`} s={s} />
-        ))}
+    <section id="speakers" className="bg-[#03060d] scroll-mt-16">
+      <div className="container py-12 md:py-24">
+        <SectionHead
+          kicker="On our stage before"
+          title="Past speakers"
+          sub={
+            <>
+              {EVENT.firstSpeakers} 78 past speakers have told us they would like to come back.
+            </>
+          }
+          center={false}
+        />
+        <div className="mt-10">
+          <FeaturedSpeakers />
+        </div>
+        <CtaButton href="/2026/speakers" variant="outline" className="mt-10 w-full sm:w-auto">
+          See all 2026 speakers
+        </CtaButton>
       </div>
-    </div>
+    </section>
   );
 }
 
-/* ──────────────────────────────── ROOM IN 2025 ────────────────────────────── */
+/* ──────────────────────────────── ROOM IN 2026 ────────────────────────────── */
 
-function Room2025() {
-  const [day, setDay] = useState(2); // Day 3 of 4 active in screenshot
-
+function Room2026() {
   return (
     <section className="bg-[#03060d]">
-      <div className="container py-12 md:py-24 lg:py-[96px] flex flex-col gap-12 lg:gap-16">
-        {/* Heading + side blurb */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
-          <h2
-            className="display uppercase text-white"
-            style={{
-              fontSize: 'clamp(28px, 3.5vw, 40px)',
-              fontWeight: 600,
-              lineHeight: '120%',
-              letterSpacing: '-2px',
-            }}
-          >
-            <span className="block">What the Room</span>
-            <span className="block">Looked Like in 2025</span>
-          </h2>
-          <p
-            className="text-white/60 md:max-w-[480px]"
-            style={{
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 14,
-              fontWeight: 400,
-              lineHeight: '160%',
-            }}
-          >
-            57 speakers, 500+ global practitioners, and 4 days at The Ritz-Carlton, Shenzhen.
-            Here is a look back at the room, the energy, and the memories of 2025.
-          </p>
+      <div className="container py-12 md:py-24">
+        <SectionHead
+          kicker="The 2026 conference"
+          title="What the room looked like"
+          sub="53 speakers and 481 attendees from 49 countries."
+          center={false}
+        />
+        <div className="mt-10">
+          <PhotoGrid />
         </div>
-
-        {/* Day slider header — single day shown, arrows cycle through */}
-        <div className="flex items-end justify-between gap-4 flex-wrap md:flex-nowrap">
-          <div className="flex flex-col items-start gap-1 text-left">
-            <span
-              className="uppercase"
-              style={{
-                color: '#eb3030',
-                fontFamily: 'General Sans, system-ui, sans-serif',
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: 2,
-              }}
-            >
-              {DAYS[day].label}
-            </span>
-            <span
-              className="display uppercase"
-              style={{
-                color: '#F9F9F9',
-                fontSize: 'clamp(20px, 2.5vw, 28px)',
-                fontWeight: 700,
-                lineHeight: '120%',
-              }}
-            >
-              {DAYS[day].heading}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Previous day"
-              onClick={() => setDay((d) => (d - 1 + DAYS.length) % DAYS.length)}
-              className="flex items-center justify-center hover:bg-white/5 transition-colors"
-              style={{
-                padding: 16,
-                gap: 8,
-                borderRadius: 100,
-                border: '1px solid rgba(249, 249, 249, 0.20)',
-                background: 'transparent',
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/figma-assets/arrow-left.svg" alt="" className="w-6 h-6" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next day"
-              onClick={() => setDay((d) => (d + 1) % DAYS.length)}
-              className="flex items-center justify-center hover:bg-white/5 transition-colors"
-              style={{
-                padding: 16,
-                gap: 8,
-                borderRadius: 100,
-                border: '1px solid rgba(249, 249, 249, 0.20)',
-                background: 'transparent',
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/figma-assets/arrow-right.svg" alt="" className="w-6 h-6" />
-            </button>
-          </div>
-        </div>
-
-        {/* Gallery: 1 large + 2 stacked, swapped per active day */}
-        <div className="grid gap-4 md:grid-cols-[1.6fr_1fr] md:auto-rows-[210px]">
-          <div className="relative md:row-span-2 rounded-lg overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={DAYS[day].a}
-              alt={`${DAYS[day].label} main`}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </div>
-          <div className="relative rounded-lg overflow-hidden h-[180px] md:h-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={DAYS[day].b}
-              alt={`${DAYS[day].label} top right`}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </div>
-          <div className="relative rounded-lg overflow-hidden h-[180px] md:h-auto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={DAYS[day].c}
-              alt={`${DAYS[day].label} bottom right`}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Who took that stage — temporarily hidden */}
-        {false && (
-        <div
-          className="flex flex-col items-start self-stretch mt-4"
-          style={{
-            padding: 'clamp(24px, 4vw, 48px)',
-            gap: 'clamp(24px, 4vw, 48px)',
-            borderRadius: 40,
-            border: '1px solid rgba(249, 249, 249, 0.15)',
-          }}
-        >
-          <div className="flex flex-col gap-2 self-stretch">
-            <span
-              className="uppercase"
-              style={{
-                color: '#F9F9F9',
-                opacity: 0.43,
-                fontFamily: 'General Sans, system-ui, sans-serif',
-                fontSize: 14,
-                fontWeight: 700,
-                lineHeight: '150%',
-                letterSpacing: '0.7px',
-              }}
-            >
-              A Few of the Names · 2025
-            </span>
-            <h3
-              className="display uppercase text-white"
-              style={{ fontSize: 'clamp(20px, 2.5vw, 24px)', fontWeight: 800, lineHeight: '120%' }}
-            >
-              Who Took That Stage.
-            </h3>
-          </div>
-          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 self-stretch">
-            {WHO_TOOK_STAGE.map((p) => (
-              <div
-                key={p.name}
-                className="flex items-start transition-all"
-                style={{
-                  flex: '1 0 0',
-                  padding: 18,
-                  gap: 16,
-                  borderRadius: 16,
-                  border: '1px solid rgba(249, 249, 249, 0.15)',
-                  background: 'rgba(249, 249, 249, 0.05)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderRadius = '24px';
-                  e.currentTarget.style.border = '1px solid #EB3030';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderRadius = '16px';
-                  e.currentTarget.style.border = '1px solid rgba(249, 249, 249, 0.15)';
-                }}
-              >
-                <div
-                  aria-label={p.name}
-                  role="img"
-                  className="shrink-0"
-                  style={{
-                    width: 72,
-                    height: 72,
-                    aspectRatio: '1 / 1',
-                    borderRadius: 1000,
-                    background: `url('${p.img}') #d3d3d3 50% / cover no-repeat`,
-                  }}
-                />
-                <div className="flex flex-col gap-3 justify-center self-stretch">
-                  <span
-                    className="display text-white"
-                    style={{ fontSize: 14, fontWeight: 500, lineHeight: '100%' }}
-                  >
-                    {p.name}
-                  </span>
-                  <span
-                    className="text-white/50"
-                    style={{
-                      fontFamily: 'General Sans, system-ui, sans-serif',
-                      fontSize: 12,
-                      lineHeight: '100%',
-                    }}
-                  >
-                    {p.title}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        )}
       </div>
     </section>
   );
@@ -875,30 +665,9 @@ function SpeakersGet() {
   );
 }
 
-/* ────────────────────────── CRITERIA + APPLY FORM ─────────────────────────── */
+/* ────────────────────────── CRITERIA ─────────────────────────── */
 
 function Criteria() {
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-
-  const handleSpeakerInterest = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    setStatus('submitting');
-    try {
-      const res = await fetch('/api/speaker-interest', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error('Request failed');
-      form.reset();
-      setStatus('success');
-    } catch {
-      setStatus('error');
-    }
-  };
-
   return (
     <section className="bg-[#03060d]">
       <div className="container py-12 md:py-24 lg:py-[96px] flex flex-col gap-12 lg:gap-16">
@@ -1077,216 +846,6 @@ function Criteria() {
             </ul>
           </div>
         </div>
-
-        {/* Apply form */}
-        <div
-          id="apply"
-          className="mt-4 flex flex-col md:flex-row md:items-stretch self-stretch gap-16 md:gap-6"
-          style={{
-            padding: 'clamp(24px, 5vw, 64px)',
-            justifyContent: 'space-between',
-            borderRadius: 48,
-            border: '1px solid rgba(249, 249, 249, 0.20)',
-            background: '#03060D',
-          }}
-        >
-          <div
-            className="shrink-0 w-[297px] h-[297px] md:w-[505px] md:h-[517px] max-w-full"
-            aria-hidden
-            style={{
-              borderRadius: 24,
-              background:
-                "url('/assets/jp-talk.webp') 50% / cover no-repeat #d3d3d3",
-            }}
-          />
-          <div className="flex flex-col gap-6 md:max-w-[560px] md:w-full md:flex-1">
-            <div className="flex flex-col gap-4 md:gap-3">
-              <span
-                className="uppercase"
-                style={{
-                  color: '#eb3030',
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: 2,
-                }}
-              >
-                Call for Speakers
-              </span>
-              <h3
-                className="display uppercase text-white"
-                style={{ fontSize: 'clamp(28px, 3vw, 36px)', fontWeight: 800, lineHeight: '110%' }}
-              >
-                Interested in speaking in 2027?
-              </h3>
-              <p
-                style={{
-                  color: '#F9F9F9',
-                  opacity: 0.56,
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 18,
-                  fontWeight: 500,
-                  lineHeight: '160%',
-                }}
-              >
-                Fill out the form below, and you&rsquo;ll be notified as soon as the speaker
-                pitch form is ready.
-              </p>
-            </div>
-
-            <form className="space-y-4" onSubmit={handleSpeakerInterest}>
-              <input
-                type="text"
-                name="firstName"
-                placeholder="First Name *"
-                required
-                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
-                style={{
-                  display: 'flex',
-                  height: '64px',
-                  padding: '22px 24px',
-                  alignItems: 'center',
-                  gap: '8px',
-                  alignSelf: 'stretch',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(249, 249, 249, 0.10)',
-                  background: 'transparent',
-                }}
-              />
-              <input
-                type="text"
-                name="lastName"
-                placeholder="Last Name *"
-                required
-                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
-                style={{
-                  display: 'flex',
-                  height: '64px',
-                  padding: '22px 24px',
-                  alignItems: 'center',
-                  gap: '8px',
-                  alignSelf: 'stretch',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(249, 249, 249, 0.10)',
-                  background: 'transparent',
-                }}
-              />
-              <input
-                type="url"
-                name="linkedin"
-                placeholder="Your LinkedIn profile URL (optional)"
-                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
-                style={{
-                  display: 'flex',
-                  height: '64px',
-                  padding: '22px 24px',
-                  alignItems: 'center',
-                  gap: '8px',
-                  alignSelf: 'stretch',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(249, 249, 249, 0.10)',
-                  background: 'transparent',
-                }}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="E-mail Address *"
-                required
-                className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
-                style={{
-                  display: 'flex',
-                  height: '64px',
-                  padding: '22px 24px',
-                  alignItems: 'center',
-                  gap: '8px',
-                  alignSelf: 'stretch',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(249, 249, 249, 0.10)',
-                  background: 'transparent',
-                }}
-              />
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="display inline-flex w-full md:w-auto md:self-start rounded-full gradient-cta uppercase disabled:opacity-60"
-                style={{
-                  padding: '16px 32px',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  gap: '12px',
-                  textAlign: 'center',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  lineHeight: '150%',
-                }}
-              >
-                {status === 'submitting' ? 'Sending…' : 'Yes, Keep Me Updated'}
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              {status === 'success' && (
-                <p
-                  role="status"
-                  className="text-[15px] leading-[150%] text-[var(--teal)]"
-                  style={{ fontFamily: 'General Sans, system-ui, sans-serif' }}
-                >
-                  Thank you for your interest in speaking in 2027, we&rsquo;ll be in touch soon.
-                </p>
-              )}
-              {status === 'error' && (
-                <p
-                  role="status"
-                  className="text-[15px] leading-[150%] text-[#eb3030]"
-                  style={{ fontFamily: 'General Sans, system-ui, sans-serif' }}
-                >
-                  Something went wrong. Please try again or email jp@shenzhenseoconference.com.
-                </p>
-              )}
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ──────────────────────────────── FINAL CTA ───────────────────────────────── */
-
-function FinalCta() {
-  return (
-    <section className="bg-[#03060d] py-12 lg:py-24">
-      <div className="container">
-        <div
-          className="rounded-[28px] py-14 md:py-20 px-6 md:text-center"
-          style={{
-            background:
-              'linear-gradient(160deg, #114555 0%, #0a3142 35%, #06222d 70%, #051820 100%)',
-          }}
-        >
-          <h2 className="display text-[28px] md:text-[40px] font-semibold leading-[1.1] uppercase tracking-[-0.005em] max-w-[920px] md:mx-auto text-white">
-            <span className="block">See Who&apos;s Speaking.</span>
-            <span className="block">Get in the Room.</span>
-          </h2>
-          <p
-            className="mt-5 max-w-[720px] md:max-w-none md:mx-auto self-stretch"
-            style={{
-              color: '#F9F9F9',
-              fontSize: '18px',
-              fontWeight: 500,
-              lineHeight: '160%',
-            }}
-          >
-            600 seats. 50+ speakers. 30+ countries. Five days.
-          </p>
-          <Link
-            href="/#pricing"
-            className="mt-8 display inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-[12px] font-bold tracking-[0.18em] gradient-cta text-white"
-          >
-            GET TICKETS TODAY
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
     </section>
   );
@@ -1294,17 +853,18 @@ function FinalCta() {
 
 /* ──────────────────────────────────── PAGE ────────────────────────────────── */
 
-export default function Speakers5Page() {
+export default function SpeakersPage() {
   return (
     <main className="home5-root">
       <Nav linkBase="/" />
       <Hero />
-      <Lineup />
-      <Room2025 />
+      <CallForSpeakers />
+      <PastSpeakers />
+      <Room2026 />
       <KingswayCarousel listId="25009" title="Past Speaker Insights" />
       <SpeakersGet />
       <Criteria />
-      <FinalCta />
+      <TicketBanner title={<>400 tickets. <span className="whitespace-nowrap">Six days.</span> <span className="block">September <span className="whitespace-nowrap">19–24, 2027.</span></span></>} />
       <Footer linkBase="/" />
       <BackToTop />
     </main>

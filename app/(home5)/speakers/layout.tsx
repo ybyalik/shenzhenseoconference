@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Shenzhen SEO Conference 2026 – Meet the Industry Leaders',
-  description:
-    'Meet the expert speakers from the 2025 Shenzhen SEO Conference. Industry leaders sharing insights on international SEO, digital marketing, and cross-border strategies.',
-  openGraph: {
-    title: 'Shenzhen SEO Conference 2026 – Meet the Industry Leaders',
-    description: 'Meet the expert speakers from the 2025 Shenzhen SEO Conference.',
-    type: 'website',
-  },
-};
+import { pageMeta } from '@/lib/seo';
 
-export default function Speakers5Layout({ children }: { children: React.ReactNode }) {
+export const metadata: Metadata = pageMeta({
+  path: '/speakers',
+  title: 'Speakers | Shenzhen SEO Conference 2027',
+  description:
+    'See past speakers and apply to speak at the Shenzhen SEO Conference 2027, September 19–24, 2027. The first 2027 speakers will be announced in March 2027.',
+});
+
+export default function SpeakersLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

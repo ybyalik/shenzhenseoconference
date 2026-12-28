@@ -1,16 +1,10 @@
+import { INDIVIDUAL_TICKETS, TEAM_TICKETS } from '@/lib/event-2027';
 import { SPEAKER_PROFILES } from '@/lib/speaker-profiles';
 
 /**
- * The conference as a series, its founder, and the 2026 and 2027 editions.
- * Printed on the home page only: Google asks for organisation-level markup on
- * one page, not every page. The 2027 presale page carries its own single
- * event block that points back here through the @id.
- *
- * Google reads each edition under subEvent as an Event in its own right and
- * warns when the recommended fields are missing, so every edition carries an
- * image, the organiser, who appeared, and (for 2026) the ticket prices that
- * were charged. 2027 has no offers on purpose: nothing is on sale yet, and an
- * invented offer would be worse than one warning.
+ * Event data for search engines. The homepage carries the series and the 2027
+ * event with its ticket prices. The 2026 event, with its speakers and the
+ * prices charged that year, sits on /2026 and points back to the series.
  */
 const SITE = 'https://shenzhenseoconference.com';
 
@@ -43,19 +37,18 @@ const VENUE = {
 
 const ICON = `${SITE}/assets/brand/icon-dark-multicolour.png`;
 
-// The 2026 prices, as shown on the home page under "For the record".
+// The prices charged in 2026.
 const PRICES_2026: [string, number][] = [
   ['Standard ticket', 600],
   ['Deluxe ticket', 900],
   ['VIP ticket', 1800],
 ];
 
-export const eventSeriesSchema = {
-  '@context': 'https://schema.org',
+const SERIES = {
   '@type': 'EventSeries',
   '@id': `${SITE}/#series`,
   name: 'Shenzhen SEO Conference',
-  description: "Asia's premier search engine optimization and digital marketing conference series.",
+  description: 'International SEO conference in Shenzhen, connecting Eastern and Western SEO professionals.',
   url: `${SITE}/`,
   image: ICON,
   sameAs: [
@@ -69,52 +62,80 @@ export const eventSeriesSchema = {
   ],
   founder: FOUNDER,
   organizer: [ORGANIZER, { '@type': 'Person', name: 'JP Zhang', url: 'https://about.me/jiangpengzhang' }],
-  subEvent: [
-    {
-      '@type': 'BusinessEvent',
-      name: 'Shenzhen SEO Conference 2026',
-      description: 'The 2026 edition of the Shenzhen SEO Conference.',
-      url: `${SITE}/`,
-      sameAs: 'https://www.google.com/search?kgmid=/g/11z7_8sq0j',
-      image: [`${SITE}/og-image.jpg`, ICON],
-      startDate: '2026-09-14T09:00:00+08:00',
-      endDate: '2026-09-18T18:00:00+08:00',
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: VENUE,
-      organizer: ORGANIZER,
-      // The 2026 speakers, each pointing at their page on this site.
-      performer: SPEAKER_PROFILES.map((s) => ({
-        '@type': 'Person',
-        name: s.name,
-        url: `${SITE}/speakers/${s.slug}`,
-      })),
-      // The event has happened, so nothing is for sale: the prices stay on the
-      // record and are marked as no longer available.
-      offers: PRICES_2026.map(([name, price]) => ({
-        '@type': 'Offer',
-        name,
-        price,
-        priceCurrency: 'USD',
-        url: `${SITE}/#pricing`,
-        availability: 'https://schema.org/SoldOut',
-      })),
-    },
-    {
-      '@type': 'BusinessEvent',
-      name: 'Shenzhen SEO Conference 2027',
-      description: 'The upcoming 2027 edition of the Shenzhen SEO Conference.',
-      url: `${SITE}/`,
-      image: [`${SITE}/og-2027.jpg`, ICON],
-      startDate: '2027-09-19T09:00:00+08:00',
-      endDate: '2027-09-24T18:00:00+08:00',
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: VENUE,
-      organizer: ORGANIZER,
-      // The 2027 line-up is not announced; the founder hosts and speaks at
-      // every edition.
-      performer: { '@type': 'Person', name: 'JP Zhang', url: 'https://about.me/jiangpengzhang' },
-    },
-  ],
+};
+
+/** Homepage: the series, with the 2027 event inside it. */
+export function homeSchema(earlyBird: boolean) {
+  return {
+    '@context': 'https://schema.org',
+    ...SERIES,
+    subEvent: [
+      {
+        '@type': 'BusinessEvent',
+        '@id': `${SITE}/#event-2027`,
+        name: 'Shenzhen SEO Conference 2027',
+        description:
+          'The largest international SEO event in China. Six days of talks, workshops, city tours, ' +
+          'masterminds and matchmaking, all in English, September 19 to 24, 2027.',
+        url: `${SITE}/`,
+        image: [`${SITE}/og-main-2027.jpg`, ICON],
+        startDate: '2027-09-19',
+        endDate: '2027-09-24',
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: VENUE,
+        organizer: ORGANIZER,
+        maximumAttendeeCapacity: 500,
+        // The 2027 speakers are not announced yet; the founder hosts every edition.
+        performer: { '@type': 'Person', name: 'JP Zhang', url: 'https://about.me/jiangpengzhang' },
+        offers: [...INDIVIDUAL_TICKETS, ...TEAM_TICKETS].map((t, i) => ({
+          '@type': 'Offer',
+          name: i < INDIVIDUAL_TICKETS.length ? `${t.name} ticket` : `${t.name} bundle`,
+          price: earlyBird ? t.early : t.regular,
+          priceCurrency: 'USD',
+          url: `${SITE}/#pricing`,
+          availability: 'https://schema.org/InStock',
+          ...(earlyBird ? {} : { validFrom: '2027-04-01' }),
+          // Early Bird prices end with March 31, 2027 in Shenzhen.
+          ...(earlyBird
+            ? { validThrough: '2027-03-31T23:59:59+08:00', priceValidUntil: '2027-03-31' }
+            : {}),
+        })),
+      },
+    ],
+  };
+}
+
+/** /2026: the finished event. */
+export const event2026Schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BusinessEvent',
+  '@id': `${SITE}/2026#event`,
+  name: 'Shenzhen SEO Conference 2026',
+  description:
+    'The 2026 conference brought 481 attendees from 49 countries to Shenzhen, with 53 speakers and 19 sponsors.',
+  url: `${SITE}/2026`,
+  sameAs: 'https://www.google.com/search?kgmid=/g/11z7_8sq0j',
+  image: [`${SITE}/og-archive-2026.jpg`, ICON],
+  startDate: '2026-09-14T09:00:00+08:00',
+  endDate: '2026-09-18T18:00:00+08:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: VENUE,
+  organizer: ORGANIZER,
+  superEvent: { '@type': 'EventSeries', '@id': `${SITE}/#series`, name: 'Shenzhen SEO Conference', url: `${SITE}/` },
+  performer: SPEAKER_PROFILES.map((s) => ({
+    '@type': 'Person',
+    name: s.name,
+    url: `${SITE}/speakers/${s.slug}`,
+  })),
+  // Nothing is for sale any more: the prices are kept as a record.
+  offers: PRICES_2026.map(([name, price]) => ({
+    '@type': 'Offer',
+    name,
+    price,
+    priceCurrency: 'USD',
+    url: `${SITE}/2026`,
+    availability: 'https://schema.org/SoldOut',
+  })),
 };

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Unbounded } from 'next/font/google';
 import Script from 'next/script';
-import { CountdownBar } from './_components/CountdownBar';
+import { EVENT } from '@/lib/event-2027';
+import { pageMeta } from '@/lib/seo';
 import '../globals.css';
 import './home5.css';
 
@@ -12,36 +13,19 @@ const unbounded = Unbounded({
   display: 'swap',
 });
 
+// Fallback for any page without its own title. The canonical address is left
+// out here on purpose: each page sets its own.
+const { alternates: _canonical, ...fallback } = pageMeta({
+  path: '/',
+  title: EVENT.name,
+  description: `${EVENT.tagline}. ${EVENT.dates}.`,
+});
+
 export const metadata: Metadata = {
-  title: 'Shenzhen SEO Conference 2026 (September 14–18)',
-  description:
-    'Join 500+ SEO professionals at the premier international conference in Shenzhen. Early bird tickets now available for September 14-18, 2026. Bridge Eastern and Western digital marketing strategies.',
+  ...fallback,
   metadataBase: new URL('https://shenzhenseoconference.com'),
   verification: {
     google: 'LQGvbFeDPB_5mCKbSm4fzfBiGdY6jZqufjoIneT2WOk',
-  },
-  openGraph: {
-    title: 'Shenzhen SEO Conference 2026 (September 14–18)',
-    description:
-      'Join 500+ SEO professionals at the premier international conference in Shenzhen. September 14-18, 2026.',
-    type: 'website',
-    url: 'https://shenzhenseoconference.com',
-    siteName: 'Shenzhen SEO Conference',
-    images: [
-      {
-        url: 'https://shenzhenseoconference.com/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Shenzhen SEO Conference 2026',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Shenzhen SEO Conference 2026 (September 14–18)',
-    description:
-      'Join 500+ SEO professionals at the premier international conference in Shenzhen. September 14-18, 2026.',
-    images: ['https://shenzhenseoconference.com/og-image.jpg'],
   },
 };
 
@@ -67,7 +51,6 @@ export default function Home5Layout({ children }: { children: React.ReactNode })
           />
         </noscript>
         {children}
-        <CountdownBar />
       </body>
     </html>
   );

@@ -20,10 +20,33 @@ const nextConfig = {
         destination: '/#contact',
         statusCode: 301,
       },
+      // Temporary on purpose: /2027 becomes that year's archive page later.
+      {
+        source: '/2027',
+        destination: '/',
+        statusCode: 302,
+      },
+      // Old copies of the sponsors and speakers pages, still carrying 2026 text.
+      {
+        source: '/sponsors5',
+        destination: '/sponsors',
+        statusCode: 301,
+      },
+      {
+        source: '/speakers5',
+        destination: '/speakers',
+        statusCode: 301,
+      },
     ];
   },
   async headers() {
     return [
+      // The preview address is for the team only, so keep it out of search engines.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'preview.shenzhenseoconference.com' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       {
         source: '/:path*.mp4',
         headers: [

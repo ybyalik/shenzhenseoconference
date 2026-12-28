@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { ArrowUpRight, BackToTop, Footer, LinkedInIcon, Nav, XIcon, YouTubeIcon } from '../../_components/shared';
+import { TicketBanner } from '../../_components/blocks';
+import { countryFlags } from '../../_components/lineup-cards';
 import { KEYNOTES, sameCategorySpeakers, speakerSlug, visibleSpeakers } from '@/lib/lineup';
-import { agendaAnchor, bioParagraphs, bioText, PROFILE_BY_SLUG, SPEAKER_PROFILES, type ProfileSession } from '@/lib/speaker-profiles';
+import { agendaAnchor, bioParagraphs, bioText, PROFILE_BY_SLUG, SPEAKER_PROFILES } from '@/lib/speaker-profiles';
 
 /* ─────────────────────────────────── ICONS ──────────────────────────────── */
 
@@ -43,40 +45,6 @@ const RED_LABEL = {
   letterSpacing: '0.18em',
 } as const;
 
-const COUNTRY_CODES: Record<string, string> = {
-  'united states': 'US', usa: 'US', 'united kingdom': 'GB', uk: 'GB', spain: 'ES', china: 'CN',
-  denmark: 'DK', australia: 'AU', canada: 'CA', france: 'FR', switzerland: 'CH', japan: 'JP',
-  'south korea': 'KR', germany: 'DE', russia: 'RU', luxembourg: 'LU', 'hong kong': 'HK',
-  egypt: 'EG', italy: 'IT', estonia: 'EE', india: 'IN', indonesia: 'ID', qatar: 'QA',
-  sweden: 'SE', thailand: 'TH', turkey: 'TR', belgium: 'BE', singapore: 'SG',
-};
-
-const flagEmoji = (name: string) => {
-  const cc = COUNTRY_CODES[name.trim().toLowerCase()];
-  if (!cc) return name.trim();
-  return String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-};
-
-const countryFlags = (country: string) =>
-  country.split(/[&·]/).map((c) => flagEmoji(c)).join(' ');
-
-/** Google Calendar link. Sessions run 20 to 45 minutes, so a 1 hour block is a
- *  sane default for a personal calendar; the exact running order is on /agenda. */
-function calendarUrl(name: string, s: ProfileSession) {
-  if (!s.start) return null;
-  const end = s.start.replace(/T(\d{2})(\d{2})/, (_, h: string, m: string) =>
-    `T${String((Number(h) + 1) % 24).padStart(2, '0')}${m}`,
-  );
-  const params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: `${s.title} — Shenzhen SEO Conference 2026`,
-    dates: `${s.start}/${end}`,
-    location: s.where,
-    details: `Session with ${name} at the Shenzhen SEO Conference 2026. Full agenda: https://shenzhenseoconference.com/agenda`,
-  });
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
-}
-
 /* ────────────────────────────── ROUTING / SEO ───────────────────────────── */
 
 export function generateStaticParams() {
@@ -92,10 +60,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const flatBio = bioText(p.bio);
   const description = flatBio
     ? flatBio.slice(0, 155)
-    : `${p.name}, ${p.title}, speaking at the Shenzhen SEO Conference 2026.`;
+    : `${p.name}, ${p.title}, speaker at the Shenzhen SEO Conference 2026.`;
 
   return {
-    title: `${p.name} — ${p.title} | Shenzhen SEO Conference 2026`,
+    title: `${p.name}, ${p.title} | Shenzhen SEO Conference 2026`,
     description,
     alternates: { canonical: `https://shenzhenseoconference.com/speakers/${p.slug}` },
     openGraph: {
@@ -105,6 +73,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: [p.img],
       type: 'profile',
     },
+    twitter: { card: 'summary', title: `${p.name} at the Shenzhen SEO Conference 2026`, images: [p.img] },
   };
 }
 
@@ -162,9 +131,9 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
       <section className="bg-[#03060d]">
         <div className="container pt-8 md:pt-12 pb-12 md:pb-16">
           <div className="flex items-center gap-3 uppercase mb-10 md:mb-14" style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.06em' }}>
-            <Link href="/speakers" className="inline-flex items-center gap-3 text-white/85 hover:text-white transition-colors">
+            <Link href="/2026/speakers" className="inline-flex items-center gap-3 text-white/85 hover:text-white transition-colors">
               <BackArrow className="w-5 h-5" />
-              All Speakers
+              All 2026 Speakers
             </Link>
             <span className="text-white/25">/</span>
             <span style={{ color: '#5DAEDB' }}>{s.name}</span>
@@ -229,7 +198,6 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
       <section className="bg-[#03060d]">
         <div className="container py-12 md:py-16 flex flex-col gap-6 md:gap-8">
           {s.sessions.map((sess, i) => {
-            const cal = calendarUrl(s.name, sess);
             // Most speakers have one talk and one shared description; a speaker
             // with two talks carries a description on each session instead.
             const desc = sess.description ?? (i === 0 ? s.description : []);
@@ -282,17 +250,11 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
                       </div>
                     )}
                     <div className="mt-8 md:mt-auto md:pt-8 flex flex-col sm:flex-row gap-4 md:justify-end">
-                      {cal && (
-                        <a href={cal} target="_blank" rel="noopener noreferrer" className={`${btnBase} gradient-cta keep-icon`}>
-                          <CalendarIcon className="w-4 h-4" />
-                          Add to Calendar
-                        </a>
-                      )}
-                      {/* Deep link, not just /agenda: the agenda page is very
+                      {/* Deep link, not just /2026/agenda: that page is very
                           long and a speaker looking for their own slot should
                           land on it rather than start scrolling. */}
                       <Link href={agendaAnchor(sess.when)} className={`${btnBase} border border-white/40 hover:bg-white hover:text-[#03060d] transition-colors`}>
-                        See It On The Agenda
+                        See It On The 2026 Agenda
                         <ArrowUpRight className="w-4 h-4" />
                       </Link>
                     </div>
@@ -314,14 +276,14 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
                   More Speakers
                 </span>
                 <h2 className="display uppercase text-white mt-3" style={{ fontSize: 'clamp(26px, 3.2vw, 40px)', fontWeight: 700, lineHeight: '105%', letterSpacing: '-0.01em' }}>
-                  Also on the lineup.
+                  Also on the 2026 lineup.
                 </h2>
               </div>
               <Link
-                href="/speakers"
+                href="/2026/speakers"
                 className="btn-outline-white display inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[12px] font-bold tracking-[0.18em] uppercase text-white border border-white/40 self-start"
               >
-                See All Speakers
+                See All 2026 Speakers
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
@@ -352,24 +314,7 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
         </section>
       )}
 
-      {/* ── Final CTA ── */}
-      <section className="bg-[#03060d] py-12 md:py-16">
-        <div className="container">
-          <div className="rounded-[28px] py-14 md:py-20 px-6 text-center" style={{ background: 'linear-gradient(160deg, #114555 0%, #0a3142 35%, #06222d 70%, #051820 100%)' }}>
-            <h2 className="display uppercase text-white text-[28px] md:text-[44px] font-semibold leading-[1.1] tracking-[-0.005em] max-w-[920px] mx-auto">
-              One Room. Five Days. September.
-            </h2>
-            <p className="mt-5 max-w-[720px] mx-auto text-white/85" style={{ fontFamily: 'General Sans, system-ui, sans-serif', fontSize: 16, fontWeight: 500, lineHeight: '160%' }}>
-              If the question is whether Shenzhen is worth the trip, the answer is yes. If the
-              question is whether you should wait for 2027, the answer is no. Seats cap at 600.
-            </p>
-            <Link href="/#pricing" className="mt-8 display inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-[12px] font-bold tracking-[0.18em] uppercase gradient-cta text-white">
-              Get Tickets
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <TicketBanner title={<>Join us in Shenzhen, September <span className="whitespace-nowrap">19–24, 2027</span>.</>} />
 
       <Footer linkBase="/" />
       <BackToTop />

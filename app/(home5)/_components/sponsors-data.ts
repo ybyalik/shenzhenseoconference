@@ -1,6 +1,6 @@
-// Single source of truth for the 2026 sponsor lineup, shared by the /sponsors
-// page and the home page sponsors section so they stay in sync (same sponsors,
-// same order). Update logos/order here and both pages reflect it.
+// Single source of truth for sponsor logos: the 2026 lineup shown on /2026 and
+// /2026/sponsors, and the 2027 sponsors shown on the home page and /sponsors.
+// Add a new 2027 sponsor to SPONSORS_2027 at the bottom and both pages show it.
 //
 // About `h`: it is the rendered height in px, and it is NOT the same number for
 // every logo in a tier. Logos are drawn at different scales inside their own
@@ -53,3 +53,37 @@ export const SPONSORS_2026: {
     { src: '/assets/bridge-the-gap.webp', alt: 'Bridge the Gap', h: 30, href: 'https://bridgethegap.ai/' },
   ],
 };
+
+export const SPONSORS_2027: {
+  tier: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
+  logo: Logo;
+  /** True shows the "Returning Sponsor 2026" label. */
+  returning: boolean;
+}[] = [
+  {
+    tier: 'Gold',
+    logo: { src: '/assets/swishdm.webp', alt: 'Swish', h: 42, href: 'https://swishdm.com/' },
+    returning: true,
+  },
+  {
+    tier: 'Silver',
+    logo: { src: '/assets/meup.png', alt: 'MeUP', h: 30, href: 'https://meup.com/' },
+    returning: true,
+  },
+  {
+    tier: 'Silver',
+    logo: { src: '/figma-assets/sponsor-dynadot.png', alt: 'Dynadot', h: 40, href: 'https://www.dynadot.com/' },
+    returning: true,
+  },
+  {
+    // Drawn with thin lines, so it needs more height than its neighbours.
+    tier: 'Silver',
+    logo: { src: '/assets/nozzle.webp', alt: 'Nozzle', h: 48, href: 'https://nozzle.io/' },
+    returning: false,
+  },
+  {
+    tier: 'Bronze',
+    logo: { src: '/assets/cloom-tech.webp', alt: 'Cloom Tech', h: 44, href: 'https://cloomtech.com/' },
+    returning: true,
+  },
+];

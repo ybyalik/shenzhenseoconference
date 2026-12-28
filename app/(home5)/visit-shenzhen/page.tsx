@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
+import { EVENT } from '@/lib/event-2027';
 import { ArrowUpRight, BackToTop, Footer, Nav } from '../_components/shared';
 
 /* ────────────────────────────────── DATA ─────────────────────────────────── */
@@ -15,6 +16,7 @@ const PLAN_THE_TRIP = [
   { label: 'CONNECTION', href: '#connection' },
   { label: 'LANGUAGE', href: '#language' },
   { label: 'PACKING & WEATHER', href: '#packing' },
+  { label: 'COMBINE YOUR TRIP', href: '#combine' },
 ];
 
 const EXPLORE = [
@@ -23,54 +25,40 @@ const EXPLORE = [
   { label: 'NATURE & SIDE TRIPS', href: '#nature' },
 ];
 
+/** When the lists below were last compared with official sources. */
+const VISA_CHECKED = 'December 27, 2026';
+
+// The 49 countries in the Chinese embassy notice of December 7, 2026:
+// up to 30 days without a visa, until December 31, 2028.
 const VISA_FREE_COUNTRIES = [
   { flag: '🇦🇩', name: 'Andorra' },
-  { flag: '🇦🇬', name: 'Antigua and Barbuda' },
-  { flag: '🇦🇱', name: 'Albania' },
-  { flag: '🇦🇲', name: 'Armenia' },
   { flag: '🇦🇷', name: 'Argentina' },
   { flag: '🇦🇺', name: 'Australia' },
   { flag: '🇦🇹', name: 'Austria' },
-  { flag: '🇦🇿', name: 'Azerbaijan' },
-  { flag: '🇧🇸', name: 'Bahamas' },
   { flag: '🇧🇭', name: 'Bahrain' },
-  { flag: '🇧🇧', name: 'Barbados' },
-  { flag: '🇧🇾', name: 'Belarus' },
-  { flag: '🇧🇦', name: 'Bosnia and Herzegovina' },
   { flag: '🇧🇪', name: 'Belgium' },
   { flag: '🇧🇷', name: 'Brazil' },
-  { flag: '🇧🇳', name: 'Brunei' },
   { flag: '🇧🇬', name: 'Bulgaria' },
   { flag: '🇨🇦', name: 'Canada' },
   { flag: '🇨🇱', name: 'Chile' },
   { flag: '🇭🇷', name: 'Croatia' },
   { flag: '🇨🇾', name: 'Cyprus' },
   { flag: '🇩🇰', name: 'Denmark' },
-  { flag: '🇩🇲', name: 'Dominica' },
-  { flag: '🇪🇨', name: 'Ecuador' },
   { flag: '🇪🇪', name: 'Estonia' },
   { flag: '🇫🇮', name: 'Finland' },
-  { flag: '🇫🇯', name: 'Fiji' },
   { flag: '🇫🇷', name: 'France' },
-  { flag: '🇬🇪', name: 'Georgia' },
   { flag: '🇩🇪', name: 'Germany' },
   { flag: '🇬🇷', name: 'Greece' },
-  { flag: '🇬🇩', name: 'Grenada' },
   { flag: '🇭🇺', name: 'Hungary' },
   { flag: '🇮🇸', name: 'Iceland' },
   { flag: '🇮🇪', name: 'Ireland' },
   { flag: '🇮🇹', name: 'Italy' },
   { flag: '🇯🇵', name: 'Japan' },
-  { flag: '🇰🇿', name: 'Kazakhstan' },
   { flag: '🇰🇼', name: 'Kuwait' },
   { flag: '🇱🇻', name: 'Latvia' },
   { flag: '🇱🇮', name: 'Liechtenstein' },
   { flag: '🇱🇺', name: 'Luxembourg' },
   { flag: '🇲🇹', name: 'Malta' },
-  { flag: '🇲🇾', name: 'Malaysia' },
-  { flag: '🇲🇻', name: 'Maldives' },
-  { flag: '🇲🇺', name: 'Mauritius' },
-  { flag: '🇲🇳', name: 'Mongolia' },
   { flag: '🇲🇨', name: 'Monaco' },
   { flag: '🇲🇪', name: 'Montenegro' },
   { flag: '🇳🇱', name: 'The Netherlands' },
@@ -81,38 +69,64 @@ const VISA_FREE_COUNTRIES = [
   { flag: '🇵🇪', name: 'Peru' },
   { flag: '🇵🇱', name: 'Poland' },
   { flag: '🇵🇹', name: 'Portugal' },
-  { flag: '🇶🇦', name: 'Qatar' },
   { flag: '🇷🇴', name: 'Romania' },
   { flag: '🇷🇺', name: 'Russia' },
-  { flag: '🇼🇸', name: 'Samoa' },
-  { flag: '🇸🇲', name: 'San Marino' },
   { flag: '🇸🇦', name: 'Saudi Arabia' },
-  { flag: '🇷🇸', name: 'Serbia' },
-  { flag: '🇸🇨', name: 'Seychelles' },
-  { flag: '🇸🇬', name: 'Singapore' },
-  { flag: '🇸🇧', name: 'Solomon Islands' },
   { flag: '🇸🇰', name: 'Slovakia' },
   { flag: '🇸🇮', name: 'Slovenia' },
   { flag: '🇰🇷', name: 'South Korea' },
   { flag: '🇪🇸', name: 'Spain' },
-  { flag: '🇸🇷', name: 'Suriname' },
   { flag: '🇸🇪', name: 'Sweden' },
   { flag: '🇨🇭', name: 'Switzerland' },
+  { flag: '🇬🇧', name: 'United Kingdom' },
+  { flag: '🇺🇾', name: 'Uruguay' },
+];
+
+// Countries with their own visa agreement with China. The length of stay is
+// set by each agreement.
+const AGREEMENT_COUNTRIES = [
+  { flag: '🇦🇬', name: 'Antigua and Barbuda' },
+  { flag: '🇦🇱', name: 'Albania' },
+  { flag: '🇦🇲', name: 'Armenia' },
+  { flag: '🇦🇿', name: 'Azerbaijan' },
+  { flag: '🇧🇸', name: 'Bahamas' },
+  { flag: '🇧🇧', name: 'Barbados' },
+  { flag: '🇧🇾', name: 'Belarus' },
+  { flag: '🇧🇦', name: 'Bosnia and Herzegovina' },
+  { flag: '🇧🇳', name: 'Brunei' },
+  { flag: '🇩🇲', name: 'Dominica' },
+  { flag: '🇪🇨', name: 'Ecuador' },
+  { flag: '🇫🇯', name: 'Fiji' },
+  { flag: '🇬🇪', name: 'Georgia' },
+  { flag: '🇬🇩', name: 'Grenada' },
+  { flag: '🇰🇿', name: 'Kazakhstan' },
+  { flag: '🇲🇾', name: 'Malaysia' },
+  { flag: '🇲🇻', name: 'Maldives' },
+  { flag: '🇲🇺', name: 'Mauritius' },
+  { flag: '🇲🇳', name: 'Mongolia' },
+  { flag: '🇶🇦', name: 'Qatar' },
+  { flag: '🇼🇸', name: 'Samoa' },
+  { flag: '🇸🇲', name: 'San Marino' },
+  { flag: '🇷🇸', name: 'Serbia' },
+  { flag: '🇸🇨', name: 'Seychelles' },
+  { flag: '🇸🇬', name: 'Singapore' },
+  { flag: '🇸🇧', name: 'Solomon Islands' },
+  { flag: '🇸🇷', name: 'Suriname' },
   { flag: '🇹🇴', name: 'Tonga' },
   { flag: '🇹🇭', name: 'Thailand' },
   { flag: '🇦🇪', name: 'United Arab Emirates' },
-  { flag: '🇬🇧', name: 'United Kingdom' },
-  { flag: '🇺🇾', name: 'Uruguay' },
   { flag: '🇺🇿', name: 'Uzbekistan' },
 ];
 
 const TRANSIT_COUNTRIES = [
   { flag: '🇨🇿', name: 'Czech Republic' },
   { flag: '🇮🇩', name: 'Indonesia' },
+  { flag: '🇰🇬', name: 'Kyrgyzstan' },
   { flag: '🇱🇹', name: 'Lithuania' },
   { flag: '🇲🇽', name: 'Mexico' },
   { flag: '🇺🇦', name: 'Ukraine' },
   { flag: '🇺🇸', name: 'United States' },
+  { flag: '🇻🇳', name: 'Vietnam' },
 ];
 
 /* ────────────────────────────────── HERO ─────────────────────────────────── */
@@ -157,7 +171,7 @@ function Hero() {
               lineHeight: '160%',
             }}
           >
-            September 14–18, 2026
+            {EVENT.dates}
           </span>
           <span className="hidden sm:block w-1 h-1 rounded-full bg-white/70" aria-hidden />
           <span
@@ -305,7 +319,7 @@ function Visa() {
         >
           <span className="block md:inline">Visa.</span>
           <span className="hidden md:inline"> </span>
-          <span className="block md:inline">Most passports:</span>
+          <span className="block md:inline">Many passports:</span>
           <span className="hidden md:inline"> </span>
           <span className="block md:inline">None needed.</span>
         </h2>
@@ -320,12 +334,14 @@ function Visa() {
             lineHeight: '150%',
           }}
         >
-          China allows visa-free entry for 80 passports, typically for 30 days. Exceptions include
-          Mauritius which is granted a 60-day stay, and Albania, Armenia, Bosnia and Herzegovina,
-          and San Marino that qualify for 90 days.
+          Many passport holders can enter China without a visa, most of them for up to 30 days.
+          Find your country below.
+        </p>
+        <p className="mt-4 max-w-[680px] text-[15px] font-semibold text-white/90 leading-[1.6]">
+          Last checked: {VISA_CHECKED}. Please confirm with the Chinese embassy before you book.
         </p>
 
-        {/* Country card */}
+        {/* Countries on the 30-day visa-free list */}
         <div
           className="mt-10 md:mt-12 flex flex-col items-start gap-6 md:gap-8 self-stretch p-6 md:p-12"
           style={{
@@ -344,10 +360,58 @@ function Visa() {
               letterSpacing: '0.7px',
             }}
           >
-            Visa-Free Countries (80)
+            Visa-Free for up to 30 Days ({VISA_FREE_COUNTRIES.length} Countries)
           </div>
+          <p className="-mt-3 md:-mt-4 max-w-[760px] text-[15px] text-white/70 leading-[1.6]">
+            This policy runs until December 31, 2028.
+          </p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-5 w-full">
             {VISA_FREE_COUNTRIES.map((c) => (
+              <li
+                key={c.name}
+                className="flex items-center gap-3 text-[14px] md:text-[18px]"
+                style={{
+                  color: '#F9F9F9',
+                  fontFamily: 'General Sans, system-ui, sans-serif',
+                  fontWeight: 500,
+                  lineHeight: 'normal',
+                }}
+              >
+                <span className="text-[20px] leading-none" aria-hidden>
+                  {c.flag}
+                </span>
+                {c.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Countries with their own agreement */}
+        <div
+          className="mt-8 md:mt-10 flex flex-col items-start gap-6 md:gap-8 self-stretch p-6 md:p-12"
+          style={{
+            borderRadius: 40,
+            border: '1px solid rgba(249, 249, 249, 0.20)',
+          }}
+        >
+          <div
+            className="uppercase"
+            style={{
+              color: '#118BAC',
+              fontFamily: 'General Sans, system-ui, sans-serif',
+              fontSize: 14,
+              fontWeight: 700,
+              lineHeight: '150%',
+              letterSpacing: '0.7px',
+            }}
+          >
+            Visa-Free Under a Separate Agreement ({AGREEMENT_COUNTRIES.length} Countries)
+          </div>
+          <p className="-mt-3 md:-mt-4 max-w-[760px] text-[15px] text-white/70 leading-[1.6]">
+            Each agreement has its own rules. The stay is 30 days for most of them, 60 days for Mauritius, and 90 days for Albania, Armenia, Bosnia and Herzegovina, and San Marino.
+          </p>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-5 w-full">
+            {AGREEMENT_COUNTRIES.map((c) => (
               <li
                 key={c.name}
                 className="flex items-center gap-3 text-[14px] md:text-[18px]"
@@ -386,7 +450,7 @@ function Visa() {
               letterSpacing: '0.7px',
             }}
           >
-            240-Hour Visa-Free Transit (6 Countries)
+            240-Hour Visa-Free Transit ({TRANSIT_COUNTRIES.length} Countries)
           </div>
           <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 w-full">
             {TRANSIT_COUNTRIES.map((c) => (
@@ -644,8 +708,9 @@ function Visa() {
               If you are flying round-trip into Hong Kong and your itinerary doesn&apos;t qualify for the{' '}
               <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>240-hour (10-day)</strong> transit policy (which
               strictly requires onward travel to a third country), a{' '}
-              <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>5-Day Shenzhen Visa on Arrival (VOA)</strong> is your
-              best option.
+              <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>5-Day Shenzhen Visa on Arrival (VOA)</strong> may be
+              an option. The rules for this visa change often, so please confirm them with the port visa office
+              before you book.
             </p>
             <p style={{ color: '#F9F9F9', opacity: 0.78, fontFamily: 'General Sans, system-ui, sans-serif', fontSize: 15, fontWeight: 500, lineHeight: '170%' }}>
               <strong style={{ color: '#F9F9F9', fontWeight: 600 }}>How it works:</strong> You bypass the embassy entirely
@@ -1524,8 +1589,8 @@ function Language() {
               // MOBILE_BODY_16
             }}
           >
-            All conference sessions are in English (live EN &lt;&gt; CN interpretation provided on
-            Days 3 and 4).
+            All conference sessions are in English. There is English to Mandarin interpretation on
+            the main stage, Days 3 and 4.
           </p>
         </div>
 
@@ -2179,7 +2244,7 @@ function PackingWeather() {
             fontWeight: 700,
           }}
         >
-          Mid-September in Shenzhen
+          Late September in Shenzhen
         </h2>
         <p
           className="mt-4 max-w-[920px] text-[14px] md:text-[16px] leading-[170%] md:leading-[180%]"
@@ -2283,6 +2348,48 @@ function PackingWeather() {
   );
 }
 
+/* ──────────────────────────── COMBINE YOUR TRIP ──────────────────────────── */
+
+// Search SEOul usually follows in South Korea. Add it here once its 2027 dates
+// are confirmed.
+const NEARBY_EVENTS = [
+  { name: 'brightonSEO San Diego', where: 'United States', when: 'September 9–10', ours: false },
+  { name: 'SaaS SEO Alliance', where: 'Dubai', when: 'September 10–12', ours: false },
+  { name: 'Shenzhen SEO Conference', where: 'China', when: 'September 19–24', ours: true },
+];
+
+function CombineYourTrip() {
+  return (
+    <section id="combine" className="bg-[#03060d] scroll-mt-20">
+      <div className="container pb-16 md:pb-24">
+        <h2 className="display uppercase text-[28px] md:text-[36px] font-semibold leading-[1.2] text-white">
+          Combine your trip
+        </h2>
+        <p className="mt-4 max-w-[760px] text-[15px] md:text-[16px] text-white/80 leading-[1.7]">
+          Other SEO events in September 2027 that fit around ours. Check each event&apos;s own site
+          before you book.
+        </p>
+        <ul className="mt-8 max-w-[860px] space-y-3">
+          {NEARBY_EVENTS.map((e) => (
+            <li
+              key={e.name}
+              className={`flex flex-col gap-1 rounded-xl border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
+                e.ours ? 'border-[#EB3030]/50 bg-[#EB3030]/10' : 'border-white/10 bg-white/[0.03]'
+              }`}
+            >
+              <div>
+                <div className="text-[16px] font-semibold text-white">{e.name}</div>
+                <div className="text-[14px] text-white/65">{e.where}</div>
+              </div>
+              <div className="text-[15px] font-semibold text-[#86DFF7]">{e.when}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ─────────────────────────────── FINAL CTA ───────────────────────────────── */
 
 function FinalCta() {
@@ -2350,6 +2457,7 @@ export default function VisitShenzhenPage() {
       <Food />
       <NatureSideTrips />
       <PackingWeather />
+      <CombineYourTrip />
       <FinalCta />
       <Footer linkBase="/" />
       <BackToTop />

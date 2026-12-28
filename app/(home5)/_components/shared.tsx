@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useState, type RefObject } from 'react';
 
 import { NewsletterModal } from './newsletter-modal';
-import { WaitlistModal, openWaitlist } from './waitlist';
 
 /** Tracks which carousel card is currently in view inside a scroll-snap container. */
 export function useCarouselActive(trackRef: RefObject<HTMLDivElement | null>) {
@@ -45,6 +44,12 @@ export function CarouselDots({ count, active }: { count: number; active: number 
     </div>
   );
 }
+
+export const PAST_EVENTS = [
+  { label: '2026', href: '/2026' },
+  { label: '2025', href: '/2025' },
+  { label: '2019', href: '/2019' },
+];
 
 export const NAV_ITEMS = [
   { label: 'HOME', anchor: '#top' },
@@ -362,8 +367,8 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
             : 'bg-transparent'
         }`}
       >
-        <div className="container flex items-center justify-between h-[72px] lg:h-[88px]">
-          <Link href="/" className="flex items-center" aria-label="Shenzhen SEO Conference">
+        <div className="container flex items-center justify-between h-[72px] lg:h-[88px] min-[1024px]:max-[1099px]:!px-12">
+          <Link href="/" className="flex flex-none items-center" aria-label="Shenzhen SEO Conference">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-white.webp"
@@ -372,8 +377,8 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
             />
           </Link>
 
-          <div className="hidden lg:flex items-center" style={{ gap: '42px' }}>
-            <nav className="flex items-center" style={{ gap: '32px' }}>
+          <div className="hidden lg:flex items-center gap-4 xl:gap-[42px]">
+            <nav className="flex items-center gap-3.5 xl:gap-8">
               {NAV_ITEMS.map((n) => {
                 const isActive = current === n.label;
                 return (
@@ -382,13 +387,12 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
                     href={resolveHref(n.anchor, linkBase)}
                     className={`${
                       isActive ? 'text-[#EB3030]' : 'text-[#F9F9F9] hover:text-[#EB3030]'
-                    } transition-colors`}
+                    } transition-colors whitespace-nowrap tracking-[0.3px] xl:tracking-[1px]`}
                     style={{
                       fontFamily: 'General Sans, system-ui, sans-serif',
                       fontSize: 12,
                       fontWeight: 600,
                       lineHeight: '20px',
-                      letterSpacing: '1px',
                     }}
                   >
                     {n.label}
@@ -396,7 +400,7 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
                 );
               })}
             </nav>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-2 xl:gap-5">
               <button
                 type="button"
                 aria-label="Subscribe to our newsletter"
@@ -406,16 +410,13 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
               >
                 <EmailIcon className="w-[19px] h-[19px]" />
               </button>
-              {/* The 2027 presale is closed, so this opens the "get notified"
-                  sign-up rather than linking to a page nobody can buy from. */}
-              <button
-                type="button"
-                onClick={openWaitlist}
-                className="display inline-flex items-center gap-3 px-5 py-3 rounded-full text-[12px] font-bold tracking-[0.18em] text-white gradient-cta"
+              <Link
+                href="/#pricing"
+                className="display inline-flex items-center gap-3 px-5 py-3 rounded-full text-[12px] font-bold tracking-[0.18em] text-white gradient-cta whitespace-nowrap"
               >
-                2027 TICKETS
+                GET TICKETS
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -493,15 +494,27 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
                 );
               })}
             </ul>
+            <div className="mt-10 border-t border-white/10 pt-6">
+              <div className="text-[14px] font-semibold text-white/60">Past events</div>
+              <div className="mt-4 flex gap-6">
+                {PAST_EVENTS.map((e) => (
+                  <Link
+                    key={e.href}
+                    href={e.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="display text-[18px] font-medium text-white"
+                  >
+                    {e.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </nav>
 
           <div className="px-6 pb-8 pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                openWaitlist();
-              }}
+            <Link
+              href="/#pricing"
+              onClick={() => setMenuOpen(false)}
               className="display rounded-full gradient-cta uppercase"
               style={{
                 display: 'flex',
@@ -520,7 +533,7 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
                   lineHeight: '28px',
                 }}
               >
-                2027 TICKETS
+                GET TICKETS
               </span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -535,18 +548,22 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
                   fill="currentColor"
                 />
               </svg>
-            </button>
+            </Link>
           </div>
         </div>
       )}
 
       <NewsletterModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
-      <WaitlistModal />
     </>
   );
 }
 
 export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
+  // Starts at 2027 and follows the calendar in Shenzhen from then on.
+  const [year, setYear] = useState('2027');
+  useEffect(() => {
+    setYear(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Shanghai', year: 'numeric' }).format(new Date()));
+  }, []);
   const navLinks = [
     { label: 'HOME', anchor: '#top' },
     { label: 'SPEAKERS', anchor: '/speakers' },
@@ -558,7 +575,7 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
   return (
     <footer className="bg-[#06222d]">
       <div className="container py-16 md:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_1fr]">
           <div>
             <div className="flex items-center mb-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -571,14 +588,13 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
             <p className="text-[16px] md:text-[18px] text-white/85 mb-6">
               Connecting Eastern and Western SEO
             </p>
-            <button
-              type="button"
-              onClick={openWaitlist}
+            <Link
+              href="/#pricing"
               className="display inline-flex items-center gap-2 px-5 py-3 rounded-full text-[12px] font-semibold tracking-[0.16em] gradient-cta text-white"
             >
-              GET NOTIFIED FOR 2027
+              GET TICKETS
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </Link>
 
           </div>
 
@@ -628,6 +644,22 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
           </div>
 
           <div>
+            <div className="display text-[14px] font-semibold tracking-[0.2em] mb-5">PAST EVENTS</div>
+            <ul className="space-y-3">
+              {PAST_EVENTS.map((e) => (
+                <li key={e.href}>
+                  <Link
+                    href={e.href}
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[0.06em] text-white/75 hover:text-white"
+                  >
+                    {e.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <div className="display text-[14px] font-semibold tracking-[0.2em] mb-5">MISC</div>
             <ul className="space-y-3">
               {[
@@ -649,7 +681,7 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
         </div>
         <hr className="my-12 border-white/10" />
         <div className="flex flex-col md:flex-row md:items-center md:justify-end gap-3 text-[14px] text-white/60">
-          <div>© 2026 Shenzhen SEO Conference. Owned by Action Digital Publishing LLC (USA). Local Partner in China: 梦泰吉（武汉市）商务咨询有限责任公司</div>
+          <div>© {year} Shenzhen SEO Conference. Owned by Action Digital Publishing LLC (USA). Local Partner in China: 梦泰吉（武汉市）商务咨询有限责任公司</div>
         </div>
       </div>
     </footer>
