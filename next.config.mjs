@@ -44,7 +44,7 @@ const nextConfig = {
       // The preview address is for the team only, so keep it out of search engines.
       {
         source: '/:path*',
-        has: [{ type: 'host', value: 'preview.shenzhenseoconference.com' }],
+        has: [{ type: 'host', value: 'szseo.bridgethegap.ai' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
