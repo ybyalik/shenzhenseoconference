@@ -57,18 +57,22 @@ export const SPONSORS_2026: {
 export const SPONSORS_2027: {
   tier: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
   logo: Logo;
-  /** True shows the "Returning Sponsor 2026" label. */
+  /** True shows that they also sponsored in 2026. */
   returning: boolean;
+  /** True puts the logo on the homepage. JP says when to add each one. */
+  home?: boolean;
 }[] = [
   {
     tier: 'Gold',
     logo: { src: '/assets/swishdm.webp', alt: 'Swish', h: 42, href: 'https://swishdm.com/' },
     returning: true,
+    home: true,
   },
   {
     tier: 'Silver',
     logo: { src: '/assets/meup.png', alt: 'MeUP', h: 30, href: 'https://meup.com/' },
     returning: true,
+    home: true,
   },
   {
     tier: 'Silver',

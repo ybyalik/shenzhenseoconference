@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { EVENT, isEarlyBird } from '@/lib/event-2027';
+import { faqSchema } from '@/lib/faq-2027';
 import { homeSchema } from '@/lib/event-series-schema';
 import { pageMeta } from '@/lib/seo';
 import { HomePage } from './_components/HomePage';
@@ -27,6 +28,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema(earlyBird)) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <HomePage earlyBird={earlyBird} />
     </>
   );

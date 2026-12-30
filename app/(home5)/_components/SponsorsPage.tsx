@@ -13,7 +13,7 @@ import {
   Testimonials2026Video,
   useEarlyBird,
 } from './blocks';
-import { QUOTES_2025 } from './quotes';
+import { SPONSOR_QUOTES } from './quotes';
 import { ArrowUpRight, BackToTop, Footer, Nav } from './shared';
 
 const REASONS = [
@@ -27,7 +27,7 @@ const REASONS = [
     n: '02',
     title: 'Both Sides of the Market.',
     body:
-      'In 2026, 481 attendees came from 49 countries, and 51% were Chinese. Brands going global, international agencies and tool buyers, all in the same venue.',
+      'In 2026, 481 participants came from 49 countries, and 51% were Chinese. Brands going global, international agencies and tool buyers, all in the same venue.',
   },
   {
     n: '03',
@@ -531,7 +531,7 @@ function QuoteBlock() {
           <p className="mt-3 text-center text-[14px] text-white/60">Filmed at the 2026 conference.</p>
         </div>
         <div className="mt-10 lg:mt-14">
-          <QuoteGrid quotes={QUOTES_2025.sponsors} />
+          <QuoteGrid quotes={SPONSOR_QUOTES} />
         </div>
       </div>
     </section>

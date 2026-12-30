@@ -19,7 +19,7 @@ export default function Sponsors2026Page() {
         title="2026 Sponsors"
         dates="September 14–18, 2026"
         intro="Thank you to the 19 sponsors who made the 2026 conference possible."
-        image="/assets/2026/sponsor-expo.webp"
+        image="/assets/2026/sponsor-group.webp"
       />
       <section className="bg-[#03060d] pb-14 lg:pb-24">
         <div className="container">

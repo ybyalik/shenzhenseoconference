@@ -1,6 +1,21 @@
 import type { Quote } from './blocks';
 
-/** Quotes from the 2025 conference. The year is printed next to each name. */
+/** Quotes from the 2025 and 2026 conferences. The year is printed next to each name. */
+const JODIE: Quote = {
+  name: 'Jodie Chan',
+  role: 'SVP of Product & Strategic Partnerships, Chinafy',
+  year: '2026',
+  img: '/assets/home/jodie-chan.webp',
+  text: "The topics are very sharp. They're very fast. They're very focused, and people are very good at what they do and talk about.",
+};
+const SWISHDM: Quote = {
+  name: 'SwishDM',
+  role: '2026 sponsor',
+  year: '2026',
+  img: '/assets/swishdm.webp',
+  logo: true,
+  text: 'SwishDM had an excellent trip to ShenzhenSEO 2026, the team was supportive, the attendees were really high quality, and the show was great! We will for sure be back to sponsor again in 2027!',
+};
 const MIKE_HOME: Quote = {
   name: 'Mike Dee',
   role: 'YouTube creator with over 1 million subscribers',
@@ -44,8 +59,14 @@ const HOMMER: Quote = {
   text: '深圳SEO大会是一个非常有价值的平台，让我有机会接触优秀的人、优秀的公司，以及关于 SEO 和 GEO 的新想法 … 我也是 John 的粉丝，也真心希望这个大会能够持续成长、越办越好。',
 };
 
+/**
+ * WAIT FOR JP'S OK ON JODIE'S QUOTE before the page goes live. Without it,
+ * swap JODIE for MADS here.
+ */
+export const HOME_QUOTES = [JODIE, MIKE_HOME, ZACK];
+
+export const SPONSOR_QUOTES = [SWISHDM, MARC, HOMMER];
+
 export const QUOTES_2025 = {
-  home: [MIKE_HOME, MADS, ZACK],
-  sponsors: [MARC, HOMMER],
   all: [MIKE_HOME, MADS, ZACK, STEWART, MARC, HOMMER],
 };

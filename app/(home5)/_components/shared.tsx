@@ -335,7 +335,6 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('#top');
   const [scrolled, setScrolled] = useState(false);
-  const [subscribeOpen, setSubscribeOpen] = useState(false);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -401,15 +400,6 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
               })}
             </nav>
             <div className="flex items-center gap-2 xl:gap-5">
-              <button
-                type="button"
-                aria-label="Subscribe to our newsletter"
-                title="Subscribe to our newsletter"
-                onClick={() => setSubscribeOpen(true)}
-                className="grid place-items-center w-9 h-9 rounded-full text-[#F9F9F9] hover:text-[#EB3030] transition-colors"
-              >
-                <EmailIcon className="w-[19px] h-[19px]" />
-              </button>
               <Link
                 href="/#pricing"
                 className="display inline-flex items-center gap-3 px-5 py-3 rounded-full text-[12px] font-bold tracking-[0.18em] text-white gradient-cta whitespace-nowrap"
@@ -421,14 +411,6 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
-            <button
-              type="button"
-              aria-label="Subscribe to our newsletter"
-              onClick={() => setSubscribeOpen(true)}
-              className="grid place-items-center w-10 h-10 text-white"
-            >
-              <EmailIcon className="w-[22px] h-[22px]" />
-            </button>
             <button
               type="button"
               aria-label="Open menu"
@@ -552,8 +534,6 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
           </div>
         </div>
       )}
-
-      <NewsletterModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
     </>
   );
 }
@@ -561,6 +541,7 @@ export function Nav({ linkBase = '', current }: { linkBase?: string; current?: s
 export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
   // Starts at 2027 and follows the calendar in Shenzhen from then on.
   const [year, setYear] = useState('2027');
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
   useEffect(() => {
     setYear(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Shanghai', year: 'numeric' }).format(new Date()));
   }, []);
@@ -570,7 +551,6 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
     { label: 'AGENDA', anchor: '/agenda' },
     { label: 'SPONSORS', anchor: '/sponsors' },
     { label: 'VISIT SHENZHEN', anchor: '/visit-shenzhen' },
-    { label: 'CONTACT', anchor: '#contact' },
   ];
   return (
     <footer className="bg-[#06222d]">
@@ -677,6 +657,29 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
                 </li>
               ))}
             </ul>
+            <div className="mt-9">
+              <div className="display text-[14px] font-semibold tracking-[0.2em] mb-5">CONTACT</div>
+              <ul className="space-y-3">
+                <li>
+                  <Link
+                    href={resolveHref('#contact', linkBase)}
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[0.06em] text-white/75 hover:text-white"
+                  >
+                    Contact us
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setSubscribeOpen(true)}
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[0.06em] text-white/75 hover:text-white"
+                  >
+                    <EmailIcon className="w-4 h-4" />
+                    Newsletter
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
         <hr className="my-12 border-white/10" />
@@ -684,6 +687,7 @@ export function Footer({ linkBase = '' }: { linkBase?: string } = {}) {
           <div>© {year} Shenzhen SEO Conference. Owned by Action Digital Publishing LLC (USA). Local Partner in China: 梦泰吉（武汉市）商务咨询有限责任公司</div>
         </div>
       </div>
+      <NewsletterModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
     </footer>
   );
 }

@@ -29,19 +29,47 @@ export const isEarlyBird = (now: number = Date.now()) => now < EARLY_BIRD_ENDS_A
 
 export type TicketId = 'standard' | 'deluxe' | 'vip' | 'team3' | 'team5' | 'team8';
 
+/** The 2027 event on Luma, where tickets are paid for. */
+export const LUMA_EVENT = {
+  id: 'evt-yEDKqGN2IOIq7W4',
+  url: 'https://luma.com/event/evt-yEDKqGN2IOIq7W4',
+} as const;
+
 /**
- * PASTE THE SIX CHECKOUT LINKS HERE, between the quotes.
- * While a link is empty, that ticket's button opens an email to the team
- * instead, so nobody lands on a checkout that is closed.
+ * Luma ticket type IDs. Each button opens the Luma checkout with its own
+ * ticket already picked. The Early Bird ones stop selling on Luma at the end
+ * of March 31, 2027.
+ *
+ * PASTE THE SIX REGULAR-PRICE IDS under `regular` BEFORE APRIL 1. While one is
+ * empty, that button opens an email to the team from April 1, because Luma
+ * would otherwise pick the first ticket still open: the free side event.
  */
-export const CHECKOUT_LINKS: Record<TicketId, string> = {
-  standard: '',
-  deluxe: '',
-  vip: '',
-  team3: '',
-  team5: '',
-  team8: '',
+export const LUMA_TICKETS: Record<'early' | 'regular', Record<TicketId, string>> = {
+  early: {
+    standard: 'ttype-AY7il9YNIjdxTGs',
+    deluxe: 'ttype-aDR62waojHQFSmH',
+    vip: 'ttype-pBLHxiWiD2a8zYh',
+    team3: 'ttype-HbWVG0DrOl2mWDD',
+    team5: 'ttype-IDdiTdOxza7RCjl',
+    team8: 'ttype-8mIp6yU5cQYRsAj',
+  },
+  regular: {
+    standard: '',
+    deluxe: '',
+    vip: '',
+    team3: '',
+    team5: '',
+    team8: '',
+  },
 };
+
+/**
+ * SEATS SOLD SO FAR. Change this one number and the homepage bar, its text
+ * and its length all follow. Count tickets sold on Luma plus those paid
+ * outside it.
+ */
+export const SEATS_SOLD = 114;
+export const SEATS_TOTAL = 400;
 
 /** Party Pass checkout. Until it is filled in, the page says "on sale soon". */
 export const PARTY_PASS_LINK = '';
@@ -128,23 +156,13 @@ export const TEAM_TICKETS: Ticket[] = [
 
 export const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-/* ──────────────────────────────── VIDEO ──────────────────────────────────── */
-
-/**
- * The 30-second 2027 video, shown under the first screen of the homepage.
- * Left empty on purpose: the current file (/video/2027-preview.mp4) still
- * says "Super Early Bird" and "30% off". Put the path of the new cut here and
- * the section appears.
- */
-export const PREVIEW_2027_VIDEO = '';
-
 /* ─────────────────────────────── GUARANTEES ──────────────────────────────── */
 
 export const GUARANTEES = [
   {
     id: 'goal',
     title: 'Hit-your-goal guarantee',
-    body: "Buy a ticket, tell us your goal by August 20, 2027, and join us in Shenzhen. We will help you reach it. If we don't do what we promised, you get a full refund. If we do and you still don't reach your goal, you get half back.",
+    body: "Tell us your goal by August 20, 2027. If you come and don't reach it, you get a partial or full refund.",
   },
   {
     id: 'partnership',
@@ -166,11 +184,11 @@ export type OutlineDay = {
   title: string;
   where: string;
   details: string[];
-  who: string;
-  partyPass?: boolean;
+  /** One label per ticket type. */
+  who: string[];
 };
 
-export const OUTLINE_NOTE = 'Program outline. The full agenda will be published later.';
+export const OUTLINE_NOTE = 'Program outline. The full agenda will be published later. Sponsor booths are open on Days 1–4.';
 
 export const OUTLINE: OutlineDay[] = [
   {
@@ -179,7 +197,7 @@ export const OUTLINE: OutlineDay[] = [
     title: 'Free side event',
     where: 'Venue to be announced',
     details: ['Afternoon talks and networking.'],
-    who: 'Free, by application',
+    who: ['Free, by application'],
   },
   {
     n: 'Day 1',
@@ -187,8 +205,7 @@ export const OUTLINE: OutlineDay[] = [
     title: 'City tours and SEO workshops',
     where: 'The St. Regis Shenzhen',
     details: ['Casual networking party in the evening, venue to be announced.'],
-    who: 'Deluxe, VIP',
-    partyPass: true,
+    who: ['Deluxe', 'VIP'],
   },
   {
     n: 'Day 2',
@@ -199,40 +216,37 @@ export const OUTLINE: OutlineDay[] = [
       'SEO Mastermind in the morning, SEO Matchmaking in the afternoon.',
       'Casual networking party in the evening, venue to be announced.',
     ],
-    who: 'Deluxe, VIP',
-    partyPass: true,
+    who: ['Deluxe', 'VIP'],
   },
   {
     n: 'Day 3',
     date: 'Wednesday, Sep 22',
-    title: 'Main stage talks and sponsor expo',
+    title: 'Main stage talks',
     where: 'The St. Regis Shenzhen',
     details: [
       'Light breakfast, lunch and light dinner.',
       'Opening party, venue to be announced.',
     ],
-    who: 'All ticket holders',
-    partyPass: true,
+    who: ['Standard', 'Deluxe', 'VIP'],
   },
   {
     n: 'Day 4',
     date: 'Thursday, Sep 23',
-    title: 'Main stage talks and sponsor expo',
+    title: 'Main stage talks',
     where: 'The St. Regis Shenzhen',
     details: [
       'Light breakfast, lunch and light dinner.',
       'Closing party, venue to be announced.',
     ],
-    who: 'All ticket holders',
-    partyPass: true,
+    who: ['Standard', 'Deluxe', 'VIP'],
   },
   {
     n: 'Day 5',
     date: 'Friday, Sep 24',
-    title: 'VIP networking and beachfront dinner',
+    title: 'VIP networking',
     where: 'MGM Shenzhen',
-    details: [],
-    who: 'VIP',
+    details: ['Talks and networking in the afternoon. Beachfront dinner and party in the evening.'],
+    who: ['VIP'],
   },
 ];
 
@@ -242,19 +256,20 @@ export const PARTY_PASS_TEXT =
 /* ───────────────────────────── 2026 RESULTS ──────────────────────────────── */
 
 export const STATS_2026: [string, string][] = [
-  ['481', 'Attendees'],
+  ['481', 'Participants'],
   ['49', 'Countries'],
+  ['51%', 'Chinese participants'],
   ['53', 'Speakers'],
   ['19', 'Sponsors'],
 ];
 
 export const PHOTOS_2026: { src: string; alt: string }[] = [
-  { src: '/assets/2026/main-hall.webp', alt: 'The main hall at the 2026 conference, seen from the back of the room' },
-  { src: '/assets/2026/sponsor-expo.webp', alt: 'Attendees at the 2026 sponsor booths' },
-  { src: '/assets/2026/audience-applause.webp', alt: 'The 2026 audience applauding a main stage talk' },
-  { src: '/assets/2026/opening-stage.webp', alt: 'The 2026 main stage with the Shenzhen skyline on screen' },
-  { src: '/assets/2026/stage-duo.webp', alt: 'Two speakers on the 2026 main stage' },
-  { src: '/assets/2026/audience-photos.webp', alt: 'Attendees taking photos of a slide at the 2026 conference' },
+  { src: '/assets/2026/hall-from-back.webp', alt: 'The full main hall at the 2026 conference, seen from the back of the room' },
+  { src: '/assets/2026/skyline-stage.webp', alt: 'The 2026 main stage with the Shenzhen skyline on screen' },
+  { src: '/assets/2026/front-row.webp', alt: 'Attendees in the front row at the 2026 conference' },
+  { src: '/assets/2026/sponsor-booth.webp', alt: 'Attendees talking to a sponsor at the 2026 expo' },
+  { src: '/assets/2026/networking.webp', alt: 'Attendees laughing together during a 2026 coffee break' },
+  { src: '/assets/2026/audience-watching.webp', alt: 'The 2026 audience following a main stage talk' },
 ];
 
 /** The twelve 2026 speakers shown on the homepage, /speakers and /2026. */

@@ -21,7 +21,7 @@ export default function Speakers2026Page() {
         title="2026 Speakers"
         dates="September 14–18, 2026, with free side events on September 12 and 13."
         intro="Open a speaker to read about them and their 2026 session."
-        image="/assets/2026/main-stage-talk.webp"
+        image="/assets/2026/stage-and-crowd.webp"
       />
       <section className="bg-[#03060d] pb-14 lg:pb-24">
         <div className="container">

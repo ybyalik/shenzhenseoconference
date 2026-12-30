@@ -3,34 +3,33 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { Lock } from 'lucide-react';
 
-import { EVENT, PARTY_PASS_LINK, PARTY_PASS_TEXT, PREVIEW_2027_VIDEO } from '@/lib/event-2027';
+import { EVENT } from '@/lib/event-2027';
+import { FAQ_2027, answerParts } from '@/lib/faq-2027';
 import {
   CtaButton,
   Day3Video,
   Guarantees,
+  HomeSponsors2027,
   OutlineList,
   QuoteGrid,
   SectionHead,
-  SponsorCards2027,
   Stats2026,
   Testimonials2026Video,
   TicketBanner,
   Tickets,
-  VideoBlock,
   useEarlyBird,
 } from './blocks';
 import { FeaturedSpeakers } from './lineup-cards';
-import { QUOTES_2025 } from './quotes';
+import { HOME_QUOTES } from './quotes';
 import { ArrowUpRight, BackToTop, CarouselDots, Footer, Nav, WeChatIcon, useCarouselActive } from './shared';
 
 const A = {
   heroBg: '/figma-assets/herohome.jpg',
-  founderPortrait: '/figma-assets/jp-portrait.png',
+  founderPortrait: '/assets/home/founder-jp-zhang.webp',
   founderAvatar: '/figma-assets/jp-avatar.webp',
-  audInternational: '/figma-assets/audience-international.png',
-  audChinese: '/figma-assets/audience-chinese.png',
+  audInternational: '/assets/home/international-participants.webp',
+  audChinese: '/assets/home/chinese-participants.webp',
   why1: '/assets/why-silicon-valley.webp',
   why2: '/assets/1-hour-from-hong-kong.webp',
   why3: '/figma-assets/ea9863f1c46347ee75ce39500df9c0b12b743af6.png',
@@ -157,10 +156,6 @@ function Hero() {
         <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           {/* LEFT: title + date (date below H1 on desktop only; on mobile date is in RIGHT column under the paragraph) */}
           <div className="flex flex-col">
-            <span className="order-first mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#EB3030]/60 bg-[#03060d]/70 px-4 py-2 text-[11px] md:text-[12px] font-bold uppercase tracking-[0.14em] text-[#FF7A7A]">
-              <Lock className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden />
-              Strictly capped at 400 tickets
-            </span>
             <div className="hidden lg:flex order-2 lg:mt-7 items-center gap-3 text-[14px] text-white/90 lg:mb-0">
               <span className="font-bold">{EVENT.dates}</span>
               <span className="w-1 h-1 rounded-full bg-white/55" aria-hidden />
@@ -274,7 +269,7 @@ function Hero() {
                   opacity: 0.6,
                 }}
               >
-                Search Relations, Google | 2025 Keynote Speaker
+                Search Relations, Google | 2025 & 2026 Keynote Speaker
               </span>
             </figcaption>
           </div>
@@ -336,26 +331,37 @@ function Hero() {
                     opacity: 0.6,
                   }}
                 >
-                  Search Relations, Google | 2025 Keynote Speaker
+                  Search Relations, Google | 2025 & 2026 Keynote Speaker
                 </span>
               </figcaption>
             </div>
           </figure>
 
-          {/* What you can count on */}
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 lg:max-w-[600px]">
-            {[
-              '400 tickets at most',
-              'Hit-your-goal guarantee',
-              'Partnership guarantee',
-              'About half Chinese, half international',
-            ].map((t) => (
-              <li key={t} className="flex items-center gap-3 text-[15px] md:text-[16px] font-semibold text-white/90">
-                <CheckIcon className="w-4 h-4 flex-none text-[var(--red)]" />
-                {t}
-              </li>
-            ))}
-          </ul>
+          {/* What to expect in 2027: small on purpose, one row of four on every screen */}
+          <div className="w-full max-w-[340px] lg:w-[340px]">
+            <div className="mb-3 text-[12px] font-semibold text-[#F9F9F9]/60">Expected in 2027</div>
+            <dl className="flex justify-between">
+              {[
+                ['6', 'days'],
+                ['50', 'countries'],
+                ['60', 'speakers'],
+                ['500', 'participants'],
+              ].map(([n, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="mt-[7px] text-[12px] font-medium text-[#F9F9F9]/60">{label}</dt>
+                  <dd className="display text-[22px] font-semibold leading-none text-[#F9F9F9]/90">{n}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-3.5 flex h-[3px] gap-[3px]" aria-hidden="true">
+              <div className="flex-1 rounded-l-full bg-[#118BAC]" />
+              <div className="flex-1 rounded-r-full bg-[#EB3030]" />
+            </div>
+            <div className="mt-[7px] flex justify-between text-[12px] font-medium text-[#F9F9F9]/65">
+              <span>Half international</span>
+              <span>Half Chinese</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -408,14 +414,10 @@ function FounderLetter() {
                   international speakers like <strong className="font-bold text-white">Aleyda Solis</strong>. It worked, but then the world paused.
                 </p>
                 <p>
-                  When we returned in 2025, the scale shifted: 4 days, 500 attendees, and a{' '}
-                  <strong className="font-bold text-white">full English</strong> track on stage.{' '}
-                  <strong className="font-bold text-white">35%</strong> of the room flew in from overseas.
-                </p>
-                <p>
-                  For the first time in my 16-year SEO career, I saw Western SEO entrepreneurs
-                  and professionals sitting directly beside peers from China, Japan, and South
-                  Korea.
+                  When we returned in 2025, the scale shifted: 4 days, 500 participants, and a{' '}
+                  <strong className="font-bold text-white">full English</strong> track on stage. For the first
+                  time in my SEO career, I saw Western SEO entrepreneurs and professionals sitting
+                  directly beside peers from China, Japan, and South Korea.
                 </p>
                 <p>
                   More importantly, they actually started{' '}
@@ -423,9 +425,13 @@ function FounderLetter() {
                   finally built <strong className="font-bold text-white">between East and West</strong> has been the highlight of my career.
                 </p>
                 <p>
-                  In 2026, 481 people from 49 countries joined us. We are back in September 2027,
-                  with 400 tickets at most, and the filter remains the same:{' '}
-                  <strong className="font-bold text-white">no fluff, just practitioners who have done the work</strong>.
+                  In 2026, 481 people came from{' '}
+                  <strong className="font-bold text-white">49 countries</strong>. About half were Chinese,
+                  half international. One room, both sides.
+                </p>
+                <p>
+                  In 2027, we are back for six days. Come with a goal. Leave with{' '}
+                  <strong className="font-bold text-white">growth strategies, confidence and partners</strong>.
                 </p>
                 <p>See you in Shenzhen!</p>
               </div>
@@ -452,22 +458,7 @@ function FounderLetter() {
               </div>
             </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────────────────────── 2027 PREVIEW VIDEO ───────────────────────────── */
-/** Shows only once a new cut of the preview is set in lib/event-2027.ts. */
-function Preview2027() {
-  if (!PREVIEW_2027_VIDEO) return null;
-  return (
-    <section className="bg-[#03060d] py-14 lg:py-24">
-      <div className="container">
-        <SectionHead kicker="2027 in 30 seconds" title="Watch before you decide." />
-        <div className="mt-10 lg:mt-12">
-          <VideoBlock src={PREVIEW_2027_VIDEO} label="Shenzhen SEO Conference 2027 preview" />
-        </div>
+        <Timeline />
       </div>
     </section>
   );
@@ -478,36 +469,28 @@ function Results2026() {
   return (
     <section className="bg-[#03060d] py-14 lg:py-24">
       <div className="container">
-        <SectionHead kicker="Last edition" title="2026 by the numbers" />
+        <SectionHead kicker="Last year in Shenzhen" title="2026 by the numbers" />
         <div className="mt-10 lg:mt-12">
           <Stats2026 />
         </div>
         <div className="mt-10 lg:mt-14">
-          <Day3Video />
-        </div>
-        <div className="mt-10 flex justify-center">
-          <CtaButton href="/2026" variant="outline" className="w-full sm:w-auto">
-            See 2026
-          </CtaButton>
+          <Day3Video caption="The main stage: Day 3 in one minute" poster="/assets/home/video-day-3.webp" />
         </div>
       </div>
     </section>
   );
 }
 
-/* ───────────────────────────── OUR HISTORY ───────────────────────────── */
-function History() {
+/** The four editions, under the founder story. */
+function Timeline() {
   const years = [
     { year: '2019', href: '/2019', text: 'Half-day event, 300 people.' },
-    { year: '2025', href: '/2025', text: '4 days, 500 attendees.' },
-    { year: '2026', href: '/2026', text: '481 attendees from 49 countries.' },
-    { year: '2027', href: '', text: 'September 19–24.' },
+    { year: '2025', href: '/2025', text: '4 days, 500 participants. 35% flew in from overseas.' },
+    { year: '2026', href: '/2026', text: '5 main days and 2 side event days. 481 participants from 49 countries.' },
+    { year: '2027', href: '', text: 'September 19–24. 500 people expected.' },
   ];
   return (
-    <section className="bg-[#03060d] py-12 lg:py-24">
-      <div className="container">
-        <SectionHead kicker="Since 2019" title="Our history" center={false} />
-        <ol className="mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+        <ol className="mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
           {years.map((y) => (
             <li
               key={y.year}
@@ -526,225 +509,146 @@ function History() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
   );
 }
 
 /* ───────────────────────────── AUDIENCES (28:164) ───────────────────────────── */
 function Audiences() {
-  const intl = [
+  const cards = [
     {
-      h: 'China Entry & Strategy',
-      p: "Skip the 6-month consultant hunt. Meet customers, partners, and talent you won't find online.",
-    },
-    {
-      h: 'China Search & AI Ecosystem',
-      p: 'Adapt your marketing strategy for China with actionable insights on Baidu, WeChat, and Douyin.',
-    },
-    {
-      h: 'Discover Shenzhen',
-      p: 'Explore the "Silicon Valley of Hardware" and see how it grew from a village to a global tech city in 40 years.',
-    },
-    {
-      h: 'Not For',
-      p: 'Anyone holding outdated stereotypes of China, non-English speakers, or those without a genuine desire to explore.',
-    },
-  ];
-  const cn = [
-    {
-      h: 'SEO & Growth Strategy',
-      p: 'Master Google, LLMs, YouTube, and more from speakers and practitioners, right here in China.',
-    },
-    {
-      h: 'International Partnerships',
-      p: 'Meet talent and partners from overseas to uncover growth while optimizing operational costs.',
-    },
-    {
-      h: 'Fresh Perspectives',
-      p: 'Connect with global peers to discover high-level ideas and strategies worth compounding over time.',
-    },
-    {
-      h: 'Not For',
-      p: 'beginner SEO/marketers, short-term thinkers, or anyone practicing unethical marketing.',
-    },
-  ];
-
-  const cols = [
-    {
-      title: 'International Attendees',
-      shortTitle: "Int'l Attendees",
-      icon: '/figma-assets/icon-globe.svg',
+      title: 'International',
+      color: '#35B4D6',
       img: A.audInternational,
-      lead: 'Agency founders, fractional SEO/growth advisors, in-house marketers from global martech, and content creators.',
-      items: intl,
+      alt: 'International participants talking at the 2026 conference',
+      position: '50% 35%',
+      lead: 'See the Chinese market with your own eyes.',
+      tags: ['SEO agencies', 'Consultants', 'Marketing tools', 'Brands entering China'],
+      takeHome: [
+        'Contacts at Chinese companies that sell overseas',
+        'A clearer view of whether China fits your business',
+        'Local partners you have met in person',
+      ],
     },
     {
-      title: 'Chinese Attendees',
-      shortTitle: 'Chinese Attendees',
-      icon: '🇨🇳',
+      title: 'Chinese',
+      color: '#FF5A5A',
       img: A.audChinese,
-      lead: 'Founders/CMOs and marketing/growth/SEO managers from B2B manufacturing, B2C/DTC brands, and AI/SaaS companies.',
-      items: cn,
+      alt: 'Chinese participants watching a talk at the 2026 conference',
+      position: '50% 50%',
+      lead: 'Learn what works overseas, without flying out.',
+      tags: [
+        'B2B manufacturers',
+        'E-commerce and D2C brands',
+        'SaaS and AI companies',
+        'SEO and marketing agencies',
+      ],
+      takeHome: [
+        'The latest global SEO and AI search knowledge',
+        'International partners and talent you can work with',
+        'A second opinion on your SEO plan from experienced peers',
+      ],
     },
   ];
 
-  const [activeTab, setActiveTab] = useState(0);
+  const percent = 'display text-[32px] md:text-[48px] font-semibold leading-none text-[#F9F9F9]';
+  const side = 'text-[14px] md:text-[17px] font-semibold text-[#F9F9F9]/75';
 
   return (
     <section className="bg-[#03060d] py-12 lg:py-24">
       <div className="container">
-        {/* Centered on desktop, left-aligned on mobile */}
         <div className="md:text-center">
           <div className="text-[14px] font-bold leading-[150%] tracking-[0.05em] text-[#EB3030] uppercase mb-3">
             WHO IS THIS FOR
           </div>
-          <h2 className="display text-[28px] font-semibold uppercase leading-[1.2] self-stretch text-[#F9F9F9] mb-8 md:mb-16">
+          <h2 className="display text-[28px] font-semibold uppercase leading-[1.2] self-stretch text-[#F9F9F9] mb-8 md:mb-11">
             Two Audiences, One Room
           </h2>
         </div>
 
-        {/* Mobile-only tab bar */}
-        <div className="flex gap-3 mb-8 md:hidden">
-          {cols.map((col, idx) => {
-            const isActive = activeTab === idx;
-            return (
-              <button
-                key={col.title}
-                type="button"
-                onClick={() => setActiveTab(idx)}
-                className="display"
-                style={{
-                  display: 'flex',
-                  height: '80px',
-                  padding: '12px',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-start',
-                  flex: '1 0 0',
-                  borderRadius: '16px',
-                  border: isActive
-                    ? '1px solid #EB3030'
-                    : '1px solid rgba(249, 249, 249, 0.20)',
-                  background: 'transparent',
-                  transition: 'border-color 0.15s ease',
-                }}
-              >
-                {col.icon.startsWith('/') ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={col.icon} alt="" className="w-6 h-6" />
-                ) : (
-                  <span className="text-[20px] leading-none" aria-hidden>
-                    {col.icon}
-                  </span>
-                )}
-                <span
-                  className="uppercase"
-                  style={{
-                    color: '#F9F9F9',
-                    fontSize: '12px',
-                    fontWeight: 800,
-                    lineHeight: '150%',
-                    letterSpacing: '1px',
-                  }}
-                >
-                  {col.shortTitle}
-                </span>
-              </button>
-            );
-          })}
+        {/* Split bar. On phones the small text moves above the numbers. */}
+        <p className="mb-5 text-[14px] text-[#F9F9F9]/60 md:hidden">Who was in the room in 2026</p>
+        <div className="flex items-end justify-between gap-3">
+          <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-3.5">
+            <span className={percent}>49%</span>
+            <span className={side}>International</span>
+          </div>
+          <p className="hidden md:block text-[14px] text-[#F9F9F9]/60">Who was in the room in 2026</p>
+          <div className="flex flex-col items-end gap-2 md:flex-row-reverse md:items-baseline md:gap-3.5">
+            <span className={percent}>51%</span>
+            <span className={side}>Chinese</span>
+          </div>
+        </div>
+        <div className="mt-[18px] mb-8 md:mb-10 flex h-3 gap-1" aria-hidden="true">
+          <div className="w-[49%] rounded-l-full bg-[#118BAC]" />
+          <div className="w-[51%] rounded-r-full bg-[#EB3030]" />
         </div>
 
-        {/* Two columns: flex with 64px gap, each column flex-1 align-stretch */}
-        <div
-          className="flex flex-col md:flex-row md:items-start gap-12"
-          style={{ alignSelf: 'stretch', columnGap: '64px' }}
-        >
-          {cols.map((col, idx) => (
-            <div
-              key={col.title}
-              className={`${activeTab === idx ? 'flex' : 'hidden'} md:flex flex-col items-start`}
-              style={{ flex: '1 0 0', alignSelf: 'stretch' }}
+        <div className="grid gap-6 lg:gap-8 md:grid-cols-2">
+          {cards.map((c) => (
+            <article
+              key={c.title}
+              className="overflow-hidden rounded-3xl border border-white/[0.12] bg-[#06101a]/50"
             >
-              <div className="relative w-full aspect-[560/429] rounded-2xl overflow-hidden mb-7 bg-white/5">
+              <div className="relative aspect-video bg-white/5">
                 <Image
-                  src={col.img}
-                  alt=""
+                  src={c.img}
+                  alt={c.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 560px"
+                  style={{ objectPosition: c.position }}
+                  sizes="(max-width: 768px) 100vw, 624px"
                 />
               </div>
-              <h3
-                className="display uppercase mb-3"
-                style={{
-                  color: '#F9F9F9',
-                  fontSize: '24px',
-                  fontWeight: 600,
-                  lineHeight: '120%',
-                }}
-              >
-                {col.title}
-              </h3>
-              <p
-                className="self-stretch mb-7 max-w-[520px]"
-                style={{
-                  color: '#F9F9F9',
-                  fontSize: '18px',
-                  fontWeight: 500,
-                  lineHeight: '170%',
-                  opacity: 0.8,
-                }}
-              >
-                {col.lead}
-              </p>
-              <ul className="space-y-5">
-                {col.items.map((it) => {
-                  const isNotFor = it.h.toLowerCase().startsWith('not for');
-                  if (isNotFor) {
-                    return (
-                      <li
-                        key={it.h}
-                        className="rounded-2xl border border-white/10 px-5 py-4"
-                      >
-                        <div
-                          style={{
-                            color: '#F9F9F9',
-                            fontSize: '16px',
-                            fontWeight: 500,
-                            lineHeight: '170%',
-                          }}
-                        >
-                          <span style={{ fontWeight: 700 }}>{it.h}:</span>{' '}
-                          <span style={{ opacity: 0.7 }}>{it.p}</span>
-                        </div>
-                      </li>
-                    );
-                  }
-                  return (
-                    <li key={it.h} className="pl-5 border-l-2 border-[var(--red)]">
-                      <div
-                        style={{
-                          color: '#F9F9F9',
-                          fontSize: '16px',
-                          fontWeight: 500,
-                          lineHeight: '170%',
-                        }}
-                      >
-                        <span style={{ fontWeight: 700 }}>{it.h}:</span>{' '}
-                        <span style={{ opacity: 0.7 }}>{it.p}</span>
-                      </div>
+              <div className="px-6 pt-7 pb-8 lg:px-9 lg:pt-[34px] lg:pb-[38px]">
+                <h3 className="display uppercase text-[22px] font-semibold" style={{ color: c.color }}>
+                  {c.title}
+                </h3>
+                <p className="mt-3 text-[18px] lg:text-[20px] font-semibold leading-[1.4] text-[#F9F9F9]">
+                  {c.lead}
+                </p>
+                <ul className="mt-[22px] flex flex-wrap gap-2">
+                  {c.tags.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-full border border-white/[0.22] px-3.5 py-[7px] text-[14px] font-semibold text-[#F9F9F9]/85"
+                    >
+                      {t}
                     </li>
-                  );
-                })}
-              </ul>
-            </div>
+                  ))}
+                </ul>
+                <div className="mt-[30px] border-t border-white/[0.12] pt-[26px]">
+                  <h4 className="mb-4 text-[14px] font-semibold text-[#F9F9F9]/60">What you take home</h4>
+                  <ul>
+                    {c.takeHome.map((t) => (
+                      <li
+                        key={t}
+                        className="flex items-baseline gap-3.5 py-[7px] text-[16px] lg:text-[17px] font-semibold leading-[1.45] text-[#F9F9F9]"
+                      >
+                        <span
+                          className="h-2 w-2 flex-none -translate-y-0.5 rounded-full"
+                          style={{ background: c.color }}
+                          aria-hidden="true"
+                        />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
+
+        <p className="mt-10 mx-auto max-w-[820px] md:text-center text-[16px] md:text-[18px] leading-[1.6] text-[#F9F9F9]/75">
+          This is not for you if you are new to SEO, need every session in Chinese, or are looking for
+          shortcuts.{' '}
+          <strong className="font-bold text-[#F9F9F9]">Come with a goal and an open mind about China.</strong>
+        </p>
       </div>
     </section>
   );
 }
+
 
 /* ───────────────────────────── WHY SHENZHEN (28:210) ───────────────────────────── */
 function WhyShenzhen() {
@@ -823,21 +727,9 @@ function WhyShenzhen() {
               opacity: 0.8,
             }}
           >
-            Most conferences ask you to fly to a city you&apos;ve already been to. This one
-            doesn&apos;t.
-          </p>
-          <p
-            className="self-stretch max-w-[760px] mb-5"
-            style={{
-              color: '#F9F9F9',
-              fontSize: '18px',
-              fontWeight: 500,
-              lineHeight: '160%',
-              opacity: 0.8,
-            }}
-          >
-            Shenzhen went from a fishing village to a global tech city in forty years. 18 million
-            people. Average age 32.
+            Most conferences fly you to a city you already know. This one doesn&apos;t. In forty years,
+            Shenzhen grew from a fishing village into a global tech city of 18 million people, with an
+            average age of 32.
           </p>
           <p
             className="self-stretch max-w-[760px] mb-8 md:mb-14"
@@ -849,8 +741,8 @@ function WhyShenzhen() {
               opacity: 0.8,
             }}
           >
-            More patents are filed here than anywhere else in China. Tencent, DJI, Huawei, and BYD
-            are all headquartered right here.
+            Tencent, DJI, Huawei and BYD are all headquartered here, and more patents are filed here than
+            anywhere else in China.
           </p>
           <a
             href="/visit-shenzhen"
@@ -937,9 +829,10 @@ function Speakers() {
       <div className="container">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <SectionHead
-            kicker="Practitioners, not theorists"
-            title="Past speakers"
-            sub={EVENT.firstSpeakers}
+            kicker="On stage in 2026"
+            title="Practitioners,"
+            dim="not theorists"
+            sub="Twelve of the 53 speakers who joined us in 2026."
             center={false}
           />
           <CtaButton href="/2026/speakers" variant="outline" className="shrink-0">
@@ -947,6 +840,14 @@ function Speakers() {
           </CtaButton>
         </div>
         <FeaturedSpeakers />
+        <div className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8 rounded-2xl border border-white/10 bg-[#06101a]/60 px-6 py-7 md:px-10 md:py-8">
+          <h3 className="display uppercase text-[19px] md:text-[20px] lg:text-[24px] font-semibold leading-[1.3] text-[#F9F9F9]">
+            2027 speakers: to be announced
+          </h3>
+          <p className="text-[16px] font-semibold text-[#86DFF7] md:text-right">
+            The first names will be out in March 2027.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -977,7 +878,7 @@ function Venues() {
       name: 'The St. Regis Shenzhen',
       days: 'Days 1–4',
       img: A.venueStRegis,
-      desc: 'The tallest hotel in Shenzhen. Panoramic views of the bay from the 80th-floor sky lobby. Professionally built for international conferences.',
+      desc: 'A five-star hotel with a 96th-floor lobby and wide views over the city. Professionally built for international conferences.',
       whyTitle: 'Why this one',
       why: "It's what a 5-star conference venue looks like when the city has unlimited ambition.",
       addr: '5016 Shennan E Rd, Luohu District, Shenzhen',
@@ -1105,13 +1006,18 @@ function Testimonials() {
   return (
     <section className="bg-[#03060d] py-12 lg:py-24">
       <div className="container">
-        <SectionHead kicker="In their own words" title="What attendees told us" />
+        <SectionHead kicker="In their own words" title="What participants" dim="told us" />
         <div className="mt-10 lg:mt-12">
-          <Testimonials2026Video />
-          <p className="mt-3 text-center text-[14px] text-white/60">Filmed at the 2026 conference.</p>
+          <Testimonials2026Video
+            caption="Filmed at the 2026 conference"
+            poster="/assets/home/video-participants.webp"
+          />
         </div>
         <div className="mt-10 lg:mt-14">
-          <QuoteGrid quotes={QUOTES_2025.home} />
+          <QuoteGrid quotes={HOME_QUOTES} />
+        </div>
+        <div className="mt-10 text-center">
+          <CtaButton className="w-full sm:w-auto">Get tickets</CtaButton>
         </div>
       </div>
     </section>
@@ -1119,93 +1025,7 @@ function Testimonials() {
 }
 
 /* ───────────────────────────── FAQ (28:609) ───────────────────────────── */
-function Faq({ earlyBird }: { earlyBird: boolean }) {
-  const early = useEarlyBird(earlyBird);
-  const link = 'underline text-white hover:text-[var(--red)]';
-  const items: { q: string; a: React.ReactNode; defaultOpen?: boolean }[] = [
-    {
-      q: 'How many attendees? Who shows up?',
-      a: 'About 500 people in total, including speakers and sponsors. We sell 400 tickets at most. In 2026, 481 people from 49 countries came, and 51% were Chinese.',
-      defaultOpen: true,
-    },
-    {
-      q: 'When does Early Bird end?',
-      a: early
-        ? 'March 31, 2027. Regular prices start on April 1.'
-        : 'Early Bird ended on March 31, 2027. Regular prices started on April 1.',
-    },
-    {
-      q: 'What is the refund policy?',
-      a: 'You can get a full refund until August 20, 2027. Contact our team and we will arrange it.',
-    },
-    {
-      q: 'Can I transfer my ticket?',
-      a: 'Yes, until August 20, 2027. Contact our team and we will check the details and change the name. A ticket transferred privately is not valid for entry.',
-    },
-    {
-      q: 'What are the rules for team bundles?',
-      a: (
-        <>
-          Everyone in a bundle registers with the same company email domain. Public addresses like
-          Gmail or Hotmail are not accepted. Bundle tickets cannot be split or resold between
-          companies. Coming with ten or more?{' '}
-          <a href="#contact" className={link}>
-            Contact us
-          </a>{' '}
-          and we will build a custom package.
-        </>
-      ),
-    },
-    {
-      q: 'Are meals included?',
-      a: 'Yes. Every ticket includes light breakfast, lunch, light dinner and coffee on Days 3 and 4.',
-    },
-    {
-      q: 'Can I bring a guest to the parties?',
-      a: PARTY_PASS_LINK ? PARTY_PASS_TEXT : `${PARTY_PASS_TEXT} Party Passes will be on sale soon.`,
-    },
-    {
-      q: 'What language are the sessions in?',
-      a: 'All sessions are in English. The main stage on September 22 and 23 has simultaneous English to Mandarin interpretation.',
-    },
-    {
-      q: 'Is the content Western SEO or China SEO?',
-      a: 'Both. About 90% is Western and international SEO, and 10% covers search and internet platforms inside China.',
-    },
-    {
-      q: 'Is this for SEO beginners?',
-      a: 'Not really. The talks are aimed at intermediate to advanced SEO practitioners. In-house marketing directors and growth managers are welcome too, even if they do not do the SEO work themselves.',
-    },
-    {
-      q: 'Do I need a visa?',
-      a: (
-        <>
-          Many passport holders can enter China without a visa, most of them for up to 30 days. Check
-          the{' '}
-          <Link href="/visit-shenzhen#visa" className={link}>
-            visa guide
-          </Link>{' '}
-          for your country.
-        </>
-      ),
-    },
-    {
-      q: 'Can you send me a business invitation letter for the visa?',
-      a: 'Yes. Tick the box on the contact form or email us, and we will send a signed invitation letter within 3 business days.',
-    },
-    {
-      q: 'Is there a conference hotel rate?',
-      a: 'We will share the 2027 hotel rate when it is ready.',
-    },
-    {
-      q: 'Will slides and session recordings be shared?',
-      a: 'Available slides will be shared after the event. We do not provide session recordings, and recording by attendees is not allowed.',
-    },
-    {
-      q: 'Is there a dress code?',
-      a: 'Smart casual. The opening party is a touch dressier. Bring layers: Shenzhen is warm in September but the venues run cold.',
-    },
-  ];
+function Faq() {
   return (
     <section className="bg-[#03060d] py-12 lg:py-24">
       <div className="container">
@@ -1217,10 +1037,9 @@ function Faq({ earlyBird }: { earlyBird: boolean }) {
           <span style={{ opacity: 0.3 }}>Direct Answers.</span>
         </h2>
         <div className="max-w-[920px] mx-auto space-y-3">
-          {items.map((it, i) => (
+          {FAQ_2027.map((it) => (
             <details
-              key={i}
-              open={it.defaultOpen}
+              key={it.q}
               className="group rounded-2xl border border-[var(--line)] bg-[#06101a]/50 px-6 md:px-7"
             >
               <summary className="flex items-center justify-between gap-4 py-5 md:py-6 text-[16px] md:text-[18px] font-semibold display">
@@ -1228,7 +1047,15 @@ function Faq({ earlyBird }: { earlyBird: boolean }) {
                 <PlusIcon className="w-4 h-4 flex-none text-[var(--teal-2)] faq-icon" />
               </summary>
               <div className="pb-6 -mt-1 text-[15px] md:text-[16px] text-white/70 leading-[1.6]">
-                {it.a}
+                {answerParts(it.a).map((p) =>
+                  p.href ? (
+                    <Link key={p.href} href={p.href} className="underline text-white hover:text-[var(--red)]">
+                      {p.text}
+                    </Link>
+                  ) : (
+                    p.text
+                  ),
+                )}
               </div>
             </details>
           ))}
@@ -1243,7 +1070,7 @@ function EarlyBirdBanner({ earlyBird }: { earlyBird: boolean }) {
   const early = useEarlyBird(earlyBird);
   return (
     <TicketBanner
-      title={early ? 'Early Bird is open until March 31, 2027.' : <>400 tickets. <span className="whitespace-nowrap">Six days.</span> <span className="block">September <span className="whitespace-nowrap">19–24, 2027.</span></span></>}
+      title={early ? <>Early Bird is open <span className="md:block">until March 31, 2027.</span></> : <>400 tickets. <span className="whitespace-nowrap">Six days.</span> <span className="block">September <span className="whitespace-nowrap">19–24, 2027.</span></span></>}
     />
   );
 }
@@ -1255,7 +1082,7 @@ function Sponsors() {
       <div className="container">
         <SectionHead kicker="With thanks to" title="2027 Sponsors" />
         <div className="mt-10 lg:mt-14">
-          <SponsorCards2027 />
+          <HomeSponsors2027 />
         </div>
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
           <CtaButton href="/sponsors">Become a 2027 Sponsor</CtaButton>
@@ -1653,21 +1480,19 @@ export function HomePage({ earlyBird }: { earlyBird: boolean }) {
     <main className="home5-root">
       <Nav />
       <Hero />
-      <Preview2027 />
-      <Guarantees />
+      <FounderLetter />
       <Audiences />
-      <Tickets earlyBird={earlyBird} />
-      <Agenda />
       <Results2026 />
       <Speakers />
-      <Testimonials />
-      <Venues />
+      <Agenda />
       <WhyShenzhen />
-      <FounderLetter />
-      <History />
-      <EarlyBirdBanner earlyBird={earlyBird} />
+      <Venues />
+      <Tickets earlyBird={earlyBird} />
+      <Guarantees />
+      <Testimonials />
       <Sponsors />
-      <Faq earlyBird={earlyBird} />
+      <Faq />
+      <EarlyBirdBanner earlyBird={earlyBird} />
       <Contact />
       <Footer />
       <BackToTop />

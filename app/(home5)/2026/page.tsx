@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMeta({
   path: '/2026',
   title: 'Shenzhen SEO Conference 2026: Summary, Videos and Photos',
   description:
-    'The 2026 conference brought 481 attendees from 49 countries to Shenzhen on September 14–18, 2026, with 53 speakers and 19 sponsors.',
+    'The 2026 conference brought 481 participants from 49 countries to Shenzhen on September 14–18, 2026, with 53 speakers and 19 sponsors.',
   image: 'y2026',
 });
 
@@ -41,8 +41,8 @@ export default function Summary2026Page() {
       <ArchiveHero
         title="Shenzhen SEO Conference 2026"
         dates="September 14–18, 2026, with free side events on September 12 and 13."
-        intro="The 2026 conference brought 481 attendees from 49 countries to Shenzhen. 51% were Chinese. 53 speakers took part over five main days and two side event days, across four venues, with 19 sponsors."
-        image="/assets/2026/main-hall-wide.webp"
+        intro="The 2026 conference brought 481 participants from 49 countries to Shenzhen. 51% were Chinese. 53 speakers took part over five main days and two side event days, across four venues, with 19 sponsors."
+        image="/assets/2026/hall-aisle.webp"
       />
 
       <section className="bg-[#03060d] pb-14 lg:pb-24">

@@ -208,7 +208,7 @@ function QuickFacts() {
       ),
     },
     { kind: 'fact', label: 'Expected in 2027', value: 'About 500 people' },
-    { kind: 'fact', label: 'In 2026', value: '481 attendees, 49 countries, 53 speakers' },
+    { kind: 'fact', label: 'In 2026', value: '481 participants, 49 countries, 53 speakers' },
     { kind: 'fact', label: 'History', value: 'First event in 2019, relaunched in 2025' },
     {
       kind: 'fact',
@@ -842,11 +842,11 @@ type Photo = {
 
 const KEY_PHOTOS: Photo[] = [
   { title: 'Founder Headshot', img: '/assets/press-founder-headshot.webp' },
-  { title: 'Main Stage (2026)', img: '/assets/2026/opening-stage.webp' },
-  { title: 'Main Hall (2026)', img: '/assets/2026/main-hall.webp' },
-  { title: 'Sponsor Expo (2026)', img: '/assets/2026/sponsor-expo.webp' },
-  { title: 'Main Stage Talk (2026)', img: '/assets/2026/stage-duo.webp' },
-  { title: 'Audience (2026)', img: '/assets/2026/audience-applause.webp' },
+  { title: 'Main Stage (2026)', img: '/assets/2026/skyline-stage.webp' },
+  { title: 'Main Hall (2026)', img: '/assets/2026/hall-from-back.webp' },
+  { title: 'Sponsor Expo (2026)', img: '/assets/2026/sponsor-booth.webp' },
+  { title: 'Main Stage Talk (2026)', img: '/assets/2026/stage-talk.webp' },
+  { title: 'Audience (2026)', img: '/assets/2026/front-row.webp' },
   { title: 'City Tour (Visit DJI, 2025)', img: '/assets/press-city-dji.webp' },
   { title: 'City Tour (Splendid China, 2025)', img: '/assets/press-city-splendid-china.webp' },
   { title: 'City Tour (Lianhuashan Park, 2025)', img: '/assets/press-city-lianhuashan.webp' },

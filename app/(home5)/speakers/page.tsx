@@ -25,7 +25,7 @@ const BENEFITS = [
   },
   {
     title: "A Chinese Audience You Won't Find at Brighton or Pubcon.",
-    body: "In 2026, 51% of our 481 attendees were Chinese.",
+    body: "In 2026, 51% of our 481 participants were Chinese.",
     img: '/assets/chinese-audience.webp',
   },
   {
@@ -469,7 +469,7 @@ function Room2026() {
         <SectionHead
           kicker="The 2026 conference"
           title="What the room looked like"
-          sub="53 speakers and 481 attendees from 49 countries."
+          sub="53 speakers and 481 participants from 49 countries."
           center={false}
         />
         <div className="mt-10">

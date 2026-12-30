@@ -2,18 +2,21 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
-import { Handshake, RotateCcw, Target } from 'lucide-react';
 
 import {
-  CHECKOUT_LINKS,
   GUARANTEES,
   INDIVIDUAL_TICKETS,
+  LUMA_EVENT,
+  LUMA_TICKETS,
   OUTLINE,
   OUTLINE_NOTE,
   PARTY_PASS_LINK,
   PARTY_PASS_TEXT,
   PHOTOS_2026,
+  SEATS_SOLD,
+  SEATS_TOTAL,
   STATS_2026,
   SUPPORT_EMAIL,
   TEAM_TICKETS,
@@ -70,11 +73,14 @@ export function CtaButton({
   href = '/#pricing',
   variant = 'red',
   className = '',
+  data,
 }: {
   children: React.ReactNode;
   href?: string;
   variant?: 'red' | 'outline';
   className?: string;
+  /** Extra data-* attributes, for outside links only. */
+  data?: Record<`data-${string}`, string>;
 }) {
   const style = variant === 'red' ? 'gradient-cta text-white' : 'btn-outline-white backdrop-blur-sm';
   const cls = `display inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-center text-[12px] md:text-[13px] font-bold tracking-[0.18em] uppercase ${style} ${className}`;
@@ -95,6 +101,7 @@ export function CtaButton({
     <a
       href={href}
       {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...data}
       className={cls}
     >
       {inner}
@@ -144,26 +151,43 @@ export function TicketBanner({
 
 /**
  * Self-hosted clip with one big play button. Every clip opens on the logo
- * over the room, so that first frame is the cover: no separate image. Only
+ * over the room, so that first frame is the cover unless a poster is given. Only
  * the file's header loads until someone presses play. The #t=0.001 on the
  * source is for iOS Safari, which otherwise shows a black box instead of
  * the first frame. Once playing, the browser's own controls take over.
  */
-export function VideoBlock({ src, label }: { src: string; label: string }) {
+export function VideoBlock({
+  src,
+  label,
+  caption,
+  poster,
+}: {
+  src: string;
+  label: string;
+  /** Text under the video. Also uses the homepage width. */
+  caption?: string;
+  /** Cover picture. Without one, the clip's first frame is the cover. */
+  poster?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
-  return (
-    <div className="relative mx-auto aspect-video overflow-hidden rounded-2xl border border-[var(--line)] bg-black lg:max-w-[80%]">
+  const player = (
+    <div
+      className={`relative mx-auto aspect-video overflow-hidden rounded-2xl border border-[var(--line)] bg-black ${
+        caption ? '' : 'lg:max-w-[80%]'
+      }`}
+    >
       <video
         ref={ref}
         className="h-full w-full object-cover"
         preload="metadata"
         playsInline
         controls={started}
+        poster={poster}
         aria-label={label}
         onPlay={() => setStarted(true)}
       >
-        <source src={`${src}#t=0.001`} type="video/mp4" />
+        <source src={poster ? src : `${src}#t=0.001`} type="video/mp4" />
       </video>
       {!started && (
         <button
@@ -181,50 +205,51 @@ export function VideoBlock({ src, label }: { src: string; label: string }) {
       )}
     </div>
   );
+  if (!caption) return player;
+  return (
+    <figure className="mx-auto max-w-[960px]">
+      {player}
+      <figcaption className="mt-3.5 text-[16px] font-bold text-[#F9F9F9]">{caption}</figcaption>
+    </figure>
+  );
 }
 
-export function Day3Video() {
-  return <VideoBlock src="/video/2026-day-3.mp4" label="Shenzhen SEO Conference 2026, Day 3 recap" />;
+export function Day3Video(props: { caption?: string; poster?: string }) {
+  return (
+    <VideoBlock
+      src="/video/2026-day-3.mp4"
+      label="Shenzhen SEO Conference 2026, Day 3 recap"
+      {...props}
+    />
+  );
 }
 
-export function Testimonials2026Video() {
+export function Testimonials2026Video(props: { caption?: string; poster?: string }) {
   return (
     <VideoBlock
       src="/video/2026-testimonials.mp4"
-      label="Attendees talking about the Shenzhen SEO Conference 2026"
+      label="Participants talking about the Shenzhen SEO Conference 2026"
+      {...props}
     />
   );
 }
 
 /* ─────────────────────────────── GUARANTEES ──────────────────────────────── */
 
-const GUARANTEE_ICONS = { refund: RotateCcw, goal: Target, partnership: Handshake };
-
 export function Guarantees() {
   return (
-    <section id="guarantees" className="bg-[#03060d] py-14 lg:py-24 scroll-mt-20">
+    <section id="guarantees" className="bg-[#03060d] py-14 lg:pt-[150px] lg:pb-24 scroll-mt-20">
       <div className="container">
         <SectionHead kicker="Our guarantees" title="Buy with zero risk." dim="Our promises to you." />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {GUARANTEES.map((g) => {
-            const Icon = GUARANTEE_ICONS[g.id];
-            return (
-              <div
-                key={g.id}
-                className="rounded-2xl border border-[var(--line)] bg-[#06101a]/50 p-7 md:p-8"
-              >
-                <Icon
-                  className={`w-9 h-9 ${g.id === 'goal' ? 'text-[#FD4C4C]' : 'text-[#86DFF7]'}`}
-                  strokeWidth={1.6}
-                  aria-hidden
-                />
-                <h3 className="mt-5 display text-[18px] md:text-[20px] font-semibold text-white leading-[1.3]">
-                  {g.title}
-                </h3>
-                <p className="mt-3 text-[15px] text-white/65 leading-[1.65]">{g.body}</p>
-              </div>
-            );
-          })}
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {GUARANTEES.map((g) => (
+            <div key={g.id} className="border-t-2 border-[var(--red)] pt-7">
+              <h3 className="display text-[22px] md:text-[20px] lg:text-[24px] font-semibold text-white leading-[1.25]">
+                {g.title}
+              </h3>
+              <p className="mt-4 text-[16px] lg:text-[17px] text-white/65 leading-[1.6]">{g.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -245,9 +270,9 @@ export function useEarlyBird(initial: boolean) {
 }
 
 function TicketCard({ t, early, team }: { t: Ticket; early: boolean; team: boolean }) {
-  const link = CHECKOUT_LINKS[t.id];
+  const lumaId = LUMA_TICKETS[early ? 'early' : 'regular'][t.id];
   const label = team ? `${t.name} bundle` : `${t.name} ticket`;
-  // No checkout link yet: write to the team rather than land on a closed page.
+  // No Luma ticket for this price yet: write to the team instead.
   const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`2027 ${label}`)}`;
   return (
     <div
@@ -297,19 +322,59 @@ function TicketCard({ t, early, team }: { t: Ticket; early: boolean; team: boole
           </li>
         ))}
       </ul>
+      {/* Luma's script opens the checkout over the page. If it cannot load, the
+          link still goes to the event on Luma. The key makes a fresh button
+          when the price period changes, so no old click handler stays on it. */}
       <CtaButton
-        href={link || mailto}
+        key={lumaId || 'email'}
+        href={lumaId ? LUMA_EVENT.url : mailto}
+        data={
+          lumaId
+            ? {
+                'data-luma-action': 'checkout',
+                'data-luma-event-id': LUMA_EVENT.id,
+                'data-luma-ticket-type': lumaId,
+              }
+            : undefined
+        }
         variant={t.popular ? 'red' : 'outline'}
         className="mt-7 w-full !px-4 !tracking-[0.1em]"
       >
-        {link ? `Buy ${label}` : 'Email us to buy'}
+        <span>
+          Buy ticket<span className="sr-only">: {label}</span>
+        </span>
       </CtaButton>
     </div>
   );
 }
 
+/** Sold seats out of 400. The number lives in lib/event-2027.ts. */
+function SeatsBar() {
+  return (
+    <div className="mt-8 mx-auto max-w-[640px]">
+      <div className="mb-3 flex items-baseline justify-between gap-4">
+        <span className="text-[17px] font-bold text-[#F9F9F9]">{SEATS_SOLD} sold</span>
+        <span className="text-[15px] font-semibold text-white/65">{SEATS_TOTAL} seats in total</span>
+      </div>
+      <div className="h-3 overflow-hidden rounded-full bg-white/[0.14]" aria-hidden="true">
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${Math.min(100, (SEATS_SOLD / SEATS_TOTAL) * 100)}%`,
+            background: 'linear-gradient(90deg, #118BAC, #EB3030)',
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+type LumaWindow = Window & { luma?: { initCheckout?: () => void } };
+const connectLuma = () => (window as LumaWindow).luma?.initCheckout?.();
+
 export function Tickets({ earlyBird }: { earlyBird: boolean }) {
   const early = useEarlyBird(earlyBird);
+  useEffect(connectLuma, [early]);
   return (
     <section
       id="pricing"
@@ -321,16 +386,16 @@ export function Tickets({ earlyBird }: { earlyBird: boolean }) {
           'linear-gradient(90deg, #118BAC 0%, #EB3030 100%)',
       }}
     >
+      {/* Luma looks this script up by its id. onReady also runs when a visitor
+          comes back to the homepage from another page of the site. */}
+      <Script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" onReady={connectLuma} />
       <div className="container">
         <SectionHead
           kicker="2027 tickets"
           title="Tickets and bundles"
-          sub={
-            early
-              ? 'Early Bird tickets are open until March 31, 2027. We sell 400 tickets at most, and more than 110 are already taken.'
-              : 'We sell 400 tickets at most, and more than 110 are already taken.'
-          }
+          sub={early ? 'Early Bird tickets are open until March 31, 2027.' : undefined}
         />
+        <SeatsBar />
 
         <h3 className="mt-14 display text-[20px] md:text-[22px] font-semibold uppercase text-white">
           Individual tickets
@@ -350,49 +415,14 @@ export function Tickets({ earlyBird }: { earlyBird: boolean }) {
           ))}
         </div>
 
-        <div className="mt-10 mx-auto max-w-[760px] space-y-3 md:text-center text-[15px] text-white/75 leading-[1.6]">
-          <p>
-            Full refund or name change until August 20, 2027.{' '}
-            <Link href="/#contact" className="underline text-white hover:text-[var(--red)]">
-              Contact us
-            </Link>{' '}
-            and we will do it for you.
-          </p>
-          <p>
-            Everyone in a bundle books with the same company email domain. Coming with ten or more?{' '}
-            <Link href="/#contact" className="underline text-white hover:text-[var(--red)]">
-              Contact us
-            </Link>
-            .
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-[#06101a]/60 p-7 md:p-8">
-            <h3 className="display text-[18px] md:text-[20px] font-semibold text-white">Why book early</h3>
-            <ul className="mt-4 space-y-3 text-[15px] text-white/75 leading-[1.6]">
-              <li className="pl-4 border-l-2 border-[var(--red)]">
-                Flights and hotels are usually cheaper when you book early.
-              </li>
-              <li className="pl-4 border-l-2 border-[var(--red)]">
-                Join the 2027 attendee community on WeChat and WhatsApp as soon as you buy.
-              </li>
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-[#06101a]/60 p-7 md:p-8">
-            <h3 className="display text-[18px] md:text-[20px] font-semibold text-white">
-              Every ticket is covered
-            </h3>
-            <p className="mt-4 text-[15px] text-white/75 leading-[1.6]">
-              100% refundable until August 20, 2027, plus our hit-your-goal guarantee and partnership
-              guarantee.{' '}
-              <Link href="/#guarantees" className="underline text-white hover:text-[var(--red)]">
-                Read the guarantees
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        <p className="mt-10 mx-auto max-w-[1160px] md:text-center text-[15px] text-white/75 leading-[1.6]">
+          Refunds and name changes are open until August 20, 2027, and each bundle uses one company
+          email domain. For changes or groups of ten or more,{' '}
+          <Link href="/#contact" className="underline text-white hover:text-[var(--red)]">
+            contact us
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
@@ -408,7 +438,7 @@ export function OutlineList() {
         {OUTLINE.map((d) => (
           <li
             key={d.n}
-            className="rounded-2xl border border-white/15 p-6 md:rounded-none md:border-x-0 md:border-b-0 md:border-white/10 md:p-0 md:py-8 grid grid-cols-1 md:grid-cols-[210px_1fr_220px] md:items-start gap-4 md:gap-8"
+            className="rounded-2xl border border-white/15 p-6 md:rounded-none md:border-x-0 md:border-b-0 md:border-white/10 md:p-0 md:py-8 grid grid-cols-1 md:grid-cols-[180px_1fr_170px] lg:grid-cols-[210px_1fr_260px] md:items-start gap-4 md:gap-8"
           >
             <div className="flex items-baseline justify-between gap-4 md:block">
               <div className="display text-[16px] md:text-[24px] font-semibold leading-[120%] text-white uppercase">
@@ -429,14 +459,16 @@ export function OutlineList() {
                 </p>
               ))}
             </div>
-            <div className="md:text-right">
-              <span className="inline-flex items-center px-4 py-2 rounded-full border border-white/40 text-[11px] font-bold tracking-[0.12em] uppercase text-white">
-                {d.who}
-              </span>
-              {d.partyPass && (
-                <p className="mt-2 text-[13px] text-white/55">Party guests need a Party Pass.</p>
-              )}
-            </div>
+            <ul className="flex flex-wrap gap-1.5 md:justify-end">
+              {d.who.map((w) => (
+                <li
+                  key={w}
+                  className="inline-flex items-center rounded-full border border-white/40 px-3 py-[7px] text-[11px] font-bold tracking-[0.06em] uppercase text-white"
+                >
+                  {w}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>
@@ -472,9 +504,12 @@ export function PartyPass() {
 
 export function Stats2026() {
   return (
-    <dl className="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-[var(--line)] border border-[var(--line)]">
+    <dl className="grid grid-cols-2 md:grid-cols-5 gap-px rounded-2xl overflow-hidden bg-[var(--line)] border border-[var(--line)]">
       {STATS_2026.map(([n, label]) => (
-        <div key={label} className="bg-[#03060d] px-4 py-7 text-center flex flex-col-reverse">
+        <div
+          key={label}
+          className="bg-[#03060d] px-3 py-7 text-center flex flex-col-reverse justify-end max-md:last:odd:col-span-2"
+        >
           <dt className="mt-2.5 text-[12px] uppercase tracking-[0.12em] text-white/60 font-bold">{label}</dt>
           <dd className="display text-[32px] md:text-[40px] font-semibold text-white leading-none tabular-nums">
             {n}
@@ -505,7 +540,7 @@ export function PhotoGrid({ photos = PHOTOS_2026 }: { photos?: { src: string; al
 
 /* ───────────────────────────────── QUOTES ────────────────────────────────── */
 
-export type Quote = { text: string; name: string; role: string; year: string; img: string };
+export type Quote = { text: string; name: string; role: string; year: string; img: string; logo?: boolean };
 
 export function QuoteGrid({ quotes }: { quotes: Quote[] }) {
   return (
@@ -520,7 +555,13 @@ export function QuoteGrid({ quotes }: { quotes: Quote[] }) {
           <blockquote className="text-[15px] md:text-[16px] text-white/85 leading-[1.55] flex-1">{q.text}</blockquote>
           <figcaption className="mt-6 flex items-center gap-3">
             <div className="relative w-10 h-10 shrink-0 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/15">
-              <Image src={q.img} alt="" fill className="object-cover" sizes="40px" />
+              <Image
+                src={q.img}
+                alt=""
+                fill
+                className={q.logo ? 'object-contain p-1.5 brightness-0 invert' : 'object-cover'}
+                sizes="40px"
+              />
             </div>
             <div>
               <div className="text-[14px] font-bold text-white leading-tight">
@@ -588,6 +629,62 @@ export function SponsorWall2026() {
 }
 
 const TIERS_2027 = ['Platinum', 'Gold', 'Silver', 'Bronze'] as const;
+
+const HOME_TIER = {
+  Gold: { color: '#C9A65A', border: '2px solid #C9A65A', box: 'max-w-[520px] h-[160px] md:h-[200px]', tag: 'px-[18px] py-2 text-[13px]' },
+  Silver: { color: '#D6DEE6', border: '1.5px solid rgba(214, 222, 230, 0.55)', box: 'max-w-[340px] h-[130px] md:h-[140px]', tag: 'px-3.5 py-[7px] text-[12px]' },
+} as const;
+
+/** Homepage version: only sponsors marked `home` in sponsors-data.ts, Gold and Silver. */
+export function HomeSponsors2027() {
+  return (
+    <div className="flex flex-col gap-12 md:gap-14">
+      {(['Gold', 'Silver'] as const).map((tier) => {
+        const list = SPONSORS_2027.filter((s) => s.home && s.tier === tier);
+        if (list.length === 0) return null;
+        const t = HOME_TIER[tier];
+        return (
+          <div key={tier}>
+            <h3
+              className="mb-5 text-center display uppercase text-[18px] md:text-[20px] font-medium"
+              style={{ color: t.color }}
+            >
+              {tier}
+            </h3>
+            <div className="flex flex-wrap justify-center gap-5">
+              {list.map((s) => (
+                <a
+                  key={s.logo.alt}
+                  href={s.logo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group relative flex w-full items-center justify-center overflow-hidden rounded-3xl bg-[#06101a]/70 p-6 ${t.box}`}
+                  style={{ border: t.border }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={s.logo.src}
+                    alt={s.logo.alt}
+                    className="block max-w-full opacity-70 transition-opacity group-hover:opacity-100"
+                    style={{ maxHeight: s.logo.h, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
+                  />
+                  {s.returning && (
+                    <span
+                      className={`absolute bottom-0 right-0 rounded-tl-2xl font-bold text-[#03060D] ${t.tag}`}
+                      style={{ background: t.color }}
+                    >
+                      Returning
+                    </span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /** The sponsors who have signed for 2027 so far, one row per tier. Empty tiers are skipped. */
 export function SponsorCards2027() {
