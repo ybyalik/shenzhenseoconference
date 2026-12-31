@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { breadcrumbSchema } from '@/lib/event-series-schema';
 import { pageMeta } from '@/lib/seo';
 import { ArchiveHero, CtaButton, OtherYears } from '../../_components/blocks';
 import { FullLineup2026 } from '../../_components/lineup-cards';
@@ -10,9 +11,15 @@ export const metadata: Metadata = pageMeta({
   image: 'y2026',
 });
 
+const CRUMBS = breadcrumbSchema([
+  ['2026 Recap', '/2026'],
+  ['2026 Speakers', '/2026/speakers'],
+]);
+
 export default function Speakers2026Page() {
   return (
     <main className="home5-root">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(CRUMBS) }} />
       <Nav linkBase="/" />
       <ArchiveHero
         title="2026 Speakers"

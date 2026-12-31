@@ -132,7 +132,7 @@ function Hero() {
             lineHeight: '170%',
           }}
         >
-          This event has finished. This is the full schedule from the 2026 conference: two free
+          Past event. This is the full schedule from the 2026 conference: two free
           side event days, then five days of city tours, SEO masterminds, main stage talks, and
           VIP networking.
         </p>
@@ -163,7 +163,7 @@ function Hero() {
         >
           <Image
             src="/assets/agenda-venue.webp"
-            alt="The St. Regis Shenzhen main hall"
+            alt="Participants looking at the Shenzhen skyline on a city tour"
             fill
             className="object-cover object-center"
             sizes="100vw"
@@ -1390,7 +1390,7 @@ const TOUR_BANDS: TourBand[] = [
         title: 'FS Tech Company Visit',
         cn: '科技企业商务参访',
         summary:
-          "An exclusive behind-the-scenes tour of FS TECH, Shenzhen's premier one-stop PCB and PCBA manufacturer. Walk the floor of a Fortune 500 supplier and see how electronics go from raw files to finished product. Best suited to attendees with a hardware, electronics, or supply chain interest.",
+          "An exclusive behind-the-scenes tour of FS TECH, a one-stop PCB and PCBA manufacturer in Shenzhen. Walk the floor of a Fortune 500 supplier and see how electronics go from raw files to finished product. Best suited to attendees with a hardware, electronics, or supply chain interest.",
         note: 'Protective coveralls are required on the factory floor and are provided on site.',
       },
       {

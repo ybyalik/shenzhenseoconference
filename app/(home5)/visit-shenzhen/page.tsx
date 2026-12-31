@@ -1447,7 +1447,7 @@ function SideTripCard({
       >
         <Image
           src={img}
-          alt=""
+          alt={name}
           fill
           className="object-cover object-center"
           sizes="320px"

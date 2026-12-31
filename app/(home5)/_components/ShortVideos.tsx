@@ -14,13 +14,16 @@ export type ShortVideo = {
   label: string;
   /** For example "0:54". */
   length?: string;
+  /** Name and one line under the video. */
+  title?: string;
+  text?: string;
 };
 
 /**
  * Starts the Kingsway video as soon as its player exists, so one press on the
  * cover is enough. If the browser says no, the player shows its own play button.
  */
-function KingswayShort({ video }: { video: ShortVideo }) {
+function KingswayAutoplay({ id, cover, label, ratio }: { id: string; cover: string; label: string; ratio: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let tries = 0;
@@ -38,8 +41,40 @@ function KingswayShort({ video }: { video: ShortVideo }) {
   }, []);
   return (
     <div ref={box} className="h-full w-full">
-      <KingswayPlayer playerId={video.id} poster={video.cover} label={video.label} ratio="9 / 16" className="h-full" />
+      <KingswayPlayer playerId={id} poster={cover} label={label} ratio={ratio} className="h-full" />
     </div>
+  );
+}
+
+/** One wide Kingsway video behind our own cover picture. */
+export function WideVideo({ id, cover, label }: { id: string; cover: string; label: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative mx-auto aspect-video max-w-[960px] overflow-hidden rounded-[20px] bg-black">
+      {playing ? (
+        <KingswayAutoplay id={id} cover={cover} label={label} ratio="16 / 9" />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play video: ${label}`}
+          className="group absolute inset-0 h-full w-full"
+        >
+          <Image src={cover} alt="" fill className="object-cover" sizes="(min-width: 1024px) 960px, 100vw" />
+          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--red)] text-white transition-transform group-hover:scale-105 md:h-[78px] md:w-[78px]">
+            <PlayIcon className="ml-1 h-8 w-8" />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function PlayIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5-11-6.5z" />
+    </svg>
   );
 }
 
@@ -49,10 +84,8 @@ export function ShortVideos({ videos, className = '' }: { videos: ShortVideo[]; 
   return (
     <ul className={`grid gap-5 sm:grid-cols-3 ${className}`}>
       {videos.map((v) => (
-        <li
-          key={v.id}
-          className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[20px] bg-[#111] sm:max-w-none"
-        >
+        <li key={v.id} className="mx-auto w-full max-w-[340px] sm:max-w-none">
+          <div className="relative aspect-[9/16] overflow-hidden rounded-[20px] bg-[#111]">
           {playing !== v.id ? (
             <button
               type="button"
@@ -61,11 +94,16 @@ export function ShortVideos({ videos, className = '' }: { videos: ShortVideo[]; 
               className="group absolute inset-0 h-full w-full"
             >
               <Image src={v.cover} alt={v.label} fill className="object-cover" sizes="(min-width: 640px) 33vw, 340px" />
-              <span className="absolute left-1/2 top-1/2 flex h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/85 bg-black/45 text-white transition-transform group-hover:scale-105">
-                <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z" />
-                </svg>
-              </span>
+              {v.title ? (
+                // These covers have words in the middle, so the button sits low.
+                <span className="absolute left-1/2 top-[91%] flex h-[46px] w-[46px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--red)] text-white transition-transform group-hover:scale-105">
+                  <PlayIcon className="ml-0.5 h-5 w-5" />
+                </span>
+              ) : (
+                <span className="absolute left-1/2 top-1/2 flex h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/85 bg-black/45 text-white transition-transform group-hover:scale-105">
+                  <PlayIcon className="ml-1 h-8 w-8" />
+                </span>
+              )}
               {v.length && (
                 <span className="absolute bottom-3 right-3 rounded-md bg-black/60 px-2 py-[3px] text-[13px] font-semibold text-white">
                   {v.length}
@@ -81,7 +119,14 @@ export function ShortVideos({ videos, className = '' }: { videos: ShortVideo[]; 
               className="absolute inset-0 h-full w-full border-0"
             />
           ) : (
-            <KingswayShort video={v} />
+            <KingswayAutoplay id={v.id} cover={v.cover} label={v.label} ratio="9 / 16" />
+          )}
+          </div>
+          {v.title && (
+            <div className="mt-3.5">
+              <div className="text-[15.5px] font-bold text-[#F9F9F9]">{v.title}</div>
+              {v.text && <div className="mt-0.5 text-[14px] leading-[1.5] text-white/60">{v.text}</div>}
+            </div>
           )}
         </li>
       ))}

@@ -15,13 +15,6 @@ const MIKE_HOME: Quote = {
   img: '/figma-assets/Mike-Dee1.jpg',
   text: "The best conference I'd ever attended in terms of clear business ROI…and we should have tapped this market years ago.",
 };
-const MADS: Quote = {
-  name: 'Mads Singers',
-  role: 'Management Coach & Business Consultant',
-  year: '2025',
-  img: '/figma-assets/Mads-Singers1.jpg',
-  text: '“Absolutely top-notch.” On the organisation of the 2025 event.',
-};
 const ZACK: Quote = {
   name: 'Zack Franklin',
   role: 'SEO agency owner, 9 years living in Shenzhen',
@@ -35,13 +28,6 @@ const STEWART: Quote = {
   year: '2025',
   img: '/assets/stewart-vickers.jpg',
   text: 'I got to tour around a little bit and it kind of reminded me, this is like the US. Super developed. Very quiet, very organized.',
-};
-const MARC: Quote = {
-  name: 'Marc Möller',
-  role: 'Founder of Ecomexperts',
-  year: '2025',
-  img: '/assets/marc-moeller.jpg',
-  text: "Sponsoring the Shenzhen SEO Conference delivered real business results. Our SEO agency gained new SEO clients I'm still working with today. The direct access to a highly engaged, decision-ready audience made it one of the best sponsorship opportunities I came across.",
 };
 const HOMMER: Quote = {
   name: 'Hommer Zhao',
@@ -101,6 +87,5 @@ export const SPONSOR_QUOTES: Quote[] = [
   },
 ];
 
-export const QUOTES_2025 = {
-  all: [MIKE_HOME, MADS, ZACK, STEWART, MARC, HOMMER],
-};
+/** The three quotes on /2025. */
+export const QUOTES_2025 = [MIKE_HOME, ZACK, STEWART];

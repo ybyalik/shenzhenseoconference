@@ -658,21 +658,25 @@ function WhyShenzhen() {
   const cards = [
     {
       img: A.why1,
+      alt: 'Modern office towers and a white landmark building in Shenzhen',
       h: 'Silicon Valley of hardware',
       p: 'The only city on earth where you can design, source, build, and scale a new technology product in weeks, not months or years.',
     },
     {
       img: A.why2,
+      alt: 'High-speed trains at a station platform',
       h: '1 hour from Hong Kong',
       p: 'Seamless connections straight from HK. Cross the border on a 15-minute bullet train. Many passport holders can enter without a visa.',
     },
     {
       img: A.why3,
+      alt: 'Old brick city gate with a tiled roof in Shenzhen',
       h: 'Ancient Walls Next To Glass Towers',
       p: 'Walk through Ming Dynasty gates at Nantou, explore Dapeng’s beaches, or discover urban mangrove wetlands.',
     },
     {
       img: A.why4,
+      alt: 'Hotel room with a wide city view',
       h: 'Your budget goes twice as far',
       p: 'Maximize your travel ROI before the conference even starts. A 5-star hotel here costs less than a 3-star in London or New York.',
     },
@@ -777,7 +781,7 @@ function WhyShenzhen() {
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-white/5">
                       <Image
                         src={c.img}
-                        alt=""
+                        alt={c.alt}
                         fill
                         className="object-cover"
                         sizes="85vw"
@@ -801,7 +805,7 @@ function WhyShenzhen() {
                 <div className="relative aspect-[544/280] rounded-xl overflow-hidden bg-white/5">
                   <Image
                     src={c.img}
-                    alt=""
+                    alt={c.alt}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 544px"

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import text from './seo-text.json';
+import { yearsText } from './speaker-years';
 
 const SITE = 'https://shenzhenseoconference.com';
 
@@ -17,6 +18,15 @@ export function seoText(path: string): { title: string; description: string } {
   const found = [...text.main_pages, ...text.speaker_profiles].find((p) => p.path === path);
   if (!found) throw new Error(`No title and description for ${path} in lib/seo-text.json`);
   return { title: found.title, description: found.description };
+}
+
+/**
+ * Title of a speaker's profile page: the name and company from lib/seo-text.json,
+ * with the years from lib/speaker-years.ts. JP's own title has no year in it.
+ */
+export function speakerTitle(slug: string): string {
+  const { title } = seoText(`/speakers/${slug}`);
+  return title.replace(/(\| Shenzhen SEO Conference) [\d,& ]+$/, `$1 ${yearsText(slug)}`);
 }
 
 /**

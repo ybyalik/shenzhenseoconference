@@ -6,7 +6,10 @@ import { notFound } from 'next/navigation';
 import { ArrowUpRight, BackToTop, Footer, LinkedInIcon, Nav, XIcon, YouTubeIcon } from '../../_components/shared';
 import { TicketBanner } from '../../_components/blocks';
 import { countryFlags } from '../../_components/lineup-cards';
+import { breadcrumbSchema } from '@/lib/event-series-schema';
 import { KEYNOTES, sameCategorySpeakers, speakerSlug, visibleSpeakers } from '@/lib/lineup';
+import { pageMeta, speakerTitle } from '@/lib/seo';
+import { yearsText } from '@/lib/speaker-years';
 import { agendaAnchor, bioParagraphs, bioText, PROFILE_BY_SLUG, SPEAKER_PROFILES } from '@/lib/speaker-profiles';
 
 /* ─────────────────────────────────── ICONS ──────────────────────────────── */
@@ -56,24 +59,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = PROFILE_BY_SLUG.get(slug);
   if (!p) return { title: 'Speaker Not Found' };
 
-  const first = p.sessions[0];
-  const flatBio = bioText(p.bio);
-  const description = flatBio
-    ? flatBio.slice(0, 155)
-    : `${p.name}, ${p.title}, speaker at the Shenzhen SEO Conference 2026.`;
-
+  const meta = pageMeta({ path: `/speakers/${p.slug}` });
+  const title = speakerTitle(p.slug);
   return {
-    title: `${p.name}, ${p.title} | Shenzhen SEO Conference 2026`,
-    description,
-    alternates: { canonical: `https://shenzhenseoconference.com/speakers/${p.slug}` },
-    openGraph: {
-      title: `${p.name} at the Shenzhen SEO Conference 2026`,
-      description: first ? first.title : description,
-      url: `https://shenzhenseoconference.com/speakers/${p.slug}`,
-      images: [p.img],
-      type: 'profile',
-    },
-    twitter: { card: 'summary', title: `${p.name} at the Shenzhen SEO Conference 2026`, images: [p.img] },
+    ...meta,
+    title,
+    openGraph: { ...meta.openGraph, title, type: 'profile', images: [{ url: p.img, alt: p.name }] },
+    twitter: { ...meta.twitter, card: 'summary', title, images: [p.img] },
   };
 }
 
@@ -121,9 +113,15 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
     })),
   };
 
+  const crumbs = breadcrumbSchema([
+    ['2026 Speakers', '/2026/speakers'],
+    [s.name, `/speakers/${s.slug}`],
+  ]);
+
   return (
     <main className="bg-[#03060d] min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <Nav linkBase="/" />
       <div className="pt-[80px] lg:pt-[96px]" aria-hidden />
 
@@ -156,6 +154,7 @@ export default async function SpeakerProfile({ params }: { params: Promise<{ slu
               <p className="mt-4 text-white/70" style={{ fontFamily: 'General Sans, system-ui, sans-serif', fontSize: 20, fontWeight: 400, lineHeight: '150%' }}>
                 {s.title}
               </p>
+              <p className="mt-2 text-[16px] font-semibold text-[#86DFF7]">Shenzhen SEO Conference {yearsText(s.slug)}</p>
 
               {/* Divider only earns its place when something follows it. */}
               {(bio.length > 0 || s.linkedin || s.x || s.youtube) && (

@@ -162,12 +162,15 @@ export function VideoBlock({
   src,
   label,
   caption,
+  text,
   poster,
 }: {
   src: string;
   label: string;
   /** Text under the video. Also uses the homepage width. */
   caption?: string;
+  /** Second line under the caption. Makes the caption larger. */
+  text?: string;
   /** Cover picture. Without one, the clip's first frame is the cover. */
   poster?: string;
 }) {
@@ -187,14 +190,20 @@ export function VideoBlock({
         controls={started}
         poster={poster}
         aria-label={label}
-        onPlay={() => setStarted(true)}
+        onPlay={() => {
+          setStarted(true);
+          // One video at a time.
+          document.querySelectorAll('video').forEach((v) => {
+            if (v !== ref.current) v.pause();
+          });
+        }}
       >
         <source src={poster ? src : `${src}#t=0.001`} type="video/mp4" />
       </video>
       {!started && (
         <button
           type="button"
-          onClick={() => ref.current?.play()}
+          onClick={() => ref.current?.play().catch(() => {})}
           aria-label={`Play video: ${label}`}
           className="group absolute inset-0 flex items-center justify-center bg-black/20 transition-colors hover:bg-black/30"
         >
@@ -211,12 +220,15 @@ export function VideoBlock({
   return (
     <figure className="mx-auto max-w-[960px]">
       {player}
-      <figcaption className="mt-3.5 text-[16px] font-bold text-[#F9F9F9]">{caption}</figcaption>
+      <figcaption className={`font-bold text-[#F9F9F9] ${text ? 'mt-4 text-[19px] md:text-[21px]' : 'mt-3.5 text-[16px]'}`}>
+        {caption}
+        {text && <span className="mt-1 block text-[16px] font-normal text-white/80">{text}</span>}
+      </figcaption>
     </figure>
   );
 }
 
-export function Day3Video(props: { caption?: string; poster?: string }) {
+export function Day3Video(props: { caption?: string; text?: string; poster?: string }) {
   return (
     <VideoBlock
       src="/video/2026-day-3.mp4"
@@ -226,7 +238,7 @@ export function Day3Video(props: { caption?: string; poster?: string }) {
   );
 }
 
-export function Testimonials2026Video(props: { caption?: string; poster?: string }) {
+export function Testimonials2026Video(props: { caption?: string; text?: string; poster?: string }) {
   return (
     <VideoBlock
       src="/video/2026-testimonials.mp4"
@@ -645,9 +657,14 @@ export function PartyPass() {
 /* ─────────────────────────────── 2026 RESULTS ────────────────────────────── */
 
 export function Stats2026() {
+  return <StatRow stats={STATS_2026} />;
+}
+
+/** Five numbers with a label under each, in one box. */
+export function StatRow({ stats }: { stats: [string, string][] }) {
   return (
     <dl className="grid grid-cols-2 md:grid-cols-5 gap-px rounded-2xl overflow-hidden bg-[var(--line)] border border-[var(--line)]">
-      {STATS_2026.map(([n, label]) => (
+      {stats.map(([n, label]) => (
         <div
           key={label}
           className="bg-[#03060d] px-3 py-7 text-center flex flex-col-reverse justify-end max-md:last:odd:col-span-2"
@@ -907,7 +924,7 @@ export function SponsorCards2027() {
 export function ArchiveHero({
   title,
   dates,
-  notice = 'This event has finished.',
+  notice = 'Past event',
   intro,
   image,
 }: {
