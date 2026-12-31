@@ -9,9 +9,6 @@ import { BackToTop, Footer, Nav } from '../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/2025',
-  title: 'Shenzhen SEO Conference 2025: Summary, Video and Photos',
-  description:
-    'The 2025 Shenzhen SEO Conference: September 18–21, 2025, at The Ritz-Carlton, Shenzhen. 4 days, 500 attendees, 57 speakers.',
   image: 'y2025',
 });
 

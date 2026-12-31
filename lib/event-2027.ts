@@ -81,7 +81,8 @@ export type Ticket = {
   regular: number;
   forWho: string;
   bullets: string[];
-  popular?: boolean;
+  /** Shows the "Best value" label and the red button. */
+  bestValue?: boolean;
 };
 
 export const INDIVIDUAL_TICKETS: Ticket[] = [
@@ -109,7 +110,7 @@ export const INDIVIDUAL_TICKETS: Ticket[] = [
       'Day 2 SEO Mastermind and Matchmaking',
       'Networking parties on both evenings',
     ],
-    popular: true,
+    bestValue: true,
   },
   {
     id: 'vip',
@@ -133,7 +134,7 @@ export const TEAM_TICKETS: Ticket[] = [
     early: 2750,
     regular: 3000,
     forWho: 'For a small team',
-    bullets: ['1 VIP ticket', '1 Deluxe ticket', '1 Standard ticket'],
+    bullets: ['1 VIP', '1 Deluxe', '1 Standard'],
   },
   {
     id: 'team5',
@@ -141,8 +142,7 @@ export const TEAM_TICKETS: Ticket[] = [
     early: 3750,
     regular: 4000,
     forWho: 'For a growing team',
-    bullets: ['1 VIP ticket', '2 Deluxe tickets', '2 Standard tickets'],
-    popular: true,
+    bullets: ['1 VIP', '2 Deluxe', '2 Standard'],
   },
   {
     id: 'team8',
@@ -150,7 +150,7 @@ export const TEAM_TICKETS: Ticket[] = [
     early: 6500,
     regular: 7000,
     forWho: 'For a whole department',
-    bullets: ['2 VIP tickets', '3 Deluxe tickets', '3 Standard tickets'],
+    bullets: ['2 VIP', '3 Deluxe', '3 Standard'],
   },
 ];
 
@@ -162,7 +162,7 @@ export const GUARANTEES = [
   {
     id: 'goal',
     title: 'Hit-your-goal guarantee',
-    body: "Tell us your goal by August 20, 2027. If you come and don't reach it, you get a partial or full refund.",
+    body: "Come with a goal. If you don't reach it, you get a partial or full refund.",
   },
   {
     id: 'partnership',
@@ -176,6 +176,13 @@ export const GUARANTEES = [
   },
 ] as const;
 
+/** The three steps inside the goal guarantee card. */
+export const GOAL_STEPS: [string, string][] = [
+  ['Tell us your goal', 'By August 20, 2027.'],
+  ['Come to Shenzhen', 'Take part in the conference.'],
+  ['Not reached?', 'Partial or full refund.'],
+];
+
 /* ──────────────────────────── PROGRAM OUTLINE ────────────────────────────── */
 
 export type OutlineDay = {
@@ -186,6 +193,8 @@ export type OutlineDay = {
   details: string[];
   /** One label per ticket type. */
   who: string[];
+  /** Links to that day's sections on /agenda: [words, section id]. */
+  links: [string, string][];
 };
 
 export const OUTLINE_NOTE = 'Program outline. The full agenda will be published later. Sponsor booths are open on Days 1–4.';
@@ -198,6 +207,7 @@ export const OUTLINE: OutlineDay[] = [
     where: 'Venue to be announced',
     details: ['Afternoon talks and networking.'],
     who: ['Free, by application'],
+    links: [['Side event', 'side']],
   },
   {
     n: 'Day 1',
@@ -206,6 +216,10 @@ export const OUTLINE: OutlineDay[] = [
     where: 'The St. Regis Shenzhen',
     details: ['Casual networking party in the evening, venue to be announced.'],
     who: ['Deluxe', 'VIP'],
+    links: [
+      ['City tours', 'tours'],
+      ['3-hour SEO workshops', 'workshops'],
+    ],
   },
   {
     n: 'Day 2',
@@ -217,6 +231,10 @@ export const OUTLINE: OutlineDay[] = [
       'Casual networking party in the evening, venue to be announced.',
     ],
     who: ['Deluxe', 'VIP'],
+    links: [
+      ['What is SEO Mastermind?', 'mastermind'],
+      ['What is SEO Matchmaking?', 'matchmaking'],
+    ],
   },
   {
     n: 'Day 3',
@@ -228,6 +246,7 @@ export const OUTLINE: OutlineDay[] = [
       'Opening party, venue to be announced.',
     ],
     who: ['Standard', 'Deluxe', 'VIP'],
+    links: [['Main stage', 'stage']],
   },
   {
     n: 'Day 4',
@@ -239,6 +258,7 @@ export const OUTLINE: OutlineDay[] = [
       'Closing party, venue to be announced.',
     ],
     who: ['Standard', 'Deluxe', 'VIP'],
+    links: [['Main stage', 'stage']],
   },
   {
     n: 'Day 5',
@@ -247,6 +267,7 @@ export const OUTLINE: OutlineDay[] = [
     where: 'MGM Shenzhen',
     details: ['Talks and networking in the afternoon. Beachfront dinner and party in the evening.'],
     who: ['VIP'],
+    links: [['What VIP networking looks like', 'vip']],
   },
 ];
 
@@ -259,16 +280,16 @@ export const STATS_2026: [string, string][] = [
   ['481', 'Participants'],
   ['49', 'Countries'],
   ['51%', 'Chinese participants'],
-  ['53', 'Speakers'],
+  ['55', 'Speakers'],
   ['19', 'Sponsors'],
 ];
 
 export const PHOTOS_2026: { src: string; alt: string }[] = [
   { src: '/assets/2026/hall-from-back.webp', alt: 'The full main hall at the 2026 conference, seen from the back of the room' },
   { src: '/assets/2026/skyline-stage.webp', alt: 'The 2026 main stage with the Shenzhen skyline on screen' },
-  { src: '/assets/2026/front-row.webp', alt: 'Attendees in the front row at the 2026 conference' },
-  { src: '/assets/2026/sponsor-booth.webp', alt: 'Attendees talking to a sponsor at the 2026 expo' },
-  { src: '/assets/2026/networking.webp', alt: 'Attendees laughing together during a 2026 coffee break' },
+  { src: '/assets/2026/front-row.webp', alt: 'Participants in the front row at the 2026 conference' },
+  { src: '/assets/2026/sponsor-booth.webp', alt: 'Participants talking to a sponsor at the 2026 expo' },
+  { src: '/assets/2026/networking.webp', alt: 'Participants laughing together during a 2026 coffee break' },
   { src: '/assets/2026/audience-watching.webp', alt: 'The 2026 audience following a main stage talk' },
 ];
 

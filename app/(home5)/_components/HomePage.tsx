@@ -10,10 +10,10 @@ import {
   CtaButton,
   Day3Video,
   Guarantees,
-  HomeSponsors2027,
   OutlineList,
   QuoteGrid,
   SectionHead,
+  SponsorRows2027,
   Stats2026,
   Testimonials2026Video,
   TicketBanner,
@@ -189,7 +189,7 @@ function Hero() {
               className="text-[16px] text-white leading-[1.7] lg:w-[360px] xl:w-[500px] text-balance"
             >
               The largest international SEO event in China. Six days of talks, workshops, city
-              tours, masterminds and matchmaking, all in English.
+              tours, masterminds and matchmaking. Main stage talks are in English.
             </p>
             {/* Mobile-only date/venue under the paragraph */}
             <div className="flex flex-col lg:hidden items-start gap-1 text-[13px] text-white/90 my-4">
@@ -410,11 +410,11 @@ function FounderLetter() {
 
               <div className="space-y-5 text-[14px] md:text-[16px] text-white/85 leading-[1.8] md:leading-[1.65] max-w-[560px]">
                 <p>
-                  In 2019, I hosted a half-day SEO event in Shenzhen for 300 people, featuring
+                  In 2019, I hosted a half-day SEO event in Shenzhen for 285 participants, featuring
                   international speakers like <strong className="font-bold text-white">Aleyda Solis</strong>. It worked, but then the world paused.
                 </p>
                 <p>
-                  When we returned in 2025, the scale shifted: 4 days, 500 participants, and a{' '}
+                  When we returned in 2025, the scale shifted: 4 days, 503 participants, and a{' '}
                   <strong className="font-bold text-white">full English</strong> track on stage. For the first
                   time in my SEO career, I saw Western SEO entrepreneurs and professionals sitting
                   directly beside peers from China, Japan, and South Korea.
@@ -425,7 +425,7 @@ function FounderLetter() {
                   finally built <strong className="font-bold text-white">between East and West</strong> has been the highlight of my career.
                 </p>
                 <p>
-                  In 2026, 481 people came from{' '}
+                  In 2026, 481 participants came from{' '}
                   <strong className="font-bold text-white">49 countries</strong>. About half were Chinese,
                   half international. One room, both sides.
                 </p>
@@ -484,10 +484,10 @@ function Results2026() {
 /** The four editions, under the founder story. */
 function Timeline() {
   const years = [
-    { year: '2019', href: '/2019', text: 'Half-day event, 300 people.' },
-    { year: '2025', href: '/2025', text: '4 days, 500 participants. 35% flew in from overseas.' },
+    { year: '2019', href: '/2019', text: 'Half-day event, 285 participants.' },
+    { year: '2025', href: '/2025', text: '4 days, 503 participants. 32% came from overseas.' },
     { year: '2026', href: '/2026', text: '5 main days and 2 side event days. 481 participants from 49 countries.' },
-    { year: '2027', href: '', text: 'September 19–24. 500 people expected.' },
+    { year: '2027', href: '', text: 'September 19–24. 500 participants expected.' },
   ];
   return (
         <ol className="mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
@@ -832,7 +832,7 @@ function Speakers() {
             kicker="On stage in 2026"
             title="Practitioners,"
             dim="not theorists"
-            sub="Twelve of the 53 speakers who joined us in 2026."
+            sub="Twelve of the 55 speakers who joined us in 2026."
             center={false}
           />
           <CtaButton href="/2026/speakers" variant="outline" className="shrink-0">
@@ -860,7 +860,7 @@ function Agenda() {
       <div className="container">
         <SectionHead kicker="What's the agenda" title="Six days," dim="pick your depth" center={false} />
         <div className="mt-8">
-          <OutlineList />
+          <OutlineList agendaLinks="words" />
         </div>
         <CtaButton href="/agenda" variant="outline" className="mt-8 w-full sm:w-auto">
           See the agenda page
@@ -1080,16 +1080,13 @@ function Sponsors() {
   return (
     <section id="sponsors" className="bg-[#03060d] py-12 lg:py-24 scroll-mt-16">
       <div className="container">
-        <SectionHead kicker="With thanks to" title="2027 Sponsors" />
-        <div className="mt-10 lg:mt-14">
-          <HomeSponsors2027 />
-        </div>
-        <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-          <CtaButton href="/sponsors">Become a 2027 Sponsor</CtaButton>
-          <CtaButton href="/2026/sponsors" variant="outline">
-            See the 2026 sponsors
+        <div className="mb-9 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHead kicker="With thanks to" title="2027 Sponsors" center={false} />
+          <CtaButton href="/sponsors#apply" variant="outline">
+            Become a 2027 sponsor
           </CtaButton>
         </div>
+        <SponsorRows2027 />
       </div>
     </section>
   );

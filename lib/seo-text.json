@@ -1,0 +1,545 @@
+{
+ "main_pages": [
+  {
+   "path": "/",
+   "title": "Shenzhen SEO Conference 2027 | September 19–24, China",
+   "description": "The largest international SEO event in China. Six days of talks, workshops and city tours in Shenzhen, September 19–24, 2027. Main stage talks are in English."
+  },
+  {
+   "path": "/speakers",
+   "title": "Speakers: Apply to Speak | Shenzhen SEO Conference 2027",
+   "description": "Apply to speak at the Shenzhen SEO Conference, September 19–24, 2027, and see who spoke in 2026. The first 2027 speakers will be announced in March 2027."
+  },
+  {
+   "path": "/agenda",
+   "title": "Six-Day Agenda | Shenzhen SEO Conference 2027",
+   "description": "What happens each day, September 19–24, 2027: side event, city tours, SEO workshops, Mastermind, Matchmaking, two days of main stage talks and VIP networking."
+  },
+  {
+   "path": "/sponsors",
+   "title": "Sponsorship Packages | Shenzhen SEO Conference 2027",
+   "description": "Compare the four sponsorship packages for the Shenzhen SEO Conference, September 19–24, 2027. About 500 participants expected, half Chinese, half international."
+  },
+  {
+   "path": "/visit-shenzhen",
+   "title": "Visit Shenzhen: Travel Guide | Shenzhen SEO Conference 2027",
+   "description": "Plan your trip to Shenzhen for September 2027: visa rules, airports, mobile payments, internet, where to stay, what to eat and side trips from the city."
+  },
+  {
+   "path": "/press",
+   "title": "Press Kit | Shenzhen SEO Conference 2027",
+   "description": "Logos, photos, brand colors, key facts and a media contact for journalists and partners covering the Shenzhen SEO Conference, September 19–24, 2027."
+  },
+  {
+   "path": "/2026",
+   "title": "Shenzhen SEO Conference 2026 Recap | Videos and Photos",
+   "description": "481 participants from 49 countries, 55 speakers and 19 sponsors. Videos, photos and daily highlights from the Shenzhen SEO Conference, September 14–18, 2026."
+  },
+  {
+   "path": "/2026/speakers",
+   "title": "All 55 Speakers | Shenzhen SEO Conference 2026",
+   "description": "Lily Ray, Gary Illyes, Eli Schwartz and 52 more speakers from the Shenzhen SEO Conference 2026, with their keynotes, workshops, field talks and lightning talks."
+  },
+  {
+   "path": "/2026/agenda",
+   "title": "Full Agenda | Shenzhen SEO Conference 2026",
+   "description": "The full schedule from September 14–18, 2026: side events, city tours, workshops, masterminds, main stage talks and VIP networking, with times and speakers."
+  },
+  {
+   "path": "/2026/sponsors",
+   "title": "Sponsors | Shenzhen SEO Conference 2026",
+   "description": "The 19 platinum, gold, silver and bronze sponsors that supported the Shenzhen SEO Conference 2026, September 14–18, in Shenzhen, China."
+  },
+  {
+   "path": "/2025",
+   "title": "Shenzhen SEO Conference 2025 Recap | Videos and Photos",
+   "description": "503 participants, 57 speakers and 14 sponsors. Videos, photos and talks from the four-day Shenzhen SEO Conference at The Ritz-Carlton, September 18–21, 2025."
+  },
+  {
+   "path": "/2025/speakers",
+   "title": "All 57 Speakers | Shenzhen SEO Conference 2025",
+   "description": "Aleyda Solis, Gary Illyes, Kyle Roof and 54 more speakers from the Shenzhen SEO Conference 2025, with their main stage talks, breakout talks and panels."
+  },
+  {
+   "path": "/2025/agenda",
+   "title": "Full Agenda | Shenzhen SEO Conference 2025",
+   "description": "The full schedule from September 18–21, 2025, in Shenzhen: city tours, workshops, main stage talks, breakout sessions, panels, VIP networking and two parties."
+  },
+  {
+   "path": "/2019",
+   "title": "Shenzhen SEO Conference 2019 Recap | How It Started",
+   "description": "The first Shenzhen SEO Conference: one Sunday afternoon on July 14, 2019, with 285 participants and 9 speakers. The story, the program and photos."
+  },
+  {
+   "path": "/privacy-policy",
+   "title": "Privacy Policy | Shenzhen SEO Conference",
+   "description": "How the Shenzhen SEO Conference collects, uses and protects your personal information when you visit our website, buy a ticket or attend the event."
+  },
+  {
+   "path": "/terms-conditions",
+   "title": "Terms & Conditions | Shenzhen SEO Conference",
+   "description": "The terms for buying a ticket, registering for and attending the Shenzhen SEO Conference, including refunds and name changes."
+  }
+ ],
+ "speaker_profiles": [
+  {
+   "path": "/speakers/andrea-abbondanza",
+   "title": "Andrea Abbondanza, Abbondanza Marketing | Shenzhen SEO Conference 2026",
+   "description": "Andrea Abbondanza, Founder, Abbondanza Marketing, spoke at the Shenzhen SEO Conference 2026. Session: Winning Italy: An AI Search Case Study for Chinese Brands",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/andy-wu",
+   "title": "Andy Wu, Wuberlife Brands | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Andy Wu at the Shenzhen SEO Conference 2025 & 2026. 2026 session: Stop Writing Ecommerce Product Descriptions: Let AI Find What’s Missing From Your Catalog",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/ben-fang",
+   "title": "Ben Fang, Kingsway Video | Shenzhen SEO Conference 2026",
+   "description": "Ben Fang spoke at the Shenzhen SEO Conference 2026. Session: AI Is Making B2B Trust Harder: How Embedded Video Turns SEO Pages into Proof Pages",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/cristina-song",
+   "title": "Cristina Song, Xpandir | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Cristina Song spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Expand into Korea with Search: From Naver to AI",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/david-carrasco",
+   "title": "David Carrasco, SEO Consultant | Shenzhen SEO Conference 2026",
+   "description": "David Carrasco, Freelance SEO Consultant, spoke at the Shenzhen SEO Conference 2026. Session: The Validation Gap: Why SEO Doesn't End When the User Clicks",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/doug-pierce",
+   "title": "Doug Pierce, Cogney | Shenzhen SEO Conference 2026",
+   "description": "Doug Pierce spoke at the Shenzhen SEO Conference 2026. Session: Ranked Nowhere: The International SEO Mistakes of China's Biggest Global Brands",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/eli-schwartz",
+   "title": "Eli Schwartz, Product-Led SEO | Shenzhen SEO Conference 2026",
+   "description": "Eli Schwartz, Author, Product-Led SEO, spoke at the Shenzhen SEO Conference 2026. Session: The 3 Pillars of AEO",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/gabriele-kahlout",
+   "title": "Gabriele Kahlout, SEO Specialist | Shenzhen SEO Conference 2026",
+   "description": "Gabriele Kahlout spoke at the Shenzhen SEO Conference 2026. Session: Detecting Google Updates Without Third-Party Tools: An Analytical Approach",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/gary-illyes",
+   "title": "Gary Illyes, Google | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Gary Illyes, Analyst, Google Search, spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Don't Panic. Search is Always Changing",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/helen-han",
+   "title": "Helen Han, Easygo | Shenzhen SEO Conference 2026",
+   "description": "Helen Han spoke at the Shenzhen SEO Conference 2026. Session: Stop Crawling, Start Querying: A New Way to Do Technical SEO at Scale",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/henry-dalziel",
+   "title": "Henry Dalziel, Publicis Media | Shenzhen SEO Conference 2026",
+   "description": "Henry Dalziel, SEO Lead, Publicis Media, spoke at the Shenzhen SEO Conference 2026. Session: Protecting the Pages That Pay the Bills",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/ilman-akbar",
+   "title": "Ilman Akbar, DailySEO ID | Shenzhen SEO Conference 2026",
+   "description": "Ilman Akbar at the Shenzhen SEO Conference 2026: How to Talk So the C-Suites Will Listen: Lessons Learned from Teaching & Implementing SEO for 12+ Years",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jabez-reuben",
+   "title": "Jabez Reuben, The Blueprints | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Jabez Reuben spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Dominating LLMs, AiO & Google Rankings with Consensus",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jacky-lin",
+   "title": "Jacky Lin, Wingfuture | Shenzhen SEO Conference 2026",
+   "description": "Jacky Lin, Founder, Wingfuture, spoke at the Shenzhen SEO Conference 2026. Session: From AI Tools to B2B Growth Systems: Building Workflows That Actually Run",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jamie-i-f",
+   "title": "Jamie I.F., AffiliateFinder.ai | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Jamie I.F. at the Shenzhen SEO Conference 2025 & 2026. 2026 session: How Chinese Brands Can Use Affiliates & Influencers To Grow AI Visibility & Revenue in USA",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jessica-malnik",
+   "title": "Jessica Malnik, Clarity Briefs | Shenzhen SEO Conference 2026",
+   "description": "Jessica Malnik spoke at the Shenzhen SEO Conference 2026. Session: From Traffic to Pipeline: Fixing the Messaging Gaps That Hurt Conversions",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jine-wu",
+   "title": "Jine Wu, REA Group | Shenzhen SEO Conference 2026",
+   "description": "Jine Wu, SEO Operations Manager, REA Group, spoke at the Shenzhen SEO Conference 2026. Session: SEO is a Product Outcome, Not an SEO Outcome",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jiyoung-lee",
+   "title": "Jiyoung Lee, Xpandir | Shenzhen SEO Conference 2026",
+   "description": "Jiyoung Lee spoke at the Shenzhen SEO Conference 2026. Session: Expand into Korea with Search: From Naver to AI",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jodie-chan",
+   "title": "Jodie Chan, Chinafy | Shenzhen SEO Conference 2026",
+   "description": "Jodie Chan, SVP of Product & Strategic Partnerships, Chinafy, spoke at the Shenzhen SEO Conference 2026. Session: Decoding China Web Performance for Marketers",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/johann-sathianathen",
+   "title": "Johann Sathianathen, Cyndra AI | Shenzhen SEO Conference 2026",
+   "description": "Johann Sathianathen spoke at the Shenzhen SEO Conference 2026. Session: AI Agents for SEO: Automating Backlinks, Content, and 24/7 Optimization with Real Data",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jonathan-kiekbusch",
+   "title": "Jonathan Kiekbusch, SwishDM | Shenzhen SEO Conference 2026",
+   "description": "Jonathan Kiekbusch, Founder, SwishDM, spoke at the Shenzhen SEO Conference 2026. Session: Perception Engineering: How to Change What AI Says About Your Brand",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/josh-blyskal",
+   "title": "Josh Blyskal, Profound | Shenzhen SEO Conference 2026",
+   "description": "Josh Blyskal spoke at the Shenzhen SEO Conference 2026. Session: The New Citation Economy: How ChatGPT, Google AI Mode, and Claude Pick Sources",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/jp-john-zhang",
+   "title": "JP Zhang, Founder of Shenzhen SEO Conference",
+   "description": "JP Zhang is the founder and host of the Shenzhen SEO Conference, the largest international SEO event in China. Read the bio and the opening and closing remarks.",
+   "years": []
+  },
+  {
+   "path": "/speakers/kiana-shen",
+   "title": "Kiana Shen, OMGrowth.ai | Shenzhen SEO Conference 2026",
+   "description": "Kiana Shen spoke at the Shenzhen SEO Conference 2026. Panel: Chinese Manufacturing vs. Silicon Valley SaaS (An Agency Reality Check)",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/killian-kostiha",
+   "title": "Killian Kostiha, Get Clicks | Shenzhen SEO Conference 2026",
+   "description": "Killian Kostiha spoke at the Shenzhen SEO Conference 2026. Session: How a $5K Digital PR Campaign Secured $80K Worth of Media Coverage (And Backlinks)",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/konstantin-sadekov",
+   "title": "Konstantin Sadekov, Ethical SEO | Shenzhen SEO Conference 2026",
+   "description": "Konstantin Sadekov spoke at the Shenzhen SEO Conference 2026. Session: B2B SaaS Case Study: How Strategic Link Building Drives LLM Visibility",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/kun-tang",
+   "title": "Kun Tang, Jademond | Shenzhen SEO Conference 2026",
+   "description": "Kun Tang spoke at the Shenzhen SEO Conference 2026. Session: Cracking the China GEO Code: What DeepSeek, Doubao, and Yuanbao Really Cite",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/lars-lofgren",
+   "title": "Lars Lofgren, Fractional VP | Shenzhen SEO Conference 2026",
+   "description": "Lars Lofgren spoke at the Shenzhen SEO Conference 2026. Session: Narrative Manipulation: When Google, Reddit, and LLMs Become Weapons and How to Fight Back",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/lily-ray",
+   "title": "Lily Ray, Amsive | Shenzhen SEO Conference 2026",
+   "description": "Lily Ray spoke at the Shenzhen SEO Conference 2026. Session: How to Do GEO Without Destroying Your SEO: How Google is Cracking Down on GEO Spam",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/loki-yan",
+   "title": "Loki Yan, First Optimise | Shenzhen SEO Conference 2026",
+   "description": "Loki Yan, Co-founder, First Optimise (壹优化), spoke at the Shenzhen SEO Conference 2026. Session: An Actionable Deep Dive into E-E-A-T",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/magenta-qin",
+   "title": "Magenta Qin, SerpApi | Shenzhen SEO Conference 2026",
+   "description": "Magenta Qin spoke at the Shenzhen SEO Conference 2026. Session: From JSON to Markdown: Cutting the Cost of AI-Powered SEO Analysis by Up to 90%",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/mao-kawana",
+   "title": "Mao Kawana, Faber Company | Shenzhen SEO Conference 2026",
+   "description": "Mao Kawana spoke at the Shenzhen SEO Conference 2026. Session: The Unwritten Rules of Japanese SEO: From Search Behavior to Business Culture",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/marc-moeller",
+   "title": "Marc Moeller, Ecomexperts | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Marc Moeller spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Own AI Search: The GEO Workshop to Get Your Brand Recommended",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/marcus-pentzek",
+   "title": "Marcus Pentzek, Jademond Digital | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Marcus Pentzek, Partner & Director SEO, Jademond Digital, spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: How Search Is Fragmented in China",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/max-hobbs",
+   "title": "Max Hobbs, LTL School | Shenzhen SEO Conference 2026",
+   "description": "Max Hobbs, Global Head of Marketing, LTL School, spoke at the Shenzhen SEO Conference 2026. Session: How a Cartoon Lion Changed Our Brand Forever",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/max-kuch",
+   "title": "Max Kuch, Digital Entrepreneur | Shenzhen SEO Conference 2026",
+   "description": "Max Kuch spoke at the Shenzhen SEO Conference 2026. Session: From 6-Figure/Month Affiliate SEO to AI Solopreneur: Why I Switched Tracks and What I Learned",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/mayi",
+   "title": "Mayi, InnoHunts | Shenzhen SEO Conference 2026",
+   "description": "Mayi, Founder & CEO, InnoHunts, spoke at the Shenzhen SEO Conference 2026. Session: How to Earn Your Way into Reddit Conversation",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/nick-drewe",
+   "title": "Nick Drewe, Wethrift | Shenzhen SEO Conference 2026",
+   "description": "Nick Drewe spoke at the Shenzhen SEO Conference 2026. Session: What Happens When SEO Stops Working - Lessons from Gaining and Losing 80 Million Visitors",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/nick-white",
+   "title": "Nick White, Castle Trade Agency | Shenzhen SEO Conference 2026",
+   "description": "Nick White, Author / Founder, Castle Trade Agency, spoke at the Shenzhen SEO Conference 2026. Session: What Makes Buyers in Any Country, Say \"Yes\"",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/nik-ranger",
+   "title": "Nik Ranger, Dejan | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Nik Ranger spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: The Invisible Penalty: Detecting and Recovering from Algorithmic Suppression",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/owain-lloyd-williams",
+   "title": "Owain Lloyd-Williams, SEO Consultant | Shenzhen SEO Conference 2026",
+   "description": "Owain Lloyd-Williams, Independent SEO Consultant, spoke at the Shenzhen SEO Conference 2026. Session: How to Get SEO Moving Inside Large Organisations",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/polina-kogan",
+   "title": "Polina Kogan, Ayudante | Shenzhen SEO Conference 2026",
+   "description": "Polina Kogan spoke at the Shenzhen SEO Conference 2026. Session: The Unwritten Rules of Japanese SEO: From Search Behavior to Business Culture",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/roger-yin",
+   "title": "Roger Yin, HashMatrix | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Roger Yin spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Traffic Down, No Problem: We Did These Six Things and Tripled Our Revenue",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/sacha-fournier",
+   "title": "Sacha Fournier, JournoFinder.com | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Sacha Fournier spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: Winning in the West: Agentic Digital PR for Chinese Brands",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/sam-penny",
+   "title": "Sam Penny, SEO & Growth Manager | Shenzhen SEO Conference 2026",
+   "description": "Sam Penny, SEO & Growth Manager, spoke at the Shenzhen SEO Conference 2026. Session: SEO is Marketing: A Proven Framework to See the Big Picture & Unlock Growth",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/sasha-gusain",
+   "title": "Sasha Gusain, Canva | Shenzhen SEO Conference 2026",
+   "description": "Sasha Gusain spoke at the Shenzhen SEO Conference 2026. Session: Radical Localisation: How Canva Blends Product, Brand, and Local Growth for Global Scale",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/sebastien-edgar",
+   "title": "Sebastien Edgar, Liferay | Shenzhen SEO Conference 2026",
+   "description": "Sebastien Edgar spoke at the Shenzhen SEO Conference 2026. Session: Revenue-First SEO: Connecting Organic, Paid, Campaigns & CRO Into One Growth Engine",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/si-quan-ong",
+   "title": "Si Quan Ong, Ahrefs | Shenzhen SEO Conference 2026",
+   "description": "Si Quan Ong, Senior Content Marketer, Ahrefs, spoke at the Shenzhen SEO Conference 2026. Session: How I Automated 144 Ahrefs Blog Updates a Year with AI",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/tanya-van-gastel",
+   "title": "Tanya Van Gastel, Rankingonai.com | Shenzhen SEO Conference 2026",
+   "description": "Tanya Van Gastel, Founder, Rankingonai.com, spoke at the Shenzhen SEO Conference 2026. Session: Winning AI Search: A 4-Step Guide for Chinese Companies",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/tom-qiao",
+   "title": "Tom Qiao, Convert Better | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Tom Qiao spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: SEO Meets CRO: Why Your Traffic Isn't Converting Into Customers (& How to Fix It)",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/tom-so",
+   "title": "Tom So, MML Digital | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Tom So spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 panel: Chinese Manufacturing vs. Silicon Valley SaaS (An Agency Reality Check)",
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/tori-long",
+   "title": "Tori Long, GWTime | Shenzhen SEO Conference 2026",
+   "description": "Tori Long spoke at the Shenzhen SEO Conference 2026. Session: S.P.A.C.E.: A Five-Dimension Framework for Exporters Who've Hit a Growth Ceiling",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/tupa-lee",
+   "title": "Tupa Lee, SEO & SEM Consultant | Shenzhen SEO Conference 2026",
+   "description": "Tupa Lee spoke at the Shenzhen SEO Conference 2026. Session: 10x Organic Traffic for Ecommerce with Product-led Content & Community Backlinks",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/victor-huynh",
+   "title": "Victor Huynh, Ready Artwork | Shenzhen SEO Conference 2026",
+   "description": "Victor Huynh spoke at the Shenzhen SEO Conference 2026. Session: You Don't Have a B2B SEO Problem. You Have a Website Problem",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/wasin-mekkit",
+   "title": "Wasin Mekkit, Statrys | Shenzhen SEO Conference 2026",
+   "description": "Wasin Mekkit spoke at the Shenzhen SEO Conference 2026. Session: AI Search Can't Render Your JavaScript-Heavy Website? SEO Can Fix That",
+   "years": [
+    2026
+   ]
+  },
+  {
+   "path": "/speakers/zack-franklin",
+   "title": "Zack Franklin, SmartEcomSEO | Shenzhen SEO Conference 2025 & 2026",
+   "description": "Zack Franklin spoke in 2025 and 2026 at the Shenzhen SEO Conference. 2026 session: AI Automation at Shenzhen Speed for SEO, Websites, and Ecom",
+   "years": [
+    2025,
+    2026
+   ]
+  }
+ ]
+}

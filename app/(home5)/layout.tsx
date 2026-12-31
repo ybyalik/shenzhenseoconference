@@ -17,8 +17,6 @@ const unbounded = Unbounded({
 // out here on purpose: each page sets its own.
 const { alternates: _canonical, ...fallback } = pageMeta({
   path: '/',
-  title: EVENT.name,
-  description: `${EVENT.tagline}. ${EVENT.dates}.`,
 });
 
 export const metadata: Metadata = {

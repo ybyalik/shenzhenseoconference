@@ -6,6 +6,7 @@ import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 
 import {
+  GOAL_STEPS,
   GUARANTEES,
   INDIVIDUAL_TICKETS,
   LUMA_EVENT,
@@ -17,6 +18,7 @@ import {
   PHOTOS_2026,
   SEATS_SOLD,
   SEATS_TOTAL,
+  SPONSOR_PACKAGES,
   STATS_2026,
   SUPPORT_EMAIL,
   TEAM_TICKETS,
@@ -237,19 +239,46 @@ export function Testimonials2026Video(props: { caption?: string; poster?: string
 /* ─────────────────────────────── GUARANTEES ──────────────────────────────── */
 
 export function Guarantees() {
+  const [goal, ...others] = GUARANTEES;
   return (
-    <section id="guarantees" className="bg-[#03060d] py-14 lg:pt-[150px] lg:pb-24 scroll-mt-20">
+    <section id="guarantees" className="bg-[#03060d] py-12 lg:py-16 scroll-mt-20">
       <div className="container">
         <SectionHead kicker="Our guarantees" title="Buy with zero risk." dim="Our promises to you." />
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {GUARANTEES.map((g) => (
-            <div key={g.id} className="border-t-2 border-[var(--red)] pt-7">
-              <h3 className="display text-[22px] md:text-[20px] lg:text-[24px] font-semibold text-white leading-[1.25]">
-                {g.title}
-              </h3>
-              <p className="mt-4 text-[16px] lg:text-[17px] text-white/65 leading-[1.6]">{g.body}</p>
-            </div>
-          ))}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.75fr_1fr]">
+          <div
+            className="rounded-3xl p-7 md:px-11 md:py-[42px]"
+            style={{ background: 'linear-gradient(120deg, #0f7391 0%, #2c4a72 48%, #a32c40 100%)' }}
+          >
+            <h3 className="display text-[26px] md:text-[38px] font-semibold leading-[1.15] text-white">{goal.title}</h3>
+            <p className="mt-3.5 max-w-[640px] text-[17px] md:text-[20px] leading-[1.5] text-white">{goal.body}</p>
+            <ol className="mt-8 md:mt-9 flex flex-col gap-6 border-t border-white/[0.28] pt-7 md:flex-row md:gap-7">
+              {GOAL_STEPS.map(([title, text], i) => (
+                <li key={title} className="flex flex-1 gap-4 md:block">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-white text-[16px] font-bold text-[#0b3a4a]"
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="md:mt-3">
+                    <div className="text-[18px] font-bold text-white">{title}</div>
+                    <p className="mt-1 text-[15px] leading-[1.5] text-white/[0.82]">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="flex flex-col gap-5">
+            {others.map((g) => (
+              <div
+                key={g.id}
+                className="flex flex-1 flex-col justify-center rounded-3xl border border-white/[0.14] bg-[#06101a] p-7 md:p-[30px]"
+              >
+                <h3 className="display text-[20px] md:text-[22px] font-semibold text-white">{g.title}</h3>
+                <p className="mt-2.5 text-[16px] leading-[1.6] text-white/75">{g.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -269,20 +298,76 @@ export function useEarlyBird(initial: boolean) {
   return early;
 }
 
-function TicketCard({ t, early, team }: { t: Ticket; early: boolean; team: boolean }) {
+/**
+ * Where a ticket's button goes: the Luma checkout with that ticket picked, or
+ * an email to the team while there is no Luma ticket for the current price.
+ * Luma's script opens the checkout over the page. If it cannot load, the link
+ * still goes to the event on Luma. Use `key` on the button, so a price change
+ * makes a fresh one and no old click handler stays on it.
+ */
+function checkout(t: Ticket, early: boolean, label: string) {
   const lumaId = LUMA_TICKETS[early ? 'early' : 'regular'][t.id];
-  const label = team ? `${t.name} bundle` : `${t.name} ticket`;
-  // No Luma ticket for this price yet: write to the team instead.
-  const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`2027 ${label}`)}`;
+  if (!lumaId) {
+    return {
+      key: 'email',
+      href: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`2027 ${label}`)}`,
+      data: undefined,
+    };
+  }
+  return {
+    key: lumaId,
+    href: LUMA_EVENT.url,
+    data: {
+      'data-luma-action': 'checkout',
+      'data-luma-event-id': LUMA_EVENT.id,
+      'data-luma-ticket-type': lumaId,
+    },
+  };
+}
+
+const AGENDA_LINKS: [RegExp, string][] = [
+  [/^city tours$/i, 'tours'],
+  [/^SEO workshops$/i, 'workshops'],
+  [/^SEO Mastermind$/i, 'mastermind'],
+  [/^(SEO )?Matchmaking$/i, 'matchmaking'],
+  [/^VIP networking$/i, 'vip'],
+];
+
+/** Turns "city tours", "SEO workshops" and so on into links to their part of /agenda. */
+function AgendaWords({ text }: { text: string }) {
+  const parts = text.split(/(city tours|SEO workshops|SEO Mastermind|(?:SEO )?Matchmaking|VIP networking)/i);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const id = AGENDA_LINKS.find(([re]) => re.test(p))?.[1];
+        return id ? (
+          <Link
+            key={i}
+            href={`/agenda#${id}`}
+            className="underline decoration-white/35 decoration-1 underline-offset-[5px] transition-colors hover:text-[#86DFF7] hover:decoration-[#86DFF7]"
+          >
+            {p}
+          </Link>
+        ) : (
+          p
+        );
+      })}
+    </>
+  );
+}
+
+function TicketCard({ t, early }: { t: Ticket; early: boolean }) {
+  const label = `${t.name} ticket`;
+  const buy = checkout(t, early, label);
   return (
     <div
       className={`relative rounded-2xl p-7 border ${
-        t.popular ? 'border-[var(--teal)]' : 'border-white/10'
+        t.bestValue ? 'border-[var(--teal)]' : 'border-white/10'
       } bg-[#06101a]/40 flex flex-col`}
     >
-      {t.popular && (
+      {t.bestValue && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase bg-[var(--teal)] text-white">
-          Most popular
+          Best value
         </span>
       )}
       <h4 className="display text-[18px] font-bold uppercase tracking-[0.04em] text-white">{t.name}</h4>
@@ -318,32 +403,78 @@ function TicketCard({ t, early, team }: { t: Ticket; early: boolean; team: boole
             >
               <path d="M17 1L6 12L1 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span>{b}</span>
+            <span>
+              <AgendaWords text={b} />
+            </span>
           </li>
         ))}
       </ul>
-      {/* Luma's script opens the checkout over the page. If it cannot load, the
-          link still goes to the event on Luma. The key makes a fresh button
-          when the price period changes, so no old click handler stays on it. */}
       <CtaButton
-        key={lumaId || 'email'}
-        href={lumaId ? LUMA_EVENT.url : mailto}
-        data={
-          lumaId
-            ? {
-                'data-luma-action': 'checkout',
-                'data-luma-event-id': LUMA_EVENT.id,
-                'data-luma-ticket-type': lumaId,
-              }
-            : undefined
-        }
-        variant={t.popular ? 'red' : 'outline'}
+        key={buy.key}
+        href={buy.href}
+        data={buy.data}
+        variant={t.bestValue ? 'red' : 'outline'}
         className="mt-7 w-full !px-4 !tracking-[0.1em]"
       >
         <span>
           Buy ticket<span className="sr-only">: {label}</span>
         </span>
       </CtaButton>
+    </div>
+  );
+}
+
+/** The three bundles in one box, a row each. */
+function TeamBundles({ early }: { early: boolean }) {
+  return (
+    <div className="mt-14 md:mt-[72px] rounded-[20px] border border-white/[0.12] bg-[#06101a]/60 px-6 pt-6 pb-2 md:px-7">
+      <div className="flex flex-col gap-1.5 pb-5 md:flex-row md:items-baseline md:gap-4">
+        <h3 className="display text-[20px] font-semibold uppercase text-white">Team bundles</h3>
+        <p className="text-[15px] text-white/65">Coming with colleagues? One order for the whole team.</p>
+      </div>
+      <ul>
+        {TEAM_TICKETS.map((t) => {
+          const buy = checkout(t, early, `${t.name} bundle`);
+          return (
+            <li
+              key={t.id}
+              className="grid gap-2.5 border-t border-white/10 py-5 md:grid-cols-[1.1fr_1fr_auto] md:gap-x-5 md:gap-y-2 md:py-[15px] lg:grid-cols-[270px_1fr_330px_130px] lg:items-center lg:gap-5"
+            >
+              <h4>
+                <span className="mr-3 text-[17px] font-bold text-white">{t.name}</span>
+                <span className="text-[14px] text-white/60">{t.forWho}</span>
+              </h4>
+              <p className="text-[15px] text-white/[0.82]">{t.bullets.join(', ')}</p>
+              <div className="flex flex-wrap items-center gap-3 md:row-start-2 lg:row-start-auto">
+                <span className="display text-[22px] font-semibold text-white">{usd(early ? t.early : t.regular)}</span>
+                {early && (
+                  <>
+                    <span className="text-[15px] text-white/50 line-through">
+                      <span className="sr-only">Regular price </span>
+                      {usd(t.regular)}
+                    </span>
+                    <span className="rounded-full bg-[#EB3030]/15 px-3 py-1 text-[13px] font-bold text-[#FF7A7A]">
+                      Save {usd(t.regular - t.early)}
+                    </span>
+                  </>
+                )}
+              </div>
+              <a
+                key={buy.key}
+                href={buy.href}
+                {...(buy.data ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...buy.data}
+                className="inline-flex min-h-[44px] items-center gap-2.5 text-[14px] font-bold text-white transition-colors hover:text-[#FF7A7A] md:min-h-0 md:justify-end"
+              >
+                <span>
+                  Buy bundle<span className="sr-only">: {t.name}</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -402,18 +533,11 @@ export function Tickets({ earlyBird }: { earlyBird: boolean }) {
         </h3>
         <div className="mt-8 grid gap-6 md:gap-5 md:grid-cols-3">
           {INDIVIDUAL_TICKETS.map((t) => (
-            <TicketCard key={t.id} t={t} early={early} team={false} />
+            <TicketCard key={t.id} t={t} early={early} />
           ))}
         </div>
 
-        <h3 className="mt-16 display text-[20px] md:text-[22px] font-semibold uppercase text-white">
-          Team bundles
-        </h3>
-        <div className="mt-8 grid gap-6 md:gap-5 md:grid-cols-3">
-          {TEAM_TICKETS.map((t) => (
-            <TicketCard key={t.id} t={t} early={early} team />
-          ))}
-        </div>
+        <TeamBundles early={early} />
 
         <p className="mt-10 mx-auto max-w-[1160px] md:text-center text-[15px] text-white/75 leading-[1.6]">
           Refunds and name changes are open until August 20, 2027, and each bundle uses one company
@@ -430,7 +554,11 @@ export function Tickets({ earlyBird }: { earlyBird: boolean }) {
 
 /* ───────────────────────────── PROGRAM OUTLINE ───────────────────────────── */
 
-export function OutlineList() {
+/**
+ * The six days. `agendaLinks` picks how each day points to its section on
+ * /agenda: the words themselves on the homepage, a row of links on /agenda.
+ */
+export function OutlineList({ agendaLinks }: { agendaLinks: 'words' | 'row' }) {
   return (
     <>
       <p className="text-[15px] md:text-[16px] font-semibold text-[#86DFF7]">{OUTLINE_NOTE}</p>
@@ -450,7 +578,7 @@ export function OutlineList() {
             </div>
             <div>
               <h3 className="display text-[19px] md:text-[23px] font-bold uppercase leading-[1.25] tracking-[-0.005em] text-white">
-                {d.title}
+                {agendaLinks === 'words' ? <AgendaWords text={d.title} /> : d.title}
               </h3>
               <p className="mt-2 text-[14px] md:text-[15px] font-semibold text-white/85">{d.where}</p>
               {d.details.map((line) => (
@@ -458,6 +586,20 @@ export function OutlineList() {
                   {line}
                 </p>
               ))}
+              {agendaLinks === 'row' && (
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                  {d.links.map(([label, id]) => (
+                    <li key={id}>
+                      <a
+                        href={`#${id}`}
+                        className="text-[14px] md:text-[15px] font-semibold text-[#86DFF7] underline underline-offset-4 hover:text-white"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <ul className="flex flex-wrap gap-1.5 md:justify-end">
               {d.who.map((w) => (
@@ -630,55 +772,55 @@ export function SponsorWall2026() {
 
 const TIERS_2027 = ['Platinum', 'Gold', 'Silver', 'Bronze'] as const;
 
-const HOME_TIER = {
-  Gold: { color: '#C9A65A', border: '2px solid #C9A65A', box: 'max-w-[520px] h-[160px] md:h-[200px]', tag: 'px-[18px] py-2 text-[13px]' },
-  Silver: { color: '#D6DEE6', border: '1.5px solid rgba(214, 222, 230, 0.55)', box: 'max-w-[340px] h-[130px] md:h-[140px]', tag: 'px-3.5 py-[7px] text-[12px]' },
-} as const;
+const TIER_COLOR = { Platinum: '#FFFFFF', Gold: '#C9A65A', Silver: '#D6DEE6', Bronze: '#C98B5E' } as const;
 
-/** Homepage version: only sponsors marked `home` in sponsors-data.ts, Gold and Silver. */
-export function HomeSponsors2027() {
+/** Homepage version: one row per level, from the same list as /sponsors. */
+export function SponsorRows2027() {
   return (
-    <div className="flex flex-col gap-12 md:gap-14">
-      {(['Gold', 'Silver'] as const).map((tier) => {
-        const list = SPONSORS_2027.filter((s) => s.home && s.tier === tier);
-        if (list.length === 0) return null;
-        const t = HOME_TIER[tier];
+    <div>
+      {TIERS_2027.map((tier) => {
+        const list = SPONSORS_2027.filter((s) => s.tier === tier);
+        const spots = SPONSOR_PACKAGES.find((p) => p.name === tier)?.slots;
         return (
-          <div key={tier}>
+          <div
+            key={tier}
+            className="grid gap-6 border-t border-white/[0.13] py-[30px] md:grid-cols-[220px_1fr] md:items-center lg:grid-cols-[340px_1fr]"
+          >
             <h3
-              className="mb-5 text-center display uppercase text-[18px] md:text-[20px] font-medium"
-              style={{ color: t.color }}
+              className="display text-[18px] md:text-[20px] font-semibold uppercase leading-[1.25]"
+              style={{ color: TIER_COLOR[tier] }}
             >
-              {tier}
+              {tier} <br className="hidden md:block" />
+              {list.length === 1 ? 'sponsor' : 'sponsors'}
             </h3>
-            <div className="flex flex-wrap justify-center gap-5">
-              {list.map((s) => (
-                <a
-                  key={s.logo.alt}
-                  href={s.logo.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group relative flex w-full items-center justify-center overflow-hidden rounded-3xl bg-[#06101a]/70 p-6 ${t.box}`}
-                  style={{ border: t.border }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={s.logo.src}
-                    alt={s.logo.alt}
-                    className="block max-w-full opacity-70 transition-opacity group-hover:opacity-100"
-                    style={{ maxHeight: s.logo.h, width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
-                  />
-                  {s.returning && (
-                    <span
-                      className={`absolute bottom-0 right-0 rounded-tl-2xl font-bold text-[#03060D] ${t.tag}`}
-                      style={{ background: t.color }}
+            {list.length === 0 ? (
+              <p className="text-[17px] text-white/65">{spots} spots open for 2027</p>
+            ) : (
+              <ul className="flex flex-wrap items-center gap-x-12 gap-y-7 lg:gap-x-[72px]">
+                {list.map((s) => (
+                  <li key={s.logo.alt} className="flex flex-col items-center gap-2.5">
+                    <a
+                      href={s.logo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center opacity-[0.85] transition-opacity hover:opacity-100"
+                      style={{ height: s.rowH + 8 }}
                     >
-                      Returning
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={s.logo.src}
+                        alt={s.logo.alt}
+                        style={{ maxHeight: s.rowH, width: 'auto', filter: 'brightness(0) invert(1)' }}
+                      />
+                    </a>
+                    {/* Kept as an empty line without the label, so the logos stay level. */}
+                    <span className="min-h-[20px] text-[13px] font-semibold text-[#86DFF7]">
+                      {s.returning ? 'Returning' : ''}
                     </span>
-                  )}
-                </a>
-              ))}
-            </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         );
       })}

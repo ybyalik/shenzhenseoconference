@@ -59,35 +59,38 @@ export const SPONSORS_2027: {
   logo: Logo;
   /** True shows that they also sponsored in 2026. */
   returning: boolean;
-  /** True puts the logo on the homepage. JP says when to add each one. */
-  home?: boolean;
+  /** Logo height in the homepage rows. */
+  rowH: number;
 }[] = [
   {
     tier: 'Gold',
     logo: { src: '/assets/swishdm.webp', alt: 'Swish', h: 42, href: 'https://swishdm.com/' },
+    rowH: 50,
     returning: true,
-    home: true,
   },
   {
     tier: 'Silver',
     logo: { src: '/assets/meup.png', alt: 'MeUP', h: 30, href: 'https://meup.com/' },
+    rowH: 32,
     returning: true,
-    home: true,
   },
   {
     tier: 'Silver',
     logo: { src: '/figma-assets/sponsor-dynadot.png', alt: 'Dynadot', h: 40, href: 'https://www.dynadot.com/' },
+    rowH: 40,
     returning: true,
   },
   {
     // Drawn with thin lines, so it needs more height than its neighbours.
     tier: 'Silver',
     logo: { src: '/assets/nozzle.webp', alt: 'Nozzle', h: 48, href: 'https://nozzle.io/' },
+    rowH: 42,
     returning: false,
   },
   {
     tier: 'Bronze',
     logo: { src: '/assets/cloom-tech.webp', alt: 'Cloom Tech', h: 44, href: 'https://cloomtech.com/' },
+    rowH: 40,
     returning: true,
   },
 ];

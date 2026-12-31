@@ -7,7 +7,7 @@ import { PARTY_PASS_LINK, PARTY_PASS_TEXT } from './event-2027';
 export const FAQ_2027: { q: string; a: string }[] = [
   {
     q: 'How many people come, and who are they?',
-    a: 'About 500 people in total, including speakers and sponsors. We sell 400 tickets at most. In 2026, 481 people from 49 countries came, and 51% were Chinese.',
+    a: 'About 500 participants in total, including speakers and sponsors. We sell 400 tickets at most. In 2026, 481 participants from 49 countries came, and 51% were Chinese.',
   },
   {
     q: 'Which ticket should I buy?',
@@ -39,7 +39,7 @@ export const FAQ_2027: { q: string; a: string }[] = [
   },
   {
     q: 'What language are the sessions in?',
-    a: 'All sessions are in English. The main stage on September 22 and 23 has simultaneous English to Mandarin interpretation.',
+    a: 'Talks and workshops are in English. The SEO Mastermind and SEO Matchmaking also have Mandarin groups. The main stage on September 22 and 23 has simultaneous English to Mandarin interpretation.',
   },
   {
     q: 'Can I bring a guest to the parties?',

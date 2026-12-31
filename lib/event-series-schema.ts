@@ -76,7 +76,7 @@ export function homeSchema(earlyBird: boolean) {
         name: 'Shenzhen SEO Conference 2027',
         description:
           'The largest international SEO event in China. Six days of talks, workshops, city tours, ' +
-          'masterminds and matchmaking, all in English, September 19 to 24, 2027.',
+          'masterminds and matchmaking, September 19 to 24, 2027.',
         url: `${SITE}/`,
         image: [`${SITE}/og-main-2027.jpg`, ICON],
         startDate: '2027-09-19',
@@ -113,7 +113,7 @@ export const event2026Schema = {
   '@id': `${SITE}/2026#event`,
   name: 'Shenzhen SEO Conference 2026',
   description:
-    'The 2026 conference brought 481 participants from 49 countries to Shenzhen, with 53 speakers and 19 sponsors.',
+    'The 2026 conference brought 481 participants from 49 countries to Shenzhen, with 55 speakers and 19 sponsors.',
   url: `${SITE}/2026`,
   sameAs: 'https://www.google.com/search?kgmid=/g/11z7_8sq0j',
   image: [`${SITE}/og-archive-2026.jpg`, ICON],

@@ -6,9 +6,6 @@ import { BackToTop, Footer, Nav } from '../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/privacy-policy',
-  title: 'Privacy Policy | Shenzhen SEO Conference 2027',
-  description:
-    'How the Shenzhen SEO Conference collects, uses, and safeguards your personal information when you visit our website, buy a ticket, or attend the event.',
 });
 
 const body = {

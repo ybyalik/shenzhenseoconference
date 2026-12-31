@@ -6,9 +6,6 @@ import { BackToTop, Footer, Nav } from '../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/2019',
-  title: 'Shenzhen SEO Conference 2019: The First Edition',
-  description:
-    'The first Shenzhen SEO Conference was a half-day event for 300 people, with international speakers including Aleyda Solis.',
   image: 'y2019',
 });
 

@@ -6,9 +6,6 @@ import { BackToTop, Footer, Nav } from '../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/terms-conditions',
-  title: 'Terms & Conditions | Shenzhen SEO Conference 2027',
-  description:
-    'The terms and conditions for buying a ticket, registering, and attending the Shenzhen SEO Conference 2027.',
 });
 
 const body = {

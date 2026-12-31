@@ -18,9 +18,6 @@ import { BackToTop, Footer, Nav } from '../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/2026',
-  title: 'Shenzhen SEO Conference 2026: Summary, Videos and Photos',
-  description:
-    'The 2026 conference brought 481 participants from 49 countries to Shenzhen on September 14–18, 2026, with 53 speakers and 19 sponsors.',
   image: 'y2026',
 });
 

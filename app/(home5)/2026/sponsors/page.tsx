@@ -6,8 +6,6 @@ import { BackToTop, Footer, Nav } from '../../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/2026/sponsors',
-  title: 'Shenzhen SEO Conference 2026: Sponsors',
-  description: 'The 19 platinum, gold, silver and bronze sponsors of the 2026 Shenzhen SEO Conference.',
   image: 'y2026',
 });
 

@@ -7,9 +7,6 @@ import { BackToTop, Footer, Nav } from '../../_components/shared';
 
 export const metadata: Metadata = pageMeta({
   path: '/2026/speakers',
-  title: 'Shenzhen SEO Conference 2026: Speakers',
-  description:
-    'Every speaker from the 2026 Shenzhen SEO Conference: keynotes, workshops, field talks, lightning talks, VIP networking and side events, with their sessions.',
   image: 'y2026',
 });
 

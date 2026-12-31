@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import text from './seo-text.json';
+
 const SITE = 'https://shenzhenseoconference.com';
 
 /** Share images. The main pages share one; each past year has its own. */
@@ -10,6 +12,13 @@ export const SHARE_IMAGES = {
   y2019: { url: `${SITE}/og-archive-2019.jpg`, alt: 'Shenzhen SEO Conference 2019' },
 } as const;
 
+/** Title and description of one page, by its address. They all live in lib/seo-text.json. */
+export function seoText(path: string): { title: string; description: string } {
+  const found = [...text.main_pages, ...text.speaker_profiles].find((p) => p.path === path);
+  if (!found) throw new Error(`No title and description for ${path} in lib/seo-text.json`);
+  return { title: found.title, description: found.description };
+}
+
 /**
  * Title, description, canonical address and share card for one page. Setting
  * openGraph on a page replaces the parent's whole block, image included, so
@@ -17,16 +26,13 @@ export const SHARE_IMAGES = {
  */
 export function pageMeta({
   path,
-  title,
-  description,
   image = 'main',
 }: {
   /** The page's address on the site, for example "/agenda". */
   path: string;
-  title: string;
-  description: string;
   image?: keyof typeof SHARE_IMAGES;
 }): Metadata {
+  const { title, description } = seoText(path);
   const url = path === '/' ? SITE : `${SITE}${path}`;
   const img = SHARE_IMAGES[image];
   return {
