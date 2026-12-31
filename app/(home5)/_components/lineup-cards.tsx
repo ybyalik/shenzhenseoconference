@@ -98,13 +98,16 @@ export function SpeakerCard({ s }: { s: Speaker }) {
 
 const ALL = [...KEYNOTES, ...WORKSHOPS, ...FIELD_TALKS, ...LIGHTNING_TALKS, ...VIP_NETWORKING, ...SIDE_EVENTS];
 
-/** The twelve 2026 speakers shown on the homepage, /speakers and /2026. */
-export function FeaturedSpeakers() {
+/**
+ * The twelve 2026 speakers shown on the homepage, /speakers and /2026.
+ * `phoneLimit` hides the ones after it on phones. They stay in the HTML.
+ */
+export function FeaturedSpeakers({ phoneLimit = 12 }: { phoneLimit?: number }) {
   const list = FEATURED_2026.map((n) => ALL.find((s) => s.name === n)).filter((s): s is Speaker => !!s);
   return (
     <ul className="grid gap-4 md:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-      {list.map((s) => (
-        <li key={s.name}>
+      {list.map((s, i) => (
+        <li key={s.name} className={i >= phoneLimit ? 'max-md:hidden' : undefined}>
           <SpeakerCard s={s} />
         </li>
       ))}

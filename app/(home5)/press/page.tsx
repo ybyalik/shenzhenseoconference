@@ -417,7 +417,7 @@ function BrandColors() {
           Brand Colors
         </h2>
 
-        <div className="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-10 lg:grid-cols-4">
           {SWATCHES.map((s) => (
             <div key={s.name}>
               <div
@@ -427,11 +427,10 @@ function BrandColors() {
                   border: s.ring ? '1px solid rgba(249, 249, 249, 0.18)' : undefined,
                 }}
               />
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-4 flex flex-col gap-1 md:mt-5 md:flex-row md:items-center md:justify-between md:gap-4">
                 <div
-                  className="display uppercase text-white"
+                  className="display uppercase text-white text-[16px] md:text-[18px]"
                   style={{
-                    fontSize: 18,
                     fontWeight: 700,
                     letterSpacing: '0.04em',
                   }}

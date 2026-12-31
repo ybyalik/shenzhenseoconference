@@ -15,7 +15,7 @@ import {
   useEarlyBird,
 } from './blocks';
 import { SPONSOR_QUOTES } from './quotes';
-import { H1Kicker, PhotoFigure, type Photo } from './sections';
+import { PhotoFigure, type Photo } from './sections';
 import { ArrowUpRight, BackToTop, Footer, Nav } from './shared';
 
 const REASONS = [
@@ -76,7 +76,7 @@ function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-[#03060d]">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[66%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_24%)]">
+        <div className="absolute right-0 top-0 h-[320px] w-full md:h-full md:w-[66%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_24%)]">
           <Image
             src="/assets/sponsors/hero.webp"
             alt=""
@@ -87,12 +87,12 @@ function Hero() {
             sizes="(min-width: 768px) 66vw, 100vw"
           />
         </div>
-        {/* Mobile overlay */}
+        {/* On phones the photo sits above the text and fades into the page */}
         <div
-          className="absolute inset-0 md:hidden"
+          className="absolute inset-x-0 top-0 h-[321px] md:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(3, 6, 13, 0.40) 0%, rgba(3, 6, 13, 0.78) 55%, #03060D 100%)',
+              'linear-gradient(180deg, rgba(3,6,13,.85) 0%, rgba(3,6,13,.35) 28%, rgba(3,6,13,.15) 55%, rgba(3,6,13,.8) 85%, #03060D 100%)',
           }}
         />
         {/* Desktop overlay: dark at the top for the menu, at the bottom and behind the text */}
@@ -105,7 +105,7 @@ function Hero() {
         />
       </div>
 
-      <div className="container pt-[180px] md:pt-[230px] lg:pt-[270px] pb-12 md:pb-14">
+      <div className="container pt-[316px] md:pt-[230px] lg:pt-[270px] pb-12 md:pb-14">
         {/* Date / venue badge */}
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2 mb-6 md:mb-8">
           <span
@@ -138,7 +138,6 @@ function Hero() {
           className="display uppercase text-white text-[24px] leading-[140%] md:text-[48px] md:leading-[150%]"
           style={{ letterSpacing: '-0.01em', fontWeight: 600 }}
         >
-          <H1Kicker>Sponsor the Shenzhen SEO Conference 2027</H1Kicker>
           <span
             className="gradient-text-brand"
             style={{
@@ -436,23 +435,24 @@ function AddOns({ early }: { early: boolean }) {
             </>
           }
         />
-        <div className="mt-9 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+        {/* On phones a compact list, with a small photo on the left of each add-on. */}
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-[18px] lg:grid-cols-4">
           {SPONSOR_ADD_ONS.map((a) => (
-            <div key={a.name} className="flex flex-col overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#06101a]">
-              <div className="relative h-[150px]">
+            <div key={a.name} className="flex overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#06101a] sm:flex-col">
+              <div className="relative w-[96px] shrink-0 sm:h-[150px] sm:w-auto">
                 <Image
                   src={a.photo}
                   alt={a.alt}
                   fill
                   className="object-cover"
                   style={{ objectPosition: a.position }}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 320px"
                 />
               </div>
-              <div className="flex flex-1 flex-col px-5 pt-[18px] pb-5">
+              <div className="flex flex-1 flex-col p-4 sm:px-5 sm:pt-[18px] sm:pb-5">
                 <p className="text-[14px] font-semibold text-[#86DFF7]">{a.when}</p>
-                <h3 className="mt-[3px] text-[19px] font-bold text-white">{a.name}</h3>
-                <p className="mt-2 mb-3.5 flex-1 text-[15px] leading-[1.5] text-white/75">{a.text}</p>
+                <h3 className="mt-[3px] text-[18px] font-bold leading-[1.3] text-white sm:text-[19px] sm:leading-[1.5]">{a.name}</h3>
+                <p className="mt-1.5 mb-2.5 flex-1 text-[15px] sm:mt-2 sm:mb-3.5 leading-[1.5] text-white/75">{a.text}</p>
                 <div className="flex flex-wrap items-baseline gap-[9px]">
                   <Price item={a} early={early} />
                   <span className="ml-auto text-[14px] text-white/65">{a.spots}</span>
@@ -827,11 +827,10 @@ function ApplyToSponsor() {
               }}
             >
               <span
-                className="uppercase"
+                className="uppercase text-[12px] md:text-[11px]"
                 style={{
                   color: 'rgba(249, 249, 249, 0.50)',
                   fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 11,
                   fontWeight: 600,
                   letterSpacing: '0.12em',
                 }}

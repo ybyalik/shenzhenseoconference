@@ -42,7 +42,7 @@ export const SPONSORS_2026: {
     { src: '/assets/pod-queen.webp', alt: 'Pod Queen', h: 54, href: 'https://podqueen.com/' },
     { src: '/assets/eclicktech.webp', alt: 'eClickTech', h: 52, href: 'https://en.eclicktech.com.cn/' },
     { src: '/assets/meup.png', alt: 'MeUP', h: 25, href: 'https://meup.com/' },
-    { src: '/assets/ecomexperts.webp', alt: 'EcomExperts', h: 31, href: 'https://ecomexperts.au/' },
+    { src: '/assets/2025/sponsors/ecomexperts-white.webp', alt: 'EcomExperts', h: 46, href: 'https://ecomexperts.au/' },
     { src: '/figma-assets/sponsor-convertbetter.png', alt: 'Convert Better', h: 42, href: 'https://convertbetter.co/' },
     { src: '/assets/cloom-tech.webp', alt: 'Cloom Tech', h: 44, href: 'https://cloomtech.com/' },
   ],

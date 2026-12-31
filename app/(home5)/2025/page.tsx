@@ -7,7 +7,7 @@ import { event2025Schema } from '@/lib/event-series-schema';
 import { pageMeta } from '@/lib/seo';
 import { CtaButton, PhotoGrid, SectionHead, StatRow } from '../_components/blocks';
 import { QUOTES_2025 } from '../_components/quotes';
-import { PlainLogos, RecapHero, SponsorRow, Timeline } from '../_components/recap';
+import { RecapHero, SponsorRow, Timeline } from '../_components/recap';
 import { BackToTop, Footer, Nav } from '../_components/shared';
 import { ShortVideos, WideVideo, type ShortVideo } from '../_components/ShortVideos';
 
@@ -111,20 +111,74 @@ const SHORTS: ShortVideo[] = [
   },
 ];
 
-const PLATINUM = [
-  { src: '/assets/2025/sponsors/quickcreator.svg', alt: 'QuickCreator', h: 40 },
-  { src: '/assets/2025/sponsors/ecomexperts.webp', alt: 'EcomExperts', h: 38 },
+type Sponsor = { name: string; file: string; href: string; w: number };
+
+/**
+ * `w` is the logo's width on a computer. Wide logos get less height and compact
+ * ones get more, so that all fourteen look equal in size.
+ */
+const SPONSORS: { tier: string; color: string; list: Sponsor[] }[] = [
+  {
+    tier: 'Platinum',
+    color: '#F9F9F9',
+    list: [
+      { name: 'QuickCreator', file: 'quickcreator', href: 'https://quickcreator.io/', w: 228 },
+      { name: 'EcomExperts', file: 'ecomexperts', href: 'https://ecomexperts.au/', w: 197 },
+    ],
+  },
+  {
+    tier: 'Gold',
+    color: '#C9A24B',
+    list: [
+      { name: 'WhitePress', file: 'whitepress', href: 'https://www.whitepress.com/', w: 178 },
+      { name: 'TalkHeap', file: 'talkheap', href: 'https://talkheap.com/', w: 181 },
+      // playstack.co, not playstack.com: that one is a different company.
+      { name: 'Playstack', file: 'playstack', href: 'https://playstack.co/', w: 179 },
+      { name: 'Globalso', file: 'globalso', href: 'https://www.globalso.com/', w: 120 },
+      { name: 'Outreacher.io', file: 'outreacher', href: 'https://outreacher.io/', w: 165 },
+      { name: 'Interamplify', file: 'interamplify', href: 'https://interamplify.com/', w: 195 },
+      { name: 'One', file: 'one', href: 'https://one.as/', w: 98 },
+      { name: 'eClickTech', file: 'eclicktech', href: 'https://eclicktech.com.cn/', w: 120 },
+    ],
+  },
+  {
+    tier: 'Silver',
+    color: 'rgba(249,249,249,.65)',
+    list: [
+      { name: 'Cloom Tech', file: 'cloom-tech', href: 'https://cloomtech.com/', w: 173 },
+      { name: 'Jademond Digital', file: 'jademond', href: 'https://www.jademond.com/', w: 113 },
+      { name: 'Now Shenzhen', file: 'now-shenzhen', href: 'https://nowshenzhen.com/', w: 110 },
+      { name: '英文SEO实战派', file: 'seo-action', href: 'https://www.seoactionblog.com/', w: 195 },
+    ],
+  },
 ];
-const GOLD = [
-  { src: '/assets/2025/sponsors/whitepress.svg', alt: 'WhitePress', h: 34 },
-  { src: '/assets/2025/sponsors/talkheap.webp', alt: 'TalkHeap', h: 36 },
-  { src: '/assets/2025/sponsors/playstack.webp', alt: 'Playstack', h: 42 },
-  { src: '/assets/2025/sponsors/globalso.webp', alt: '全球搜 (Globalso)', h: 38 },
-  { src: '/assets/2025/sponsors/outreacher.webp', alt: 'Outreacher.io', h: 30 },
-  { src: '/assets/2025/sponsors/interamplify.svg', alt: 'Interamplify', h: 28 },
-  { src: '/assets/2025/sponsors/one.svg', alt: 'One', h: 44 },
-  { src: '/assets/2025/sponsors/eclicktech.webp', alt: 'eClickTech', h: 40 },
-];
+
+function SponsorLogos({ list }: { list: Sponsor[] }) {
+  return (
+    // Phones show every logo at 70% of its size, so two fit next to each other.
+    <ul className="grid grid-cols-2 items-center gap-x-6 gap-y-9 [--k:0.7] md:gap-x-7 md:gap-y-12 md:[--k:1] lg:grid-cols-4">
+      {list.map((s) => (
+        <li key={s.name}>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block max-w-full opacity-[0.92] transition-opacity hover:opacity-100"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/assets/2025/sponsors/${s.file}-white.webp`}
+              alt={s.name}
+              loading="lazy"
+              className="block h-auto max-w-full"
+              style={{ width: `calc(${s.w}px * var(--k))` }}
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const SECTION = 'bg-[#03060d] pb-14 lg:pb-24';
 
@@ -266,18 +320,11 @@ export default function Summary2025Page() {
         <div className="container">
           <SectionHead kicker="Thank you" title="2025 Sponsors" center={false} />
           <div className="mt-8">
-            <SponsorRow tier="Platinum" color="#F9F9F9">
-              <PlainLogos logos={PLATINUM} className="flex flex-wrap items-center gap-x-10 gap-y-7 md:gap-x-[72px]" />
-            </SponsorRow>
-            <SponsorRow tier="Gold" color="#C9A24B">
-              <PlainLogos
-                logos={GOLD}
-                className="grid grid-cols-2 items-center gap-x-8 gap-y-9 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-x-10"
-              />
-            </SponsorRow>
-            <SponsorRow tier="Silver" color="rgba(249,249,249,.65)">
-              <p className="text-[17px] text-white/80">Cloom Tech, Jademond Digital, Now Shenzhen, 英文SEO实战派</p>
-            </SponsorRow>
+            {SPONSORS.map((row) => (
+              <SponsorRow key={row.tier} tier={row.tier} color={row.color}>
+                <SponsorLogos list={row.list} />
+              </SponsorRow>
+            ))}
           </div>
         </div>
       </section>

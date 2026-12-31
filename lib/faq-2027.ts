@@ -15,11 +15,11 @@ export const FAQ_2027: { q: string; a: string }[] = [
   },
   {
     q: 'How does the hit-your-goal guarantee work?',
-    a: "Buy a ticket, tell us your goal by August 20, 2027, and join us in Shenzhen. We will help you reach it. If we don't do what we promised, you get a full refund. If we do and you still don't reach your goal, you get half back.",
+    a: "Buy a ticket, tell us your goal by August 20, 2027, and join us in Shenzhen. We confirm your goal in writing, with what we will do to help you reach it. If we don't do what we confirmed, you get a full refund. If we do and you still don't reach your goal, you get half back. The full rules are in our [Terms & Conditions](/terms-conditions).",
   },
   {
     q: 'Can I get a refund, or give my ticket to someone else?',
-    a: 'Yes to both, until August 20, 2027. Contact our team and we will arrange the refund or change the name. A ticket transferred privately is not valid for entry.',
+    a: 'Yes to both, until August 20, 2027. Contact our team and we will arrange the refund or change the name. After that date, tickets are not refundable, except in the cases listed in our [Terms & Conditions](/terms-conditions). A ticket transferred privately is not valid for entry.',
   },
   {
     q: 'What are the rules for team bundles?',

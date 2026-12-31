@@ -2,13 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 import { EVENT } from '@/lib/event-2027';
 import { CtaButton, PhotoGrid, SectionHead, TicketBanner } from '../_components/blocks';
 import { ShortVideos, type ShortVideo } from '../_components/ShortVideos';
 import { FeaturedSpeakers } from '../_components/lineup-cards';
-import { H1Kicker } from '../_components/sections';
 import { ArrowUpRight, BackToTop, Footer, Nav } from '../_components/shared';
 
 /* ─────────────────────────────────── DATA ─────────────────────────────────── */
@@ -231,7 +230,6 @@ function Hero() {
           className="display uppercase text-white text-[24px] leading-[140%] md:text-[clamp(40px,7vw,64px)] md:leading-[120%]"
           style={{ letterSpacing: '-0.01em', fontWeight: 600 }}
         >
-          <H1Kicker>Speakers 2027</H1Kicker>
           <span className="block">Real Practitioners. </span>
           <span
             className="gradient-text-brand"
@@ -271,6 +269,16 @@ function Hero() {
 function CallForSpeakers() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
+  // The full LinkedIn hint does not fit in the field on phones.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const phone = window.matchMedia('(max-width: 767px)');
+    const update = () => setNarrow(phone.matches);
+    update();
+    phone.addEventListener('change', update);
+    return () => phone.removeEventListener('change', update);
+  }, []);
+
   const handleSpeakerInterest = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -309,35 +317,23 @@ function CallForSpeakers() {
             background: '#03060D',
           }}
         >
-          <div
-            className="relative h-[300px] sm:h-[420px] lg:h-auto lg:w-[44%] shrink-0 overflow-hidden rounded-3xl"
-            style={{
-              background:
-                'radial-gradient(circle at 78% 22%, #1c8fb3 0%, rgba(17,103,140,.75) 32%, rgba(10,30,60,0) 68%), radial-gradient(circle at 8% 100%, #EB3030 0%, rgba(160,32,60,.7) 34%, rgba(20,16,44,0) 70%), #0b1a33',
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-white.webp"
-              alt=""
-              className="absolute left-5 top-5 w-[140px] lg:left-8 lg:top-[30px] lg:w-[190px]"
-            />
+          <div className="relative h-[300px] shrink-0 overflow-hidden rounded-3xl bg-white/5 sm:h-[420px] lg:h-auto lg:w-[44%]">
             <Image
-              src="/assets/speakers/jp-zhang.webp"
-              alt="JP Zhang, founder of the Shenzhen SEO Conference, pointing at a screen"
+              src="/assets/speakers/form-photo.webp"
+              alt="JP Zhang on stage asking the audience “Are you an SEO? Are you happy?”, with hands going up in the room"
               fill
-              className="object-contain object-right-bottom"
-              sizes="(min-width: 1024px) 540px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: '92% 50%' }}
+              sizes="(min-width: 1024px) 860px, 130vw"
             />
           </div>
           <div className="flex w-full flex-col gap-[22px] lg:flex-1">
             <div className="flex flex-col gap-4 md:gap-3">
               <span
-                className="uppercase"
+                className="uppercase text-[12px] md:text-[11px]"
                 style={{
                   color: '#eb3030',
                   fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 11,
                   fontWeight: 600,
                   letterSpacing: 2,
                 }}
@@ -405,7 +401,7 @@ function CallForSpeakers() {
               <input
                 type="url"
                 name="linkedin"
-                placeholder="Your LinkedIn profile URL (optional)"
+                placeholder={narrow ? 'LinkedIn URL (optional)' : 'Your LinkedIn profile URL (optional)'}
                 className="w-full text-[16px] placeholder:text-white/45 focus:outline-none focus:border-[var(--teal)] text-white"
                 style={{
                   display: 'flex',

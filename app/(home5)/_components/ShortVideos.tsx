@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 import { KingswayPlayer } from './KingswayVideo';
+import { SWIPE } from './sections';
 
 export type ShortVideo = {
   /** The video's id at the place that hosts it. */
@@ -82,9 +83,9 @@ function PlayIcon({ className }: { className: string }) {
 export function ShortVideos({ videos, className = '' }: { videos: ShortVideo[]; className?: string }) {
   const [playing, setPlaying] = useState<string | null>(null);
   return (
-    <ul className={`grid gap-5 sm:grid-cols-3 ${className}`}>
+    <ul className={`${SWIPE} md:grid md:grid-cols-3 md:gap-5 ${className}`}>
       {videos.map((v) => (
-        <li key={v.id} className="mx-auto w-full max-w-[340px] sm:max-w-none">
+        <li key={v.id} className="max-md:w-[70%] max-md:max-w-[300px] max-md:flex-none max-md:snap-start">
           <div className="relative aspect-[9/16] overflow-hidden rounded-[20px] bg-[#111]">
           {playing !== v.id ? (
             <button
@@ -93,7 +94,7 @@ export function ShortVideos({ videos, className = '' }: { videos: ShortVideo[]; 
               aria-label={`Play video: ${v.label}`}
               className="group absolute inset-0 h-full w-full"
             >
-              <Image src={v.cover} alt={v.label} fill className="object-cover" sizes="(min-width: 640px) 33vw, 340px" />
+              <Image src={v.cover} alt={v.label} fill className="object-cover" sizes="(min-width: 768px) 33vw, 300px" />
               {v.title ? (
                 // These covers have words in the middle, so the button sits low.
                 <span className="absolute left-1/2 top-[91%] flex h-[46px] w-[46px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--red)] text-white transition-transform group-hover:scale-105">

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { EVENT } from '@/lib/event-2027';
 import { FAQ_2027, answerParts } from '@/lib/faq-2027';
@@ -27,7 +27,7 @@ import { ArrowUpRight, BackToTop, CarouselDots, Footer, Nav, WeChatIcon, useCaro
 const A = {
   heroBg: '/figma-assets/herohome.jpg',
   founderPortrait: '/assets/home/founder-jp-zhang.webp',
-  founderAvatar: '/figma-assets/jp-avatar.webp',
+  founderAvatar: '/assets/home/founder-avatar.webp',
   audInternational: '/assets/home/international-participants.webp',
   audChinese: '/assets/home/chinese-participants.webp',
   why1: '/assets/why-silicon-valley.webp',
@@ -263,9 +263,9 @@ function Hero() {
                 className="block"
                 style={{
                   color: '#F9F9F9',
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 500,
-                  lineHeight: '180%',
+                  lineHeight: '150%',
                   opacity: 0.6,
                 }}
               >
@@ -444,7 +444,7 @@ function FounderLetter() {
                     alt="JP Zhang"
                     fill
                     className="object-cover"
-                    sizes="44px"
+                    sizes="96px"
                   />
                 </div>
                 <div>
@@ -769,7 +769,7 @@ function WhyShenzhen() {
           <div className="md:hidden">
             <div
               ref={trackRef}
-              className="-mx-6 px-6 overflow-x-auto no-scrollbar snap-x snap-mandatory"
+              className="-mx-6 px-6 scroll-px-6 overflow-x-auto no-scrollbar snap-x snap-mandatory"
             >
               <div className="flex gap-4 pb-2">
                 {cards.map((c, i) => (
@@ -828,6 +828,8 @@ function WhyShenzhen() {
 
 /* ───────────────────────────── PAST SPEAKERS ───────────────────────────── */
 function Speakers() {
+  // Phones start with six of the twelve. The other six are in the page, only hidden.
+  const [all, setAll] = useState(false);
   return (
     <section id="speakers" className="bg-[#03060d] py-12 lg:py-24 scroll-mt-16">
       <div className="container">
@@ -843,7 +845,16 @@ function Speakers() {
             See all 2026 speakers
           </CtaButton>
         </div>
-        <FeaturedSpeakers />
+        <FeaturedSpeakers phoneLimit={all ? undefined : 6} />
+        {!all && (
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            className="mt-6 min-h-[44px] w-full text-[15px] font-bold text-white underline underline-offset-[5px] md:hidden"
+          >
+            Show 6 more speakers
+          </button>
+        )}
         <div className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8 rounded-2xl border border-white/10 bg-[#06101a]/60 px-6 py-7 md:px-10 md:py-8">
           <h3 className="display uppercase text-[19px] md:text-[20px] lg:text-[24px] font-semibold leading-[1.3] text-[#F9F9F9]">
             2027 speakers: to be announced
@@ -1475,6 +1486,41 @@ function Contact() {
 }
 
 
+/* ───────────────────────────── TICKET BUTTON ON PHONES ───────────────────────────── */
+
+/**
+ * Stays at the bottom of the screen on phones. It is away while the top
+ * section, the tickets or the contact form are on screen. The open menu
+ * covers it.
+ */
+function StickyTickets() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScreen = new Set<string>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) onScreen.add(e.target.id);
+        else onScreen.delete(e.target.id);
+      }
+      setShow(onScreen.size === 0);
+    });
+    ['top', 'pricing', 'contact'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      className={`fixed inset-x-4 bottom-[calc(16px+env(safe-area-inset-bottom))] z-30 transition-[opacity,visibility] duration-200 md:hidden ${
+        show ? 'visible opacity-100' : 'invisible opacity-0'
+      }`}
+    >
+      <CtaButton className="w-full shadow-[0_8px_30px_rgba(3,6,13,0.7)]">Get tickets</CtaButton>
+    </div>
+  );
+}
+
 /* ───────────────────────────── PAGE ───────────────────────────── */
 export function HomePage({ earlyBird }: { earlyBird: boolean }) {
   return (
@@ -1495,8 +1541,12 @@ export function HomePage({ earlyBird }: { earlyBird: boolean }) {
       <Faq />
       <EarlyBirdBanner earlyBird={earlyBird} />
       <Contact />
-      <Footer />
-      <BackToTop />
+      {/* Room for the ticket button, so it never covers the last lines of the footer. */}
+      <div className="max-md:pb-[84px]">
+        <Footer />
+      </div>
+      <BackToTop raised />
+      <StickyTickets />
     </main>
   );
 }

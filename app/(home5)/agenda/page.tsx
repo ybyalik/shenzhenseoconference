@@ -5,7 +5,6 @@ import { EVENT, INDIVIDUAL_TICKETS } from '@/lib/event-2027';
 import { pageMeta } from '@/lib/seo';
 import { CtaButton, OutlineList, PartyPass, TicketBanner } from '../_components/blocks';
 import {
-  H1Kicker,
   H2,
   KICKER,
   Notes,
@@ -13,6 +12,8 @@ import {
   PhotoTrio,
   SlimBanner,
   SplitHead,
+  SWIPE,
+  SWIPE_ITEM,
   TicketLabels,
   type Photo,
 } from '../_components/sections';
@@ -27,16 +28,16 @@ const PAD = 'container py-9 md:py-11';
 
 /* ───────────────────────────── TICKET COMPARISON ─────────────────────────── */
 
-/** What is included, a link to its section, and the cheapest ticket that has it (0, 1 or 2). */
-const INCLUDED: { text: string; href?: string; from: 0 | 1 | 2 }[] = [
-  { text: 'Main stage talks, Days 3–4', href: '#stage', from: 0 },
+/** What is included, and the cheapest ticket that has it (0, 1 or 2). */
+const INCLUDED: { text: string; from: 0 | 1 | 2 }[] = [
+  { text: 'Main stage talks, Days 3–4', from: 0 },
   { text: 'Light breakfast, lunch, light dinner and coffee, Days 3–4', from: 0 },
   { text: 'Opening and closing parties', from: 0 },
-  { text: 'City tours or SEO workshops, Day 1', href: '#tours', from: 1 },
-  { text: 'SEO Mastermind, Day 2 morning', href: '#mastermind', from: 1 },
-  { text: 'SEO Matchmaking, Day 2 afternoon', href: '#matchmaking', from: 1 },
+  { text: 'City tours or SEO workshops, Day 1', from: 1 },
+  { text: 'SEO Mastermind, Day 2 morning', from: 1 },
+  { text: 'SEO Matchmaking, Day 2 afternoon', from: 1 },
   { text: 'Networking parties, Days 1–2', from: 1 },
-  { text: 'VIP networking at MGM Shenzhen, Day 5', href: '#vip', from: 2 },
+  { text: 'VIP networking at MGM Shenzhen, Day 5', from: 2 },
   { text: 'One night at MGM Shenzhen', from: 2 },
   { text: 'Airport pick-up and drop-off', from: 2 },
 ];
@@ -54,12 +55,13 @@ function CompareTickets() {
         <table className="mt-7 w-full table-fixed border-collapse text-white">
           <thead>
             <tr className="align-top">
-              <th scope="col" className="w-[40%] md:w-[49%]">
+              <th scope="col" className="w-[34%] sm:w-[40%] md:w-[49%]">
                 <span className="sr-only">Included</span>
               </th>
               {INDIVIDUAL_TICKETS.map((t, i) => (
                 <th key={t.id} scope="col" className={`py-4 md:px-3 md:py-[18px] ${highlight(i)} ${i === 1 ? 'rounded-t-[18px]' : ''}`}>
-                  <span className="display block text-[2.35vw] sm:text-[16px] lg:text-[22px] font-semibold uppercase">{t.name}</span>
+                  {/* The wide heading font does not fit a phone column at a readable size. */}
+                  <span className="display block text-[12px] font-semibold uppercase max-sm:![font-family:inherit] max-sm:font-bold max-sm:!tracking-[-0.02em] sm:text-[16px] lg:text-[22px]">{t.name}</span>
                   <span className="mt-1.5 hidden text-[14px] font-medium leading-[1.4] text-white/70 md:block">
                     {t.forWho}
                   </span>
@@ -71,16 +73,7 @@ function CompareTickets() {
             {INCLUDED.map((row) => (
               <tr key={row.text} className="border-t border-white/[0.12]">
                 <th scope="row" className="py-3.5 pr-3 text-left text-[15px] md:text-[17px] font-medium leading-[1.4] md:py-[15px]">
-                  {row.href ? (
-                    <a
-                      href={row.href}
-                      className="underline decoration-[#86DFF7]/60 underline-offset-[5px] transition-colors hover:text-[#86DFF7]"
-                    >
-                      {keepDays(row.text)}
-                    </a>
-                  ) : (
-                    keepDays(row.text)
-                  )}
+                  {keepDays(row.text)}
                 </th>
                 {INDIVIDUAL_TICKETS.map((t, i) => (
                   <td key={t.id} className={`text-center ${highlight(i)}`}>
@@ -112,6 +105,37 @@ function CompareTickets() {
   );
 }
 
+/* ─────────────────────────────────── DAY 0 ───────────────────────────────── */
+
+function SideEvent() {
+  return (
+    <section id="side" className={SECTION}>
+      <div className={PAD}>
+        <SplitHead
+          kicker="Day 0"
+          title="Free side event"
+          text="An afternoon of talks and networking before the conference starts."
+        />
+        <PhotoTrio
+          photos={[
+            { src: `${PHOTOS}/side-event-talk.webp`, alt: 'A full room during a talk at the 2026 side event', caption: 'Side event talk, 2026', position: '50% 60%' },
+            { src: `${PHOTOS}/side-event-networking-1.webp`, alt: 'Participants talking in the lobby at the 2026 side event', caption: 'Side event networking, 2026' },
+            { src: `${PHOTOS}/side-event-networking-2.webp`, alt: 'Three participants talking over coffee at the 2026 side event', caption: 'Side event networking, 2026' },
+          ]}
+        />
+        <Notes
+          items={[
+            ['When', 'Sunday, September 19, 2027, in the afternoon.'],
+            ['Where', 'In Shenzhen. The venue will be announced later.'],
+            ['How to join', 'Free, by application. You do not need a conference ticket.'],
+          ]}
+        />
+        <TicketLabels labels={['Free, by application']} />
+      </div>
+    </section>
+  );
+}
+
 /* ─────────────────────────────────── DAY 1 ───────────────────────────────── */
 
 type Tour = Photo & { title: string; text: string };
@@ -129,14 +153,14 @@ const SMALL_TOURS: Tour[] = [
 
 function TourCard({ tour, big = false }: { tour: Tour; big?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-[20px] ${big ? 'h-[260px] md:h-[380px]' : 'h-[240px] md:h-[280px]'}`}>
+    <div className={`relative h-[320px] overflow-hidden rounded-[20px] ${SWIPE_ITEM} ${big ? 'md:h-[380px]' : 'md:h-[280px]'}`}>
       <Image
         src={tour.src}
         alt={tour.alt}
         fill
         className="object-cover"
         style={{ objectPosition: tour.position }}
-        sizes={big ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
+        sizes={big ? '(min-width: 768px) 50vw, 130vw' : '(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 130vw'}
       />
       <div
         className="absolute inset-0"
@@ -159,15 +183,18 @@ function CityTours() {
           title="City tours"
           text="Go inside Shenzhen's tech companies and factories, or spend the day seeing the city, together with other attendees. Photos from 2026."
         />
-        <div className="mt-7 grid gap-4 md:grid-cols-2">
-          {BIG_TOURS.map((t) => (
-            <TourCard key={t.title} tour={t} big />
-          ))}
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SMALL_TOURS.map((t) => (
-            <TourCard key={t.title} tour={t} />
-          ))}
+        {/* Two rows on wide screens, one row to swipe on phones. */}
+        <div className={`mt-7 ${SWIPE}`}>
+          <div className="max-md:contents md:grid md:grid-cols-2 md:gap-4">
+            {BIG_TOURS.map((t) => (
+              <TourCard key={t.title} tour={t} big />
+            ))}
+          </div>
+          <div className="max-md:contents md:mt-4 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+            {SMALL_TOURS.map((t) => (
+              <TourCard key={t.title} tour={t} />
+            ))}
+          </div>
         </div>
         <p className="mt-6 text-[16px] md:text-[17px] leading-[1.6] text-white/80">
           <strong className="font-bold text-white">Also on the 2026 list:</strong> Cantonese morning tea, a calligraphy
@@ -216,7 +243,7 @@ function Mastermind() {
       <div className={PAD}>
         <SplitHead
           kicker="Day 2, morning"
-          title="What is SEO Mastermind?"
+          title="SEO Mastermind"
           text="A small group of SEO professionals sits at one table. Each person brings a real problem, and the group works on it together."
         />
         <PhotoTrio
@@ -246,7 +273,7 @@ function Matchmaking() {
         <SplitHead
           kicker="Day 2, afternoon"
           extra="New in 2027"
-          title="What is SEO Matchmaking?"
+          title="SEO Matchmaking"
           text="A bit like speed dating, for SEO. We help you meet service providers, clients, partners, or others who do the same work, one to one."
         />
         <MatchmakingDiagram />
@@ -254,6 +281,68 @@ function Matchmaking() {
           labels={['Deluxe', 'VIP']}
           note="English and Mandarin groups. You join meetings in the language you prefer."
         />
+      </div>
+    </section>
+  );
+}
+
+/* ──────────────────────────────── DAYS 3 AND 4 ───────────────────────────── */
+
+const STAGE_DAYS: { day: string; date: string; party: string; photo: Photo }[] = [
+  {
+    day: 'Day 3',
+    date: 'Wednesday, September 22, 2027',
+    party: 'Opening party',
+    photo: { src: `${PHOTOS}/opening-party.webp`, alt: 'Guests at the 2026 opening party on a rooftop in Shenzhen', caption: 'Opening party, 2026', position: '50% 70%' },
+  },
+  {
+    day: 'Day 4',
+    date: 'Thursday, September 23, 2027',
+    party: 'Closing party',
+    photo: { src: `${PHOTOS}/closing-party.webp`, alt: 'Guests at the 2026 closing party in Shenzhen', caption: 'Closing party, 2026', position: '50% 80%' },
+  },
+];
+
+function MainStage() {
+  return (
+    <section id="stage" className={SECTION}>
+      <div className={PAD}>
+        <SplitHead
+          kicker="Days 3 and 4"
+          title="Main stage talks"
+          text="Two days of talks in one room, in English, with simultaneous interpretation into Mandarin. Each day ends with a party."
+        />
+        <PhotoTrio
+          photos={[
+            { src: `${PHOTOS}/main-stage-room.webp`, alt: 'The full main hall during a talk at the 2026 conference, seen from the back', caption: 'Main stage, 2026', position: '50% 60%' },
+            { src: `${PHOTOS}/main-stage-speaker.webp`, alt: 'A speaker explaining a chart on the main stage in 2026', caption: 'Speaker on the main stage, 2026', position: '60% 30%' },
+            { src: `${PHOTOS}/main-stage-break.webp`, alt: 'Participants at the sponsor booths during a break in 2026', caption: 'Break between talks, 2026' },
+          ]}
+        />
+        <div className="mt-9 grid gap-10 md:grid-cols-2">
+          {STAGE_DAYS.map((d) => (
+            <div key={d.day}>
+              <div className="border-t-2 border-[#1c8fb3] pt-3.5">
+                <h3 className="display text-[22px] font-semibold uppercase text-white">{d.day}</h3>
+                <p className="mt-1.5 text-[16px] text-white/75">{d.date}</p>
+              </div>
+              <dl className="mb-5 mt-3.5">
+                {[
+                  ['Daytime', 'Main stage talks at The St. Regis Shenzhen'],
+                  ['Food', 'Light breakfast, lunch and light dinner'],
+                  ['Evening', `${d.party}. The venue will be announced later`],
+                ].map(([label, text]) => (
+                  <div key={label} className="grid grid-cols-[88px_1fr] gap-4 border-t border-white/[0.14] py-3.5 text-[16px] md:grid-cols-[104px_1fr]">
+                    <dt className="font-bold text-white">{label}</dt>
+                    <dd className="leading-[1.6] text-white/75">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <PhotoFigure photo={d.photo} className="aspect-[3/2] md:aspect-auto md:h-[380px]" />
+            </div>
+          ))}
+        </div>
+        <TicketLabels labels={['Standard', 'Deluxe', 'VIP']} />
       </div>
     </section>
   );
@@ -306,58 +395,6 @@ function VipNetworking() {
   );
 }
 
-/* ───────────────────────────── THE REST OF THE WEEK ──────────────────────── */
-
-const REST: { id: string; days: string; title: string; text: string; labels: string[]; photo: Photo }[] = [
-  {
-    id: 'side',
-    days: 'Day 0',
-    title: 'Side event',
-    text: 'An afternoon of talks and networking before the conference starts.',
-    labels: ['Free, by application'],
-    photo: { src: `${PHOTOS}/side-event.webp`, alt: 'Audience at a free side event before the 2026 conference', caption: 'Side event, 2026' },
-  },
-  {
-    id: 'stage',
-    days: 'Days 3–4',
-    title: 'Main stage talks',
-    text: 'Two days of talks in one room, in English, with simultaneous interpretation into Mandarin.',
-    labels: ['Standard', 'Deluxe', 'VIP'],
-    photo: { src: `${PHOTOS}/main-stage.webp`, alt: 'The full main hall during a talk at the 2026 conference', caption: 'Main stage, 2026' },
-  },
-  {
-    id: 'parties',
-    days: 'Days 1–4',
-    title: 'Evening parties',
-    text: 'Casual networking parties on Days 1 and 2, the opening party on Day 3 and the closing party on Day 4.',
-    labels: ['Days 3–4: all tickets', 'Days 1–2: Deluxe, VIP'],
-    photo: { src: `${PHOTOS}/evening-party.webp`, alt: 'Guests at a rooftop party with the Shenzhen skyline behind them, 2026', caption: 'Evening party, 2026', position: '50% 75%' },
-  },
-];
-
-function RestOfTheWeek() {
-  return (
-    <section className="bg-[#03060d]">
-      <div className="container py-9 md:py-11">
-        <h2 className={H2}>The rest of the week</h2>
-        <div className="mt-7 grid gap-12 md:grid-cols-3 md:gap-7">
-          {REST.map((r) => (
-            <div key={r.id} id={r.id} className="flex scroll-mt-20 flex-col md:scroll-mt-24">
-              <div>
-                <PhotoFigure photo={r.photo} className="aspect-[3/2] md:aspect-auto md:h-[221px]" sizes="(min-width: 768px) 33vw, 100vw" />
-              </div>
-              <p className={`${KICKER} mt-5 mb-1.5`}>{r.days}</p>
-              <h3 className="display text-[20px] lg:text-[23px] font-semibold uppercase text-white">{r.title}</h3>
-              <p className="mt-2.5 text-[16px] leading-[1.6] text-white/75">{r.text}</p>
-              <TicketLabels labels={r.labels} className="mt-auto pt-[18px]" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─────────────────────────────────── PAGE ────────────────────────────────── */
 
 export default function AgendaPage() {
@@ -388,7 +425,6 @@ export default function AgendaPage() {
             {EVENT.dates} <span className="block sm:inline sm:before:content-['·'] sm:before:mx-2">{EVENT.venues}</span>
           </p>
           <h1 className="mt-5 display uppercase font-semibold text-white text-[30px] md:text-[52px] leading-[115%] tracking-[-0.01em]">
-            <H1Kicker>Agenda 2027</H1Kicker>
             Six days. Pick your depth.
           </h1>
           <p className="mt-5 max-w-[720px] text-[16px] md:text-[18px] text-white/85 leading-[1.7]">
@@ -406,6 +442,7 @@ export default function AgendaPage() {
       </section>
 
       <CompareTickets />
+      <SideEvent />
       <CityTours />
       <Workshops />
       <Mastermind />
@@ -415,9 +452,9 @@ export default function AgendaPage() {
         text="Both tickets also include the main stage on Days 3 and 4."
         button="Get a Deluxe ticket"
       />
+      <MainStage />
       <VipNetworking />
       <SlimBanner title="Day 5 is only in VIP" text="VIP also includes everything in Deluxe." button="Get a VIP ticket" />
-      <RestOfTheWeek />
       <PartyPass />
 
       <TicketBanner

@@ -13,17 +13,13 @@ export type Photo = { src: string; alt: string; caption?: string; position?: str
 export const KICKER = 'text-[14px] font-bold leading-[150%] tracking-[0.05em] uppercase text-[#EB3030]';
 export const H2 = 'display text-[28px] md:text-[36px] font-semibold uppercase leading-[120%] text-[#F9F9F9]';
 
-/** Small red line above the slogan. It sits inside the h1 on purpose, for search engines. */
-export function H1Kicker({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      className={`${KICKER} mb-3 block text-[14px] md:text-[16px]`}
-      style={{ fontFamily: "'General Sans', system-ui, sans-serif" }}
-    >
-      {children}{' '}
-    </span>
-  );
-}
+/**
+ * A row of cards that people swipe on phones, edge to edge, with part of the
+ * next card in view. Wide screens keep the layout given next to it (md:...).
+ */
+export const SWIPE =
+  'no-scrollbar max-md:-mx-6 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:overflow-x-auto max-md:scroll-px-6 max-md:px-6';
+export const SWIPE_ITEM = 'max-md:w-[80%] max-md:flex-none max-md:snap-start';
 
 /** Heading on the left, one or two sentences on the right. */
 export function SplitHead({
@@ -119,7 +115,7 @@ export function TicketLabels({ labels, note, className = 'mt-6' }: { labels: str
         {labels.map((l) => (
           <li
             key={l}
-            className="inline-flex items-center rounded-full border border-white/40 px-3 py-[7px] text-[11px] font-bold uppercase tracking-[0.06em] text-white"
+            className="inline-flex items-center rounded-full border border-white/40 px-3 py-[7px] text-[12px] md:text-[11px] font-bold uppercase tracking-[0.06em] text-white"
           >
             {l}
           </li>

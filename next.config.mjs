@@ -1,3 +1,21 @@
+// Test pages from the 2026 redesign. They carry old prices, dates and refund
+// rules, so each one leads to the page that replaced it.
+const OLD_TEST_PAGES = {
+  '/home2': '/',
+  '/home3': '/',
+  '/home5': '/',
+  '/about2': '/',
+  '/faq2': '/',
+  '/test': '/',
+  '/kingsway-video-test': '/',
+  '/agenda2': '/agenda',
+  '/speakers2': '/speakers',
+  '/sponsors2': '/sponsors',
+  '/sponsors3': '/sponsors',
+  '/plan-your-trip2': '/visit-shenzhen',
+  '/contact2': '/#contact',
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -37,6 +55,7 @@ const nextConfig = {
         destination: '/speakers',
         statusCode: 301,
       },
+      ...Object.entries(OLD_TEST_PAGES).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
     ];
   },
   async headers() {

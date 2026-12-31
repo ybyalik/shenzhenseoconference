@@ -171,14 +171,14 @@ export const GUARANTEES = [
   },
   {
     id: 'refund',
-    title: '100% refundable',
-    body: 'Get your money back or change the name on your ticket until August 20, 2027. Both go through our team.',
+    title: 'Full refund until August 20, 2027',
+    body: 'Get your money back or change the name on your ticket. Both go through our team.',
   },
 ] as const;
 
 /** The three steps inside the goal guarantee card. */
 export const GOAL_STEPS: [string, string][] = [
-  ['Tell us your goal', 'By August 20, 2027.'],
+  ['Tell us your goal', 'By August 20, 2027. We confirm it in writing.'],
   ['Come to Shenzhen', 'Take part in the conference.'],
   ['Not reached?', 'Partial or full refund.'],
 ];
@@ -232,8 +232,8 @@ export const OUTLINE: OutlineDay[] = [
     ],
     who: ['Deluxe', 'VIP'],
     links: [
-      ['What is SEO Mastermind?', 'mastermind'],
-      ['What is SEO Matchmaking?', 'matchmaking'],
+      ['SEO Mastermind', 'mastermind'],
+      ['SEO Matchmaking', 'matchmaking'],
     ],
   },
   {

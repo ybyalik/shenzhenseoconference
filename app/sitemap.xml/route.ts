@@ -21,8 +21,8 @@ const PAGES: { path: string; lastmod: string; changefreq: string; priority: stri
   { path: '/2025/speakers', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.5' },
   { path: '/2025/agenda', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.5' },
   { path: '/2019', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.4' },
-  { path: '/terms-conditions', lastmod: '2026-12-27', changefreq: 'yearly', priority: '0.3' },
-  { path: '/privacy-policy', lastmod: '2026-12-27', changefreq: 'yearly', priority: '0.3' },
+  { path: '/terms-conditions', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.3' },
+  { path: '/privacy-policy', lastmod: '2026-12-31', changefreq: 'yearly', priority: '0.3' },
 ];
 
 /** The day the speaker profile pages last changed. */

@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -85,7 +84,7 @@ export function CtaButton({
   data?: Record<`data-${string}`, string>;
 }) {
   const style = variant === 'red' ? 'gradient-cta text-white' : 'btn-outline-white backdrop-blur-sm';
-  const cls = `display inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-center text-[12px] md:text-[13px] font-bold tracking-[0.18em] uppercase ${style} ${className}`;
+  const cls = `display inline-flex items-center justify-center gap-3 rounded-full aria-busy:cursor-progress aria-busy:opacity-60 px-7 py-4 text-center text-[12px] md:text-[13px] font-bold tracking-[0.18em] uppercase ${style} ${className}`;
   const inner = (
     <>
       {children}
@@ -255,7 +254,7 @@ export function Guarantees() {
   return (
     <section id="guarantees" className="bg-[#03060d] py-12 lg:py-16 scroll-mt-20">
       <div className="container">
-        <SectionHead kicker="Our guarantees" title="Buy with zero risk." dim="Our promises to you." />
+        <SectionHead kicker="Our guarantees" title="Buy with confidence." dim="Our promises to you." />
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.75fr_1fr]">
           <div
             className="rounded-3xl p-7 md:px-11 md:py-[42px]"
@@ -378,7 +377,7 @@ function TicketCard({ t, early }: { t: Ticket; early: boolean }) {
       } bg-[#06101a]/40 flex flex-col`}
     >
       {t.bestValue && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase bg-[var(--teal)] text-white">
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full text-[12px] md:text-[10px] font-bold tracking-[0.12em] md:tracking-[0.2em] uppercase bg-[var(--teal)] text-white">
           Best value
         </span>
       )}
@@ -476,7 +475,7 @@ function TeamBundles({ early }: { early: boolean }) {
                 href={buy.href}
                 {...(buy.data ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 {...buy.data}
-                className="inline-flex min-h-[44px] items-center gap-2.5 text-[14px] font-bold text-white transition-colors hover:text-[#FF7A7A] md:min-h-0 md:justify-end"
+                className="inline-flex items-center gap-2.5 text-[14px] font-bold text-white transition-colors aria-busy:cursor-progress aria-busy:opacity-60 max-md:mt-1.5 max-md:w-full max-md:justify-center max-md:gap-3 max-md:rounded-full max-md:border max-md:border-[#f9f9f9] max-md:px-4 max-md:py-4 max-md:text-[12px] max-md:uppercase max-md:leading-[1.5] max-md:tracking-[0.1em] max-md:[font-family:var(--font-unbounded),system-ui,sans-serif] md:justify-end md:hover:text-[#FF7A7A]"
               >
                 <span>
                   Buy bundle<span className="sr-only">: {t.name}</span>
@@ -515,12 +514,63 @@ function SeatsBar() {
 type LumaWindow = Window & { luma?: { initCheckout?: () => void } };
 const connectLuma = () => (window as LumaWindow).luma?.initCheckout?.();
 
+/**
+ * Luma's script sets a cookie, so it loads only when someone is about to buy:
+ * on the first touch, hover or keyboard focus of a ticket button.
+ */
+let lumaScript: Promise<void> | undefined;
+function loadLuma() {
+  lumaScript ??= new Promise<void>((resolve, reject) => {
+    const s = document.createElement('script');
+    s.id = 'luma-checkout'; // Luma looks its script up by this id.
+    s.src = 'https://embed.lu.ma/checkout-button.js';
+    s.onload = () => {
+      connectLuma();
+      resolve();
+    };
+    s.onerror = () => {
+      s.remove();
+      lumaScript = undefined;
+      reject(new Error('Luma did not load'));
+    };
+    document.head.appendChild(s);
+  });
+  return lumaScript;
+}
+
+const lumaButton = (e: React.SyntheticEvent) =>
+  (e.target as Element).closest<HTMLAnchorElement>('a[data-luma-action]');
+
+const prepareLuma = (e: React.SyntheticEvent) => {
+  if (lumaButton(e)) loadLuma().catch(() => {});
+};
+
+/** A click before Luma is ready waits for it, then opens the checkout. If Luma cannot load, the link opens. */
+const buyWithLuma = (e: React.MouseEvent) => {
+  const button = lumaButton(e);
+  if (!button || (window as LumaWindow).luma?.initCheckout) return;
+  e.preventDefault();
+  if (button.ariaBusy === 'true') return;
+  button.ariaBusy = 'true';
+  const tooSlow = new Promise<void>((_, reject) => setTimeout(reject, 6000));
+  Promise.race([loadLuma(), tooSlow])
+    .then(() => button.click())
+    .catch(() => window.location.assign(button.href))
+    .finally(() => {
+      button.ariaBusy = null;
+    });
+};
+
 export function Tickets({ earlyBird }: { earlyBird: boolean }) {
   const early = useEarlyBird(earlyBird);
   useEffect(connectLuma, [early]);
   return (
     <section
       id="pricing"
+      onPointerOver={prepareLuma}
+      onPointerDown={prepareLuma}
+      onFocus={prepareLuma}
+      onClickCapture={buyWithLuma}
       className="py-14 lg:py-24 scroll-mt-20"
       style={{
         background:
@@ -529,9 +579,6 @@ export function Tickets({ earlyBird }: { earlyBird: boolean }) {
           'linear-gradient(90deg, #118BAC 0%, #EB3030 100%)',
       }}
     >
-      {/* Luma looks this script up by its id. onReady also runs when a visitor
-          comes back to the homepage from another page of the site. */}
-      <Script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" onReady={connectLuma} />
       <div className="container">
         <SectionHead
           kicker="2027 tickets"
@@ -617,7 +664,7 @@ export function OutlineList({ agendaLinks }: { agendaLinks: 'words' | 'row' }) {
               {d.who.map((w) => (
                 <li
                   key={w}
-                  className="inline-flex items-center rounded-full border border-white/40 px-3 py-[7px] text-[11px] font-bold tracking-[0.06em] uppercase text-white"
+                  className="inline-flex items-center rounded-full border border-white/40 px-3 py-[7px] text-[12px] md:text-[11px] font-bold tracking-[0.06em] uppercase text-white"
                 >
                   {w}
                 </li>
@@ -681,7 +728,7 @@ export function StatRow({ stats }: { stats: [string, string][] }) {
 
 export function PhotoGrid({ photos = PHOTOS_2026 }: { photos?: { src: string; alt: string }[] }) {
   return (
-    <div className="grid gap-4 md:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
       {photos.map((p) => (
         <div key={p.src} className="relative aspect-[3/2] rounded-xl overflow-hidden bg-white/5">
           <Image
@@ -689,7 +736,7 @@ export function PhotoGrid({ photos = PHOTOS_2026 }: { photos?: { src: string; al
             alt={p.alt}
             fill
             className="object-cover"
-            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 400px, 50vw"
           />
         </div>
       ))}
@@ -838,7 +885,7 @@ export function SponsorRows2027() {
             ) : (
               <ul className="flex flex-wrap items-center gap-x-12 gap-y-7 lg:gap-x-[72px]">
                 {list.map((s) => (
-                  <li key={s.logo.alt} className="flex flex-col items-center gap-2.5">
+                  <li key={s.logo.alt} className="flex flex-col items-start gap-2.5 md:items-center">
                     <a
                       href={s.logo.href}
                       target="_blank"

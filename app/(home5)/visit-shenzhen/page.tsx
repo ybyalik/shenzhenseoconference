@@ -3,7 +3,7 @@
 import { Banknote, CreditCard } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
 
 import { EVENT } from '@/lib/event-2027';
 import { H2, KICKER } from '../_components/sections';
@@ -254,7 +254,7 @@ function TocColumn({ heading, items }: { heading: string; items: { label: string
           <li key={it.label} className="shrink-0">
             <Link
               href={it.href}
-              className="display uppercase inline-flex items-center justify-center whitespace-nowrap hover:text-[#EB3030] hover:border-[#EB3030] transition-colors text-[10px] md:text-[12px] px-3 md:px-4 py-2.5 md:py-3"
+              className="display uppercase inline-flex items-center justify-center max-md:text-left md:whitespace-nowrap hover:text-[#EB3030] hover:border-[#EB3030] transition-colors text-[12px] px-3 md:px-4 py-2.5 md:py-3"
               style={{
                 color: '#F9F9F9',
                 textAlign: 'center',
@@ -348,6 +348,53 @@ function Out({ href, blue = false, children }: { href: string; blue?: boolean; c
   );
 }
 
+/** On phones a long list is closed until someone taps the button. The names are in the HTML either way. */
+function CountryList({ countries, wide = false }: { countries: { name: string; flag: string }[]; wide?: boolean }) {
+  const long = countries.length > 12;
+  const [open, setOpen] = useState(!long);
+  const id = useId();
+  return (
+    <>
+      <ul
+        id={id}
+        className={`w-full grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 md:grid ${wide ? 'md:grid-cols-4' : ''} ${open ? 'grid' : 'hidden'}`}
+      >
+        {countries.map((c) => (
+          <li
+            key={c.name}
+            className="flex items-center gap-3 text-[14px] md:text-[18px]"
+            style={{
+              color: '#F9F9F9',
+              fontFamily: 'General Sans, system-ui, sans-serif',
+              fontWeight: 500,
+              lineHeight: 'normal',
+            }}
+          >
+            <span className="text-[20px] leading-none" aria-hidden>
+              {c.flag}
+            </span>
+            {c.name}
+          </li>
+        ))}
+      </ul>
+      {long && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+          className="flex min-h-[48px] w-full items-center justify-between rounded-full border border-white/40 px-5 text-[15px] font-bold text-white md:hidden"
+        >
+          {open ? 'Hide the countries' : `Show the ${countries.length} countries`}
+          <span aria-hidden="true" className="text-[22px] font-normal leading-none">
+            {open ? '–' : '+'}
+          </span>
+        </button>
+      )}
+    </>
+  );
+}
+
 function Visa() {
   return (
     <section id="visa" className="bg-[#03060d]">
@@ -406,25 +453,7 @@ function Visa() {
           <p className="-mt-3 md:-mt-4 max-w-[760px] text-[15px] text-white/70 leading-[1.6]">
             This policy runs until December 31, 2028.
           </p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-5 w-full">
-            {VISA_FREE_COUNTRIES.map((c) => (
-              <li
-                key={c.name}
-                className="flex items-center gap-3 text-[14px] md:text-[18px]"
-                style={{
-                  color: '#F9F9F9',
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontWeight: 500,
-                  lineHeight: 'normal',
-                }}
-              >
-                <span className="text-[20px] leading-none" aria-hidden>
-                  {c.flag}
-                </span>
-                {c.name}
-              </li>
-            ))}
-          </ul>
+          <CountryList countries={VISA_FREE_COUNTRIES} wide />
         </div>
 
         {/* Countries with their own agreement */}
@@ -451,25 +480,7 @@ function Visa() {
           <p className="-mt-3 md:-mt-4 max-w-[760px] text-[15px] text-white/70 leading-[1.6]">
             Each agreement has its own rules. The stay is 30 days for most of them, 60 days for Mauritius, and 90 days for Albania, Armenia, Bosnia and Herzegovina, and San Marino.
           </p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-5 w-full">
-            {AGREEMENT_COUNTRIES.map((c) => (
-              <li
-                key={c.name}
-                className="flex items-center gap-3 text-[14px] md:text-[18px]"
-                style={{
-                  color: '#F9F9F9',
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontWeight: 500,
-                  lineHeight: 'normal',
-                }}
-              >
-                <span className="text-[20px] leading-none" aria-hidden>
-                  {c.flag}
-                </span>
-                {c.name}
-              </li>
-            ))}
-          </ul>
+          <CountryList countries={AGREEMENT_COUNTRIES} wide />
         </div>
 
         {/* Transit card: 240-hour visa-free transit countries */}
@@ -493,25 +504,7 @@ function Visa() {
           >
             240-Hour Visa-Free Transit ({TRANSIT_COUNTRIES.length} Countries)
           </div>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 w-full">
-            {TRANSIT_COUNTRIES.map((c) => (
-              <li
-                key={c.name}
-                className="flex items-center gap-3 text-[14px] md:text-[18px]"
-                style={{
-                  color: '#F9F9F9',
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontWeight: 500,
-                  lineHeight: 'normal',
-                }}
-              >
-                <span className="text-[20px] leading-none" aria-hidden>
-                  {c.flag}
-                </span>
-                {c.name}
-              </li>
-            ))}
-          </ul>
+          <CountryList countries={TRANSIT_COUNTRIES} />
         </div>
 
         {/* Transit rules & routing */}
@@ -1503,8 +1496,8 @@ function NatureSideTrips() {
   };
 
   return (
-    <section id="nature" className="bg-[#03060d]">
-      <span id="side-trips" className="block -mt-24 pt-24" aria-hidden />
+    <section id="nature" className="relative bg-[#03060d]">
+      <span id="side-trips" className="absolute -top-24" aria-hidden />
       <div className="container pb-16 md:pb-24">
         <div>
           <div
@@ -1651,16 +1644,11 @@ function PackingWeather() {
 
 /* ──────────────────────────── COMBINE YOUR TRIP ──────────────────────────── */
 
-const NEARBY_EVENTS: { when: string; name: string; note?: string; where: string; ours?: boolean }[] = [
+const NEARBY_EVENTS: { when: string; name: string; where: string; ours?: boolean }[] = [
   { when: 'September 9–10', name: 'brightonSEO San Diego', where: 'San Diego, United States' },
   { when: 'September 10–12', name: 'SaaS SEO Alliance', where: 'Dubai, United Arab Emirates' },
   { when: 'September 19–24', name: 'Shenzhen SEO Conference', where: 'Shenzhen, China', ours: true },
-  {
-    when: 'September 28 – October 1',
-    name: 'Search SEOul',
-    note: 'Four days after ours. Main conference September 30 – October 1.',
-    where: 'Seoul, South Korea',
-  },
+  { when: 'September 28 – October 1', name: 'Search SEOul', where: 'Seoul, South Korea' },
 ];
 
 function CombineYourTrip() {
@@ -1683,10 +1671,7 @@ function CombineYourTrip() {
               }
             >
               <div className={`text-[16px] md:text-[17px] font-bold ${e.ours ? 'text-white' : 'text-[#86DFF7]'}`}>{e.when}</div>
-              <div className="text-[18px] font-bold text-[#F9F9F9]">
-                {e.name}
-                {e.note && <span className="mt-[3px] block text-[14px] font-normal text-white/65">{e.note}</span>}
-              </div>
+              <div className="text-[18px] font-bold text-[#F9F9F9]">{e.name}</div>
               <div className="text-[16px] text-white/75">{e.where}</div>
             </li>
           ))}

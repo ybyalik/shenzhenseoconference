@@ -199,7 +199,7 @@ function TierFilter({
       >
         Filter by Tier
       </div>
-      <div className="flex flex-nowrap md:flex-wrap justify-start md:justify-center gap-2 md:gap-3">
+      <div className="flex flex-wrap justify-start md:justify-center gap-2 md:gap-3">
         {TIERS.map((t) => {
           const isActive = t === active;
           return (
@@ -207,7 +207,7 @@ function TierFilter({
               key={t}
               type="button"
               onClick={() => onChange(t)}
-              className="display uppercase text-white text-[10px] md:text-[12px] font-bold tracking-[0.08em] md:tracking-[0.18em] transition-colors px-3 md:px-4 py-2 whitespace-nowrap"
+              className="display uppercase text-white text-[12px] font-bold tracking-[0.08em] md:tracking-[0.18em] transition-colors px-3 md:px-4 py-2 whitespace-nowrap"
               style={{
                 borderRadius: 136,
                 border: isActive ? 'none' : '1px solid rgba(249, 249, 249, 0.20)',
