@@ -8,14 +8,6 @@ const JODIE: Quote = {
   img: '/assets/home/jodie-chan.webp',
   text: "The topics are very sharp. They're very fast. They're very focused, and people are very good at what they do and talk about.",
 };
-const SWISHDM: Quote = {
-  name: 'SwishDM',
-  role: '2026 sponsor',
-  year: '2026',
-  img: '/assets/swishdm.webp',
-  logo: true,
-  text: 'SwishDM had an excellent trip to ShenzhenSEO 2026, the team was supportive, the attendees were really high quality, and the show was great! We will for sure be back to sponsor again in 2027!',
-};
 const MIKE_HOME: Quote = {
   name: 'Mike Dee',
   role: 'YouTube creator with over 1 million subscribers',
@@ -59,13 +51,55 @@ const HOMMER: Quote = {
   text: '深圳SEO大会是一个非常有价值的平台，让我有机会接触优秀的人、优秀的公司，以及关于 SEO 和 GEO 的新想法 … 我也是 John 的粉丝，也真心希望这个大会能够持续成长、越办越好。',
 };
 
-/**
- * WAIT FOR JP'S OK ON JODIE'S QUOTE before the page goes live. Without it,
- * swap JODIE for MADS here.
- */
 export const HOME_QUOTES = [JODIE, MIKE_HOME, ZACK];
 
-export const SPONSOR_QUOTES = [SWISHDM, MARC, HOMMER];
+/** Six sponsors on /sponsors, with the years they sponsored. */
+export const SPONSOR_QUOTES: Quote[] = [
+  {
+    name: 'Jonathan Kiekbusch',
+    role: 'Founder, SwishDM',
+    tag: 'Sponsor 2026, 2027',
+    img: '/assets/sponsors/jonathan-kiekbusch.webp',
+    text: 'SwishDM had an excellent trip to ShenzhenSEO 2026, the team was supportive, the attendees were really high quality, and the show was great! We will for sure be back to sponsor again in 2027!',
+  },
+  {
+    name: 'Marc Möller',
+    role: 'Founder, Ecomexperts',
+    tag: 'Sponsor 2025, 2026',
+    img: '/assets/marc-moeller.jpg',
+    text: "Sponsoring the Shenzhen SEO Conference delivered real business results. Our SEO agency gained new SEO clients I'm still working with today. It also gave us much stronger visibility in China, in a very natural way rather than feeling like advertising.",
+  },
+  {
+    name: 'Hommer Zhao',
+    role: 'CEO, Cloom Tech',
+    tag: 'Sponsor 2025, 2026, 2027',
+    img: '/assets/hommer-zhao.jpg',
+    text: HOMMER.text,
+  },
+  {
+    name: 'Dynadot',
+    role: 'Domain registrar',
+    tag: 'Sponsor 2026, 2027',
+    img: '/figma-assets/sponsor-dynadot.png',
+    logo: true,
+    text: 'This was our first conference outside the domain industry, and it was a great opportunity to build brand awareness. We had a prime booth location right by the main room exit.',
+  },
+  {
+    name: 'Odys',
+    role: 'Podcast partner',
+    tag: 'Sponsor 2026',
+    img: '/assets/odys-blue-ocean.webp',
+    logo: true,
+    text: '10 interviews with high-level speakers, organisation was very well done and super smooth.',
+  },
+  {
+    name: 'ImpulseRiot',
+    role: 'Marketing agency',
+    tag: 'Had a booth in 2026',
+    initials: 'IR',
+    text: "We're a start-up, so Shenzhen SEO Conference was the first conference we've ever had a booth at. … I have to say it's already paying off. The quality of leads and conversation we've had so far have been amazing.",
+  },
+];
 
 export const QUOTES_2025 = {
   all: [MIKE_HOME, MADS, ZACK, STEWART, MARC, HOMMER],

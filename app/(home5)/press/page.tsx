@@ -4,70 +4,56 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { EVENT } from '@/lib/event-2027';
+import { KICKER } from '../_components/sections';
 import { ArrowUpRight, BackToTop, Footer, LinkedInIcon, Nav, PAST_EVENTS } from '../_components/shared';
 
 /* ────────────────────────────────── HERO ─────────────────────────────────── */
 
+const PRESS_H2 =
+  'display uppercase text-[26px] md:text-[32px] font-bold leading-[1.16] tracking-[-0.5px] text-[#F9F9F9]';
+
 function Hero() {
   return (
-    <section id="top" className="bg-[#03060d]">
-      <div className="container pt-[120px] md:pt-[140px] lg:pt-[160px] pb-12 md:pb-20">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-          {/* Left: image (contained, rounded, 3:2) */}
-          <div className="relative w-full aspect-[3/2] rounded-[24px] overflow-hidden">
-            <Image
-              src="/assets/presskit-hero.webp"
-              alt=""
-              fill
-              priority
-              className="object-cover object-center"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          </div>
-
-          {/* Right: content */}
-          <div className="flex flex-col justify-center md:pl-4 lg:pl-8">
-          <h1
-            className="display uppercase text-white"
-            style={{
-              fontSize: 'clamp(40px, 7vw, 80px)',
-              fontWeight: 600,
-              lineHeight: '110%',
-              letterSpacing: '-1.5px',
-            }}
-          >
-            Press Kit
-          </h1>
-
-          <div
-            className="gradient-brand mt-6 mb-6"
-            style={{ width: 72, height: 3, borderRadius: 2 }}
+    <section id="top" className="relative isolate overflow-hidden bg-[#03060d] md:min-h-[560px]">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-y-0 right-0 w-full md:w-[64%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_11%)]">
+          <Image
+            src="/assets/press/hero.webp"
+            alt=""
+            fill
+            priority
+            className="object-cover"
+            style={{ objectPosition: '30% 60%' }}
+            sizes="(min-width: 768px) 64vw, 100vw"
           />
-
-          <p
-            className="max-w-[520px] text-white/80"
-            style={{
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 18,
-              fontWeight: 500,
-              lineHeight: '170%',
-            }}
-          >
-            Press assets, media resources, and foundational information for the Shenzhen SEO
-            Conference.
-          </p>
-
-          <div className="mt-8">
-            <Link
-              href="#press-contact"
-              className="display gradient-cta inline-flex items-center gap-3 px-7 py-4 rounded-full text-[13px] font-bold tracking-[0.18em] uppercase text-white"
-            >
-              Media Inquiries
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
         </div>
-        </div>
+        {/* Phone: darker, because the text sits on the photo */}
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{ background: 'linear-gradient(180deg, rgba(3,6,13,.6) 0%, rgba(3,6,13,.74) 60%, #03060d 100%)' }}
+        />
+        <div
+          className="absolute inset-0 hidden md:block"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(3,6,13,.85) 0%, rgba(3,6,13,.45) 14%, rgba(3,6,13,0) 30%, rgba(3,6,13,0) 78%, #03060d 100%)',
+          }}
+        />
+      </div>
+      <div className="container pt-[150px] pb-14 md:pt-[178px] md:pb-0">
+        <h1 className="display uppercase text-[40px] md:text-[44px] lg:text-[52px] font-bold leading-[1.1] tracking-[-1px] text-white">
+          Press Kit
+        </h1>
+        <p className="mt-[18px] mb-[30px] max-w-[400px] md:max-w-[34%] lg:max-w-[400px] text-[17px] lg:text-[19px] leading-[1.6] text-[#F9F9F9]/90">
+          Facts, photos and logos for anyone covering the Shenzhen SEO Conference.
+        </p>
+        <Link
+          href="#press-contact"
+          className="btn-outline-white display inline-flex items-center gap-3 rounded-full px-7 py-[15px] text-[13px] font-bold uppercase tracking-[0.06em]"
+        >
+          Media inquiries
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
       </div>
     </section>
   );
@@ -77,304 +63,173 @@ function Hero() {
 
 function AboutEvent() {
   return (
-    <section className="bg-[#03060d]">
-      <div className="container py-16 md:py-24">
-        <div className="rounded-[32px] border border-white/10 bg-[#03060d] p-6 md:p-12">
-          <div className="grid gap-10 md:gap-14 md:grid-cols-2 items-start md:items-stretch">
-            <div className="order-2 md:order-1">
-              <div
-                className="uppercase text-[#EB3030] mb-4"
-                style={{
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 13,
-                  fontWeight: 700,
-                  letterSpacing: '0.2em',
-                }}
-              >
-                About the Event
-              </div>
-              <h2
-                className="display uppercase"
-                style={{
-                  color: '#F9F9F9',
-                  fontSize: 24,
-                  fontWeight: 700,
-                  lineHeight: '140%',
-                  letterSpacing: 'normal',
-                }}
-              >
-                The Only SEO Conference Where East Truly Meets West.
-              </h2>
-
-              <div
-                className="mt-6 space-y-5 text-white/75"
-                style={{
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 15,
-                  fontWeight: 400,
-                  lineHeight: '170%',
-                }}
-              >
-                <p>
-                  Built in Shenzhen, China&apos;s fastest-growing tech city, the Shenzhen SEO
-                  Conference brings together SEO professionals and entrepreneurs from East Asia
-                  with global peers from the West. We provide the bridge for both sides to learn
-                  from each other, forge real partnerships, and grow beyond borders.
-                </p>
-                <p>
-                  Unlike SEO events that stay local or hyper-focus on single search aspects, we are
-                  built on cross-border partnership and SEO entrepreneurship. We prioritize the
-                  actionable over the theoretical. Every speaker on our stage has a global vision
-                  and is vetted for having shipped real SEO work.
-                </p>
-                <p>
-                  The 2027 edition runs for six days, from a free side event, city tours, workshops
-                  and masterminds to two days of main stage talks and a VIP networking day. More than
-                  a standard business conference, it is a blended experience designed for global
-                  brands and entrepreneurs serious about organic growth.
-                </p>
-              </div>
-            </div>
-
-            <div className="order-1 md:order-2 relative w-full aspect-[4/3] md:aspect-auto md:h-full min-h-[280px] overflow-hidden rounded-[18px]">
-              <Image
-                src="/assets/press-about-event.webp"
-                alt="Shenzhen skyline at dusk"
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 45vw, 100vw"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ──────────────────────────── QUICK FACTS TABLE ──────────────────────────── */
-
-function FactCell({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="p-6 md:p-8 w-full">
-      <div
-        className="uppercase mb-3"
-        style={{
-          color: '#F9F9F9',
-          opacity: 0.4,
-          fontFamily: 'General Sans, system-ui, sans-serif',
-          fontSize: 12,
-          fontWeight: 700,
-          lineHeight: 'normal',
-          letterSpacing: '0.6px',
-        }}
-      >
-        {label}
-      </div>
-      <div
-        className="display"
-        style={{
-          color: '#F9F9F9',
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: '140%',
-        }}
-      >
-        {value}
-      </div>
-    </div>
-  );
-}
-
-function QuickFacts() {
-  const cells: { kind: 'logo' | 'fact'; label?: string; value?: React.ReactNode }[] = [
-    { kind: 'logo' },
-    { kind: 'fact', label: 'Event Name', value: EVENT.name },
-    { kind: 'fact', label: 'Dates', value: EVENT.dates },
-    {
-      kind: 'fact',
-      label: 'Location',
-      value: (
-        <span style={{ fontSize: 13 }}>
-          Side event{' '}
-          <span style={{ fontSize: 11, fontWeight: 500, opacity: 0.6 }}>(Day 0)</span>: to be announced
-          <br />
-          The St. Regis Shenzhen{' '}
-          <span style={{ fontSize: 11, fontWeight: 500, opacity: 0.6 }}>(Day 1-4)</span>
-          <br />
-          MGM Shenzhen{' '}
-          <span style={{ fontSize: 11, fontWeight: 500, opacity: 0.6 }}>(Day 5)</span>
-        </span>
-      ),
-    },
-    { kind: 'fact', label: 'Expected in 2027', value: 'About 500 people' },
-    { kind: 'fact', label: 'In 2026', value: '481 participants, 49 countries, 53 speakers' },
-    { kind: 'fact', label: 'History', value: 'First event in 2019, relaunched in 2025' },
-    {
-      kind: 'fact',
-      label: 'Past events',
-      value: (
-        <span className="flex gap-5">
-          {PAST_EVENTS.map((e) => (
-            <Link key={e.href} href={e.href} className="underline underline-offset-4 hover:text-[#EB3030]">
-              {e.label}
-            </Link>
-          ))}
-        </span>
-      ),
-    },
-  ];
-
-  return (
-    <section className="bg-[#03060d]">
-      <div className="container pb-16 md:pb-24">
-        <div className="rounded-[32px] border border-white/10 bg-[#03060d] overflow-hidden">
-          {/* Negative offset hides the outer border of edge cells; cells each draw their
-              own top + left borders so the grid lines stay clean at every breakpoint. */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 -mt-px -ml-px">
-            {cells.map((c, i) => (
-              <div
-                key={i}
-                className="border-t border-l border-white/10 min-h-[112px] flex items-center"
-              >
-                {c.kind === 'logo' ? (
-                  <div className="px-6 md:px-8 py-6 flex items-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/logo-white.webp"
-                      alt="Shenzhen SEO Conference"
-                      className="h-[30px] md:h-[34px] w-auto"
-                    />
-                  </div>
-                ) : (
-                  <FactCell label={c.label!} value={c.value} />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ──────────────────────────── VISION & MISSION ───────────────────────────── */
-
-function PrincipleCard({
-  heading,
-  paragraphs,
-}: {
-  heading: string;
-  paragraphs?: string[];
-}) {
-  return (
-    <div className="rounded-[32px] border border-white/10 bg-[#03060d] p-7 md:p-10 flex flex-col">
-      <h3
-        className="display uppercase"
-        style={{
-          color: '#F9F9F9',
-          fontSize: 24,
-          fontWeight: 600,
-          lineHeight: '120%',
-        }}
-      >
-        {heading}
-      </h3>
-      <div
-        className="mt-7 flex-1"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: 32,
-          alignSelf: 'stretch',
-        }}
-      >
-        <div
-          style={{
-            width: 4,
-            background: '#118BAC',
-            alignSelf: 'stretch',
-            flexShrink: 0,
-          }}
-        />
-        {/* One short declaration per card rather than a paragraph, so the type
-            is set larger and tighter: at body size and 180% leading a single
-            line looked like an orphaned sentence in a very large card. */}
-        <div className="flex flex-col gap-5 flex-1 justify-center">
-          {paragraphs?.map((p, i) => (
-            <p
-              key={i}
-              className="text-[20px] md:text-[26px]"
-              style={{
-                color: '#F9F9F9',
-                opacity: 0.9,
-                fontFamily: 'General Sans, system-ui, sans-serif',
-                fontWeight: 500,
-                lineHeight: '145%',
-                letterSpacing: '-0.01em',
-              }}
-            >
-              {p}
+    <section id="about" className="bg-[#03060d] scroll-mt-16">
+      <div className="container grid items-center gap-9 pt-7 pb-16 lg:grid-cols-[1.08fr_1fr] lg:gap-16">
+        <div>
+          <p className={`${KICKER} mb-3`}>About the event</p>
+          <h2 className={PRESS_H2}>The largest international SEO event in China</h2>
+          <div className="mt-[22px] space-y-4 text-[16px] md:text-[17px] leading-[1.65] text-[#F9F9F9]/[0.78]">
+            <p>
+              Shenzhen SEO Conference connects SEO professionals and entrepreneurs from East and West, about half and
+              half. In 2026, 481 participants came from 49 countries, and 51% were Chinese.
             </p>
-          ))}
+            <p>
+              Most SEO conferences focus on their local market or on search techniques. This one connects markets.
+              Chinese companies going global learn SEO and AI search from people who do the work. International
+              agencies, consultants and software companies meet Chinese clients and partners.
+            </p>
+            <p>
+              It is an SEO conference held in China, not a conference about Chinese SEO.{' '}
+              <span className="whitespace-nowrap">Main-stage</span> talks are in English, with Mandarin interpretation.
+            </p>
+          </div>
+        </div>
+        <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-[440px]">
+          <Image
+            src="/assets/press/about.webp"
+            alt="The full main hall during a talk at the Shenzhen SEO Conference 2026"
+            fill
+            className="object-cover"
+            style={{ objectPosition: '70% 70%' }}
+            sizes="(min-width: 1024px) 48vw, 100vw"
+          />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-function VisionMission() {
-  const themes = ['Growth', 'Entrepreneurship', 'Partnership'];
-  return (
-    <section className="bg-[#03060d]">
-      <div className="container pb-16 md:pb-24">
-        <div className="grid gap-6 md:gap-8 md:grid-cols-2 auto-rows-fr">
-          <PrincipleCard
-            heading="Our Vision"
-            paragraphs={['To become the most international SEO event in Asia.']}
-          />
-          <PrincipleCard
-            heading="Our Mission"
-            paragraphs={['Connecting Eastern and Western SEO professionals and entrepreneurs.']}
-          />
-        </div>
+/* ─────────────────────────────── FAST FACTS ──────────────────────────────── */
 
-        {/* Core themes band */}
-        <div
-          className="mt-6 md:mt-8 rounded-[32px] border border-white/10 bg-[#03060d] p-7 md:p-10 flex flex-col gap-6"
-        >
-          <h3
-            className="display uppercase"
-            style={{ color: '#F9F9F9', fontSize: 18, fontWeight: 600, lineHeight: '130%', letterSpacing: '0.02em' }}
-          >
-            Core Themes
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            {themes.map((t) => (
-              <span
-                key={t}
-                className="display uppercase inline-flex items-center gap-2.5"
-                style={{
-                  padding: '14px 26px',
-                  borderRadius: 9999,
-                  border: '1px solid rgba(17, 139, 172, 0.45)',
-                  background: 'rgba(17, 139, 172, 0.10)',
-                  color: '#F9F9F9',
-                  fontSize: 16,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  lineHeight: '130%',
-                }}
-              >
-                <span
-                  aria-hidden
-                  style={{ width: 7, height: 7, borderRadius: 9999, background: '#5DAEDB', flexShrink: 0 }}
-                />
-                {t}
-              </span>
-            ))}
-          </div>
+function Soft({ children }: { children: React.ReactNode }) {
+  return <span className="font-normal text-[#F9F9F9]/65">{children}</span>;
+}
+
+const FACTS: [string, React.ReactNode][][] = [
+  [
+    ['Event', EVENT.name],
+    [
+      'Dates',
+      <>
+        {EVENT.dates} <Soft>(six&nbsp;days)</Soft>
+      </>,
+    ],
+    [
+      'Venues',
+      <>
+        The St. Regis Shenzhen <Soft>(Days 1–4)</Soft>
+        <br />
+        MGM Shenzhen <Soft>(Day 5)</Soft>
+        <br />
+        Side event <Soft>(Day 0): to be announced</Soft>
+      </>,
+    ],
+  ],
+  [
+    ['Expected in 2027', 'About 500 participants'],
+    ['2026 edition', '481 participants, 49 countries, 55 speakers'],
+    ['History', 'First held in 2019, relaunched in 2025'],
+    [
+      'Past events',
+      <span className="flex gap-[18px]">
+        {PAST_EVENTS.map((e) => (
+          <Link key={e.href} href={e.href} className="underline underline-offset-4 hover:text-[#EB3030]">
+            {e.label}
+          </Link>
+        ))}
+      </span>,
+    ],
+  ],
+];
+
+function FastFacts() {
+  return (
+    <section id="facts" className="bg-[#03060d] scroll-mt-16">
+      <div className="container pt-5 pb-16 md:pb-[72px]">
+        <h2 className={PRESS_H2}>Fast facts</h2>
+        <div className="mt-[26px] grid lg:grid-cols-2 lg:gap-x-16">
+          {FACTS.map((column, i) => (
+            <dl key={i}>
+              {column.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-[110px_1fr] gap-4 border-t border-white/[0.14] py-[17px] sm:grid-cols-[150px_1fr] sm:gap-5"
+                >
+                  <dt className="text-[15px] md:text-[16px] leading-[1.5] text-[#F9F9F9]/60">{label}</dt>
+                  <dd className="text-[16px] md:text-[17px] font-semibold leading-[1.5] text-[#F9F9F9]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── WHAT OUR NAME STANDS FOR ──────────────────────── */
+
+const NAME_WORDS = [
+  {
+    word: 'Shenzhen',
+    means: 'Entrepreneurship',
+    text: 'From fishing village to modern metropolis in 40 years, built by people who dared to try.',
+  },
+  {
+    word: 'SEO',
+    means: 'Growth',
+    text: 'Search is how customers find you. Here, SEO means business growth, not just rankings.',
+  },
+  {
+    word: 'Conference',
+    means: 'Partnership',
+    text: 'East and West meet in one room, where international partnerships start face to face.',
+  },
+];
+
+const PRINCIPLES: [string, string][] = [
+  ['Our mission', 'Connecting Eastern and Western SEO professionals and entrepreneurs.'],
+  ['Our vision', 'To become the most international SEO event in Asia.'],
+  ['Our tagline', 'Grow like Shenzhen. Together.'],
+];
+
+function NameMeaning() {
+  return (
+    <section id="values" className="bg-[#03060d] scroll-mt-16">
+      <div className="container pt-6 pb-16 md:pb-[84px]">
+        <h2 className={`${KICKER} mb-3 text-center`} style={{ fontFamily: "'General Sans', system-ui, sans-serif" }}>
+          What our name stands for
+        </h2>
+        <div className="mt-[30px] flex flex-col gap-14 md:flex-row md:justify-between md:gap-0">
+          {NAME_WORDS.map((w) => (
+            <div key={w.word} className="flex flex-col items-center">
+              <h3 className="flex flex-col items-center text-center">
+                <span className="display uppercase w-max text-[9.8vw] sm:text-[56px] md:text-[4.3vw] xl:text-[63px] font-bold leading-[1.1] tracking-[-2.5px] text-[#F9F9F9]">
+                  {w.word}{' '}
+                </span>
+                <span aria-hidden="true" className="mt-3.5 h-3 w-full border-[1.5px] border-t-0 border-white/40" />
+                <svg width="14" height="34" viewBox="0 0 14 34" fill="none" stroke="#EB3030" strokeWidth="2" aria-hidden="true">
+                  <path d="M7 0v31M1.5 25.5 7 31.5l5.5-6" />
+                </svg>
+                <span className="mt-3.5 whitespace-nowrap text-[26px] lg:text-[30px] font-semibold leading-[1.2] text-[#F9F9F9]">
+                  {w.means}
+                </span>
+              </h3>
+              {/* Negative side margins keep the column as wide as the word above it. */}
+              <p className="mt-3 w-[300px] text-center text-[16px] leading-[1.6] text-[#F9F9F9]/[0.72] [text-wrap:balance] md:-mx-[120px] md:w-[220px] lg:w-[300px] lg:text-[17px] xl:w-[350px]">
+                {w.text}
+              </p>
+            </div>
+          ))}
+        </div>
+        <dl className="mt-[52px] grid gap-8 border-t border-white/[0.14] pt-7 text-center md:grid-cols-3 md:gap-9">
+          {PRINCIPLES.map(([label, text]) => (
+            <div key={label}>
+              <dt className="mb-1.5 text-[15px] text-[#F9F9F9]/60">{label}</dt>
+              <dd className="mx-auto max-w-[330px] text-[17px] font-medium leading-[1.5] text-[#F9F9F9]">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -441,144 +296,74 @@ function ContactChip({
   );
 }
 
+const YEARS: [string, string][] = [
+  ['2019', 'A half-day event in Shenzhen for 285 participants. Speakers included Aleyda Solis.'],
+  ['2025', 'Back after six years: four days, 503 participants, 32% from overseas.'],
+  ['2026', '481 participants from 49 countries, about half from outside China.'],
+  ['2027', 'The goal: 500 participants from 50 countries, half Chinese and half international.'],
+];
+
 function Founder() {
   return (
-    <section className="bg-[#03060d]">
-      <div className="container pb-16 md:pb-24">
-        <h2
-          className="display uppercase mb-10 md:mb-14"
-          style={{
-            color: '#F9F9F9',
-            fontSize: 36,
-            fontWeight: 600,
-            lineHeight: '120%',
-          }}
-        >
-          Meet the Founder
-        </h2>
-
-        <div className="rounded-[32px] border border-white/10 bg-[#03060d] p-7 md:p-12">
-          <div className="grid gap-10 md:gap-14 md:grid-cols-[5fr_7fr] items-start">
-            <div className="relative w-full aspect-square overflow-hidden rounded-[18px] md:self-center">
-              <Image
-                src="/assets/press-founder.webp"
-                alt="JP Zhang"
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 40vw, 100vw"
-              />
-            </div>
-
-            <div>
-              <h3
-                className="display uppercase"
-                style={{
-                  color: '#EB3030',
-                  opacity: 0.8,
-                  fontSize: 28,
-                  fontWeight: 700,
-                  lineHeight: '150%',
-                  letterSpacing: '1.4px',
-                }}
-              >
-                JP Zhang
-              </h3>
-              <div
-                className="mt-2"
-                style={{
-                  color: '#F9F9F9',
-                  opacity: 0.6,
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 18,
-                  fontWeight: 600,
-                  lineHeight: '150%',
-                }}
-              >
-                Founder &amp; Host, Shenzhen SEO Conference
-              </div>
-
-              <div
-                className="mt-6 space-y-5"
-                style={{
-                  color: '#F9F9F9',
-                  opacity: 0.8,
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 16,
-                  fontWeight: 500,
-                  lineHeight: '170%',
-                }}
-              >
-                <p>
-                  With 16 years of hands-on experience, JP Zhang (also known as John in China) has
-                  led SEO for global tech companies, scaled a successful affiliate portfolio, and
-                  educated the Chinese market on actionable Google search strategies through his
-                  brand,{' '}
-                  <a
-                    href="https://www.seoactionblog.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                    style={{ color: '#5DAEDB' }}
-                  >
-                    英文SEO实战派
-                  </a>
-                  .
-                </p>
-                <p>
-                  In 2019, JP tested his &quot;East Meets West&quot; concept with a 300-person event
-                  in Shenzhen. Following a global pause, the conference returned in 2025 with a major
-                  shift in scale: four days, 500 attendees, and a full English track. With 35% flying
-                  in internationally, his vision was validated as Western and East Asian SEO
-                  entrepreneurs sat side-by-side to build real, cross-border partnerships. In 2026, 481 people from 49
-                  countries attended.
-                </p>
-                <p>
-                  Beyond the conference, JP runs SEO Connector, a service matching Chinese companies
-                  with overseas marketing partners, and{' '}
-                  <a
-                    href="https://seoactionschool.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                    style={{ color: '#5DAEDB' }}
-                  >
-                    SEO Action School
-                  </a>
-                  , a community for Chinese SEOs and marketers. He holds dual bachelor&apos;s degrees
-                  from China and dual master&apos;s degrees from the US.
-                </p>
-              </div>
-
-              <p
-                className="mt-6"
-                style={{
-                  color: '#F9F9F9',
-                  fontFamily: 'General Sans, system-ui, sans-serif',
-                  fontSize: 14,
-                  fontStyle: 'italic',
-                  fontWeight: 600,
-                  lineHeight: '20px',
-                }}
-              >
-                <strong style={{ fontWeight: 600 }}>Available for:</strong> Interviews,
-                podcasts, guest posts, and speaking engagements.
+    <section id="founder" className="bg-[#03060d] scroll-mt-16">
+      <div className="container pt-5 pb-16 md:pb-[84px]">
+        <div className="grid items-center gap-9 lg:grid-cols-[1fr_1.08fr] lg:gap-16">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] lg:aspect-auto lg:h-[430px]">
+            <Image
+              src="/assets/press/founder.webp"
+              alt="JP Zhang talking with participants at a 2026 evening event"
+              fill
+              className="object-cover"
+              style={{ objectPosition: '52% 40%' }}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
+          </div>
+          <div>
+            <p className={`${KICKER} mb-3`}>Meet the founder</p>
+            <h2 className={PRESS_H2}>JP Zhang</h2>
+            <p className="mt-2 mb-[22px] text-[16px] text-[#F9F9F9]/[0.62]">Founder and Host, Shenzhen SEO Conference</p>
+            <div className="space-y-4 text-[16px] md:text-[17px] leading-[1.65] text-[#F9F9F9]/[0.78]">
+              <p>
+                JP Zhang, known in China as John, has worked in SEO since 2010, first in Shenzhen and then with startups
+                and agencies in California. Since 2017 he has written{' '}
+                <a
+                  href="https://www.seoactionblog.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F9F9F9] underline underline-offset-4 hover:text-[#EB3030]"
+                >
+                  英文SEO实战派
+                </a>
+                , a Chinese blog on SEO for companies going global.
               </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <ContactChip
-                  icon={<MailIcon className="w-4 h-4" />}
-                  label="jp@shenzhenseoconference.com"
-                  href="mailto:jp@shenzhenseoconference.com"
-                />
-                <ContactChip
-                  icon={<LinkedInIcon className="w-4 h-4" />}
-                  label="jiangpengzhang"
-                  href="https://www.linkedin.com/in/jiangpengzhang"
-                />
-              </div>
+              <p>
+                He started the conference because he believes SEO people in East and West have more in common than they
+                think, and that both sides grow faster when they meet in person.
+              </p>
+              <p className="font-semibold text-[#F9F9F9]">Available for interviews, podcasts, guest posts and speaking.</p>
+            </div>
+            <div className="mt-[22px] flex flex-wrap items-center gap-x-7 gap-y-4">
+              <ContactChip
+                icon={<MailIcon className="w-4 h-4" />}
+                label="jp@shenzhenseoconference.com"
+                href="mailto:jp@shenzhenseoconference.com"
+              />
+              <ContactChip
+                icon={<LinkedInIcon className="w-4 h-4" />}
+                label="jiangpengzhang"
+                href="https://www.linkedin.com/in/jiangpengzhang"
+              />
             </div>
           </div>
         </div>
+        <dl className="mt-[52px] grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {YEARS.map(([year, text]) => (
+            <div key={year} className="border-t border-white/[0.14] pt-4">
+              <dt className="display text-[22px] font-bold text-[#F9F9F9]">{year}</dt>
+              <dd className="mt-2 text-[16px] leading-[1.55] text-[#F9F9F9]/75">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -597,7 +382,7 @@ const SWATCHES: Swatch[] = [
     ring: true,
   },
   {
-    name: 'Pure White',
+    name: 'Vapour',
     hex: '#F9F9F9',
     usage: 'Headlines, body text, borders',
     bg: '#F9F9F9',
@@ -694,21 +479,21 @@ type LogoVariant = {
 
 const LOGO_VARIANTS: LogoVariant[] = [
   { name: 'Logo · Gradient', src: '/assets/brand/logo-dark-gradient.png', background: 'dark' },
-  { name: 'Logo · Multicolour', src: '/assets/brand/logo-dark-multicolour.png', background: 'dark' },
+  { name: 'Logo · Multicolor', src: '/assets/brand/logo-dark-multicolour.png', background: 'dark' },
   { name: 'Logo · Blue', src: '/assets/brand/logo-dark-blue.png', background: 'dark' },
   { name: 'Logo · Coral', src: '/assets/brand/logo-dark-coral.png', background: 'dark' },
   { name: 'Logo · White', src: '/assets/brand/logo-dark-white.png', background: 'dark' },
   { name: 'Logo · Gradient', src: '/assets/brand/logo-light-gradient.png', background: 'light' },
-  { name: 'Logo · Multicolour', src: '/assets/brand/logo-light-multicolour.png', background: 'light' },
+  { name: 'Logo · Multicolor', src: '/assets/brand/logo-light-multicolour.png?v=2', background: 'light' },
   { name: 'Logo · Blue', src: '/assets/brand/logo-light-blue.png', background: 'light' },
   { name: 'Logo · Coral', src: '/assets/brand/logo-light-coral.png', background: 'light' },
   { name: 'Logo · Black', src: '/assets/brand/logo-light-black.png', background: 'light' },
   { name: 'Icon · Gradient', src: '/assets/brand/icon-gradient.png', background: 'dark' },
-  { name: 'Icon · Multicolour', src: '/assets/brand/icon-dark-multicolour.png', background: 'dark' },
+  { name: 'Icon · Multicolor', src: '/assets/brand/icon-dark-multicolour.png', background: 'dark' },
   { name: 'Icon · Blue', src: '/assets/brand/icon-blue.png', background: 'dark' },
   { name: 'Icon · Coral', src: '/assets/brand/icon-coral.png', background: 'dark' },
   { name: 'Icon · White', src: '/assets/brand/icon-white.png', background: 'dark' },
-  { name: 'Icon · Multicolour', src: '/assets/brand/icon-light-multicolour.png', background: 'light' },
+  { name: 'Icon · Multicolor', src: '/assets/brand/icon-light-multicolour.png?v=2', background: 'light' },
   { name: 'Icon · Black', src: '/assets/brand/icon-black.png', background: 'light' },
 ];
 
@@ -743,7 +528,7 @@ function LogoCard({ variant }: { variant: LogoVariant }) {
 
 function LogoAssets() {
   return (
-    <section className="bg-[#03060d]">
+    <section id="logos" className="bg-[#03060d] scroll-mt-16">
       <div className="container pb-16 md:pb-24">
         <h2
           className="display uppercase"
@@ -866,7 +651,7 @@ function PhotoCard({ photo }: { photo: Photo }) {
       <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[16px]">
         <Image
           src={photo.img}
-          alt=""
+          alt={photo.title}
           fill
           className="object-cover"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -946,7 +731,7 @@ function KeyPhotos() {
 
 function PressContact() {
   return (
-    <section id="press-contact" className="bg-[#03060d]">
+    <section id="press-contact" className="bg-[#03060d] scroll-mt-24">
       <div className="container pb-16 md:pb-24">
         <div className="flex flex-col md:flex-row md:items-start gap-10 md:gap-[64px]">
           <h2
@@ -1028,8 +813,7 @@ function PressContact() {
                   lineHeight: '170%',
                 }}
               >
-                Please direct all interview requests, media pass applications, and general
-                coverage inquiries to our press team via email.
+                For interviews, media passes and coverage, email us your outlet, your topic and your deadline.
               </p>
               <p
                 className="text-white/80"
@@ -1041,7 +825,7 @@ function PressContact() {
                 }}
               >
                 <strong className="text-white italic font-semibold">Response time:</strong>{' '}
-                <em>Within 24 business hours.</em>
+                <em>Within one business day (China time).</em>
               </p>
             </div>
           </div>
@@ -1059,8 +843,8 @@ export default function PressPage() {
       <Nav linkBase="/" />
       <Hero />
       <AboutEvent />
-      <QuickFacts />
-      <VisionMission />
+      <FastFacts />
+      <NameMeaning />
       <Founder />
       <BrandColors />
       <LogoAssets />

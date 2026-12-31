@@ -4,16 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
-import { EVENT, SPONSOR_PACKAGES, usd } from '@/lib/event-2027';
+import { EVENT, SPONSOR_ADD_ONS, SPONSOR_COMPARISON, SPONSOR_PACKAGES, usd } from '@/lib/event-2027';
 import {
   CtaButton,
   QuoteGrid,
   SectionHead,
   SponsorCards2027,
+  TIER_COLOR,
   Testimonials2026Video,
   useEarlyBird,
 } from './blocks';
 import { SPONSOR_QUOTES } from './quotes';
+import { H1Kicker, PhotoFigure, type Photo } from './sections';
 import { ArrowUpRight, BackToTop, Footer, Nav } from './shared';
 
 const REASONS = [
@@ -43,73 +45,16 @@ const REASONS = [
   },
 ];
 
-const WHAT_WORKS = [
-  {
-    title: 'Software & Platforms',
-    desc: 'SEO, LLM visibility tools, Martech, and link-building platforms.',
-  },
-  {
-    title: 'SEO Agencies',
-    desc: 'Marketing agencies serving Chinese or international markets.',
-  },
-  {
-    title: 'Technical Infrastructure',
-    desc: 'Domain registrars, web hosting, technical SEO infrastructure.',
-  },
-  {
-    title: 'Cross-Border Services',
-    desc: 'Legal, compliance, and market-entry partners.',
-  },
+const GOOD_FIT: [string, string][] = [
+  ['Software and platforms', 'SEO, AI visibility, martech and link-building tools'],
+  ['SEO agencies', 'Agencies serving Chinese or international markets'],
+  ['Technical infrastructure', 'Domain registrars, web hosting and technical SEO'],
+  ['Cross-border services', 'Legal, compliance and market-entry partners'],
 ];
 
-const WHAT_DOESNT = [
-  {
-    title: 'Unrelated to SEO',
-    desc: 'Strictly PPC platforms or generic affiliate networks.',
-  },
-  {
-    title: 'Reputation Risks',
-    desc: 'Super black-hat, spam, or unethical marketing brands.',
-  },
-  {
-    title: 'Attendee Conflicts',
-    desc: "Any tool that makes an SEO professional's job harder.",
-  },
-];
-
-const TIER_OPTIONS = ['Platinum', 'Gold', 'Silver', 'Bronze', 'Not Sure Yet'];
+const TIER_OPTIONS = ['Platinum', 'Gold', 'Silver', 'Bronze', 'Add-on', 'Not Sure Yet'];
 
 /* ───────────────────────────────── ICONS ──────────────────────────────────── */
-
-function CheckIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M4 10l4 4 8-9"
-      />
-    </svg>
-  );
-}
-
-function XIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M5 5l10 10M15 5L5 15"
-      />
-    </svg>
-  );
-}
 
 function MailIcon({ className = '' }: { className?: string }) {
   return (
@@ -131,14 +76,17 @@ function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-[#03060d]">
       <div className="absolute inset-0 -z-10">
-        <Image
-          src="/assets/sponsors-hero.webp"
-          alt=""
-          fill
-          priority
-          className="object-cover object-center opacity-90 md:opacity-85"
-          sizes="100vw"
-        />
+        <div className="absolute inset-y-0 right-0 w-full md:w-[66%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_24%)]">
+          <Image
+            src="/assets/sponsors/hero.webp"
+            alt=""
+            fill
+            priority
+            className="object-cover opacity-90 md:opacity-85"
+            style={{ objectPosition: '60% 30%' }}
+            sizes="(min-width: 768px) 66vw, 100vw"
+          />
+        </div>
         {/* Mobile overlay */}
         <div
           className="absolute inset-0 md:hidden"
@@ -147,17 +95,17 @@ function Hero() {
               'linear-gradient(180deg, rgba(3, 6, 13, 0.40) 0%, rgba(3, 6, 13, 0.78) 55%, #03060D 100%)',
           }}
         />
-        {/* Desktop overlay */}
+        {/* Desktop overlay: dark at the top for the menu, at the bottom and behind the text */}
         <div
           className="absolute inset-0 hidden md:block"
           style={{
             background:
-              'linear-gradient(180deg, rgba(3, 6, 13, 0.30) 0%, rgba(3, 6, 13, 0.68) 55%, #03060D 100%)',
+              'linear-gradient(90deg, rgba(3,6,13,.5) 0%, rgba(3,6,13,.22) 40%, rgba(3,6,13,0) 52%), linear-gradient(180deg, rgba(3,6,13,.88) 0%, rgba(3,6,13,.72) 10%, rgba(3,6,13,0) 30%, rgba(3,6,13,0) 62%, #03060D 100%)',
           }}
         />
       </div>
 
-      <div className="container pt-[140px] md:pt-[260px] lg:pt-[340px] pb-12 md:pb-20">
+      <div className="container pt-[180px] md:pt-[230px] lg:pt-[270px] pb-12 md:pb-14">
         {/* Date / venue badge */}
         <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-2 mb-6 md:mb-8">
           <span
@@ -190,6 +138,7 @@ function Hero() {
           className="display uppercase text-white text-[24px] leading-[140%] md:text-[48px] md:leading-[150%]"
           style={{ letterSpacing: '-0.01em', fontWeight: 600 }}
         >
+          <H1Kicker>Sponsor the Shenzhen SEO Conference 2027</H1Kicker>
           <span
             className="gradient-text-brand"
             style={{
@@ -200,9 +149,9 @@ function Hero() {
               WebkitTextFillColor: 'transparent',
             }}
           >
-            Your Brand.
+            Your Brand.{' '}
           </span>
-          <span className="block">In the Room Where</span>
+          <span className="block">In the Room Where </span>
           <span className="block">East Meets West.</span>
         </h1>
 
@@ -215,8 +164,7 @@ function Hero() {
             lineHeight: '170%',
           }}
         >
-          About 500 people. Six days. Chinese and international SEO professionals in the same
-          room.
+          Chinese and international SEO professionals in the same room.
         </p>
 
         {/* Mobile: solid red pill */}
@@ -257,174 +205,306 @@ function Hero() {
   );
 }
 
-/* ──────────────────────────────── PACKAGES ───────────────────────────────── */
+/* ───────────────────────────── 2027 SPONSORS ─────────────────────────────── */
 
-const OTHER_OPTIONS = [
-  'Networking evenings',
-  'Speaker Dinner',
-  'Opening and closing parties',
-  'Registration',
-  'Lanyards',
-  'Refreshments',
-  'Side event',
-  'VIP networking',
-];
-
-const NOTES = [
-  { label: 'Booth schedule:', text: 'Booths are open for four days, September 20–23.' },
-  {
-    label: 'Production and assembly:',
-    text: 'Complimentary printing and on-site setup are included (design files must be submitted in advance).',
-  },
-  {
-    label: 'Equipment add-ons:',
-    text: 'Monitors and screens are available upon request, subject to availability.',
-  },
-];
-
-function Packages({ earlyBird }: { earlyBird: boolean }) {
-  const early = useEarlyBird(earlyBird);
-  const rows: { label: string; get: (p: (typeof SPONSOR_PACKAGES)[number]) => string }[] = [
-    ...(early ? [{ label: 'Early price, until March 31, 2027', get: (p: (typeof SPONSOR_PACKAGES)[number]) => usd(p.early) }] : []),
-    { label: early ? 'Regular price, from April 1, 2027' : 'Price', get: (p) => usd(p.regular) },
-    { label: 'Total slots', get: (p) => p.slots },
-    { label: 'Booth, 4 days (September 20–23)', get: (p) => p.booth },
-    { label: 'Main-stage introduction', get: (p) => p.intro },
-    { label: 'Warm introductions', get: (p) => p.warmIntros },
-    { label: 'Sponsor tickets', get: (p) => p.tickets },
-    { label: 'Of which with VIP access and one night at MGM Shenzhen', get: (p) => p.vip },
-  ];
-  const dim = (v: string) => (v === 'None' || v === 'No booth' ? 'text-white/45' : 'text-white');
-
+function Sponsors2027() {
   return (
-    <section id="packages" className="bg-[#03060d] py-12 lg:py-24 scroll-mt-16">
+    <section id="onboard" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
       <div className="container">
-        <SectionHead
-          kicker="Sponsor packages"
-          title="Four ways to sponsor"
-          sub={early ? 'Early prices are 8% lower and end on March 31, 2027.' : undefined}
-        />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {SPONSOR_PACKAGES.map((p) => (
-            <div key={p.name} className="flex flex-col rounded-2xl border border-white/15 bg-[#06101a]/50 p-6">
-              <h3 className="display text-[18px] font-bold uppercase text-white">{p.name}</h3>
-              <div className="mt-5 display text-[32px] lg:text-[28px] xl:text-[34px] font-semibold leading-none text-white">
-                {usd(early ? p.early : p.regular)}
-              </div>
-              {early && (
-                <>
-                  <div className="mt-2 display text-[15px] text-white/50 line-through">
-                    <span className="sr-only">Regular price </span>
-                    {usd(p.regular)}
-                  </div>
-                  <div className="mt-2 text-[14px] font-semibold text-[#86DFF7]">Until March 31, 2027</div>
-                </>
-              )}
-              <p className="mt-5 flex-1 border-t border-white/10 pt-5 text-[14px] text-white/75">
-                {p.slots} slots in total
-              </p>
-              <CtaButton href="#apply" variant="outline" className="mt-6 w-full !px-4 !tracking-[0.1em]">
-                Apply
-              </CtaButton>
-            </div>
-          ))}
-        </div>
-
-        <h3 className="mt-16 display text-[20px] md:text-[24px] font-semibold uppercase text-white">
-          Full comparison
-        </h3>
-
-        {/* Phone: one block per package, so nothing scrolls sideways */}
-        <div className="mt-6 space-y-5 md:hidden">
-          {SPONSOR_PACKAGES.map((p) => (
-            <div key={p.name} className="rounded-2xl border border-white/15 p-5">
-              <h4 className="display text-[17px] font-bold uppercase text-white">{p.name}</h4>
-              <dl className="mt-3">
-                {rows.map((r) => (
-                  <div key={r.label} className="flex justify-between gap-5 border-t border-white/10 py-3">
-                    <dt className="text-[14px] text-white/65">{r.label}</dt>
-                    <dd className={`max-w-[45%] text-right text-[14px] font-semibold ${dim(r.get(p))}`}>{r.get(p)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </div>
-
-        <table className="mt-6 hidden w-full table-fixed border-collapse text-left md:table">
-          <thead>
-            <tr className="border-b border-white/25">
-              <td className="w-[28%]" />
-              {SPONSOR_PACKAGES.map((p) => (
-                <th key={p.name} scope="col" className="display px-4 py-4 text-[15px] lg:text-[17px] font-bold uppercase text-white">
-                  {p.name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.label} className="border-b border-white/10">
-                <th scope="row" className="py-4 pr-4 text-[15px] font-medium leading-[1.5] text-white/70">
-                  {r.label}
-                </th>
-                {SPONSOR_PACKAGES.map((p) => (
-                  <td key={p.name} className={`px-4 py-4 text-[15px] font-semibold leading-[1.5] ${dim(r.get(p))}`}>
-                    {r.get(p)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className="mt-8 max-w-[860px] space-y-3">
-          {NOTES.map((n) => (
-            <p key={n.label} className="text-[14px] md:text-[15px] leading-[1.7] text-white/80">
-              <span className="font-semibold text-white">{n.label}</span> {n.text}
-            </p>
-          ))}
-        </div>
-
-        <CtaButton href="#apply" className="mt-10 w-full md:w-auto">
-          Become a 2027 Sponsor
-        </CtaButton>
-
-        <div className="mt-16 rounded-[28px] border border-white/15 bg-[#06101a]/50 p-7 md:p-12">
-          <h3 className="display text-[20px] md:text-[24px] font-semibold uppercase text-white">
-            Other ways to sponsor
-          </h3>
-          <ul className="mt-6 flex flex-wrap gap-3">
-            {OTHER_OPTIONS.map((o) => (
-              <li key={o} className="rounded-full border border-white/25 px-4 py-2.5 text-[14px] font-medium text-white/90">
-                {o}
-              </li>
-            ))}
-          </ul>
-          <CtaButton href="#apply" variant="outline" className="mt-8 w-full md:w-auto">
-            Ask for the sponsor kit
-          </CtaButton>
+        <SectionHead kicker="Already on board" title="2027 Sponsors" />
+        <div className="mt-9">
+          <SponsorCards2027 />
         </div>
       </div>
     </section>
   );
 }
 
-/* ───────────────────────────── 2027 SPONSORS ─────────────────────────────── */
+/* ──────────────────────────────── PACKAGES ───────────────────────────────── */
 
-function Sponsors2027() {
+/** Current price, with the regular one struck through while early prices run. */
+function Price({ item, early, big = false }: { item: { early: number; regular: number }; early: boolean; big?: boolean }) {
   return (
-    <section className="bg-[#03060d] py-12 lg:py-24">
+    <>
+      <span className={`display font-semibold leading-none text-white ${big ? 'text-[31px] lg:text-[26px] xl:text-[31px]' : 'text-[22px]'}`}>
+        {usd(early ? item.early : item.regular)}
+      </span>
+      {early && (
+        <span className={`text-white/50 line-through ${big ? 'text-[15px]' : 'text-[14px]'}`}>
+          <span className="sr-only">Regular price </span>
+          {usd(item.regular)}
+        </span>
+      )}
+    </>
+  );
+}
+
+function Packages({ early }: { early: boolean }) {
+  return (
+    <section id="packages" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
       <div className="container">
-        <SectionHead kicker="Already on board" title="2027 Sponsors" />
-        <div className="mt-12">
-          <SponsorCards2027 />
+        <SectionHead
+          kicker="Sponsor packages"
+          title="Choose a package. Add what fits."
+          sub={
+            <>
+              Four core packages and eleven add-ons. {early && 'Prices are 8% lower until March 31, 2027. '}Buy an add-on
+              with a core package and save an extra 10% on that add-on.
+            </>
+          }
+        />
+        <div className="mt-10 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          {SPONSOR_PACKAGES.map((p) => (
+            <div key={p.name} className="flex flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#06101a]">
+              <div className="relative h-[190px]">
+                <Image
+                  src={p.photo}
+                  alt={p.alt}
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: p.position }}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                />
+              </div>
+              <div className="flex flex-1 flex-col px-[22px] pt-[22px] pb-6">
+                <h3 className="display text-[19px] font-bold uppercase" style={{ color: TIER_COLOR[p.name] }}>
+                  {p.name}
+                </h3>
+                <div className="mt-3 flex flex-wrap items-end gap-2.5">
+                  <Price item={p} early={early} big />
+                </div>
+                <p className="mt-2 text-[14px] font-semibold text-[#86DFF7]">
+                  {early && 'Until March 31, 2027. '}
+                  {p.slots} spots in total.
+                </p>
+                <p className="mt-3 text-[15px] leading-[1.5] text-white/70">{p.forWho}</p>
+                <ul className="mt-3.5 mb-[22px] flex-1 border-t border-white/[0.12] pt-3.5">
+                  {p.bullets.map((b) => (
+                    <li key={b} className="relative py-1 pl-[17px] text-[15px] leading-[1.45] text-white">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-px top-[13px] h-[5px] w-[5px] rounded-full"
+                        style={{ background: TIER_COLOR[p.name] }}
+                      />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <CtaButton href="#apply" variant="outline" className="w-full !px-4 !tracking-[0.1em]">
+                  Apply<span className="sr-only"> for {p.name}</span>
+                </CtaButton>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="mt-10 flex justify-center">
-          <CtaButton href="/2026/sponsors" variant="outline" className="w-full sm:w-auto">
-            See the 2026 sponsors
-          </CtaButton>
+        <p className="mt-4 text-[14px] text-white/60 md:text-center">
+          Photos show 2026 booths and the 2026 main-stage screen. Your 2027 booth will carry your own design.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────── COMPARISON ──────────────────────────────── */
+
+function Comparison({ early }: { early: boolean }) {
+  const groups: { group: string; rows: [string, string[]][] }[] = [
+    {
+      group: 'Price',
+      rows: [
+        ...(early ? [['Until March 31, 2027', SPONSOR_PACKAGES.map((p) => usd(p.early))] as [string, string[]]] : []),
+        ['From April 1, 2027', SPONSOR_PACKAGES.map((p) => usd(p.regular))],
+        ['Total spots', SPONSOR_PACKAGES.map((p) => p.slots)],
+      ],
+    },
+    ...SPONSOR_COMPARISON,
+  ];
+  const value = (v: string) =>
+    v === '–' ? (
+      <>
+        <span aria-hidden="true" className="text-white/30">
+          –
+        </span>
+        <span className="sr-only">Not included</span>
+      </>
+    ) : (
+      v
+    );
+  return (
+    <section id="compare" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
+      <div className="container">
+        <h2 className="display text-[24px] md:text-[28px] font-semibold uppercase leading-[120%] text-[#F9F9F9]">
+          Full comparison
+        </h2>
+
+        {/* Phone: one block per package that opens on a tap, so nothing scrolls sideways */}
+        <div className="mt-6 space-y-3 md:hidden">
+          {SPONSOR_PACKAGES.map((p, i) => (
+            <details key={p.name} className="group rounded-2xl border border-white/15 px-5">
+              <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                <h3 className="display text-[17px] font-bold uppercase" style={{ color: TIER_COLOR[p.name] }}>
+                  {p.name}
+                </h3>
+                <span aria-hidden="true" className="text-[24px] font-light text-white transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="pb-4">
+                {groups.map((g) => (
+                  <div key={g.group}>
+                    <h4 className="border-b border-white/25 pt-4 pb-2 text-[15px] font-bold text-[#86DFF7]">{g.group}</h4>
+                    <dl>
+                      {g.rows.map(([label, values]) => (
+                        <div key={label} className="flex justify-between gap-5 border-b border-white/10 py-3">
+                          <dt className="text-[15px] leading-[1.4] text-white/75">{label}</dt>
+                          <dd className="max-w-[45%] shrink-0 text-right text-[15px] font-semibold text-white">{value(values[i])}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <table className="mt-[18px] hidden w-full table-fixed border-collapse text-left text-white md:table">
+          <thead>
+            <tr>
+              <td className="w-[36%]" />
+              {SPONSOR_PACKAGES.map((p) => (
+                <th
+                  key={p.name}
+                  scope="col"
+                  className="display py-3.5 pr-2.5 text-[13px] lg:text-[17px] font-bold uppercase"
+                  style={{ color: TIER_COLOR[p.name] }}
+                >
+                  {p.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {groups.map((g) => (
+            <tbody key={g.group}>
+              <tr className="border-b border-white/25">
+                <th scope="rowgroup" colSpan={5} className="pt-[22px] pb-2 text-[15px] font-bold text-[#86DFF7]">
+                  {g.group}
+                </th>
+              </tr>
+              {g.rows.map(([label, values]) => (
+                <tr key={label} className="border-b border-white/10 text-[15px] lg:text-[16px]">
+                  <th scope="row" className="py-3 pr-3.5 font-normal text-white/75">
+                    {label}
+                  </th>
+                  {values.map((v, i) => (
+                    <td key={SPONSOR_PACKAGES[i].name} className="py-3 pr-3.5 font-semibold">
+                      {value(v)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+
+        <p className="mt-5 text-[15px] leading-[1.6] text-white/70">
+          Send us your booth design files by the deadline we give you. Monitors and screens are available on request,
+          subject to availability. We make an introduction when both sides are interested. Introductions don&apos;t
+          guarantee meetings or sales. Speaking slots are not part of sponsorship.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────────────── ADD-ONS ───────────────────────────────── */
+
+function AddOns({ early }: { early: boolean }) {
+  // The example in the last box: lanyards bought together with a Gold package.
+  const lanyards = SPONSOR_ADD_ONS.find((a) => a.name === 'Lanyards')!;
+  const alone = early ? lanyards.early : lanyards.regular;
+  return (
+    <section id="addons" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
+      <div className="container">
+        <SectionHead
+          kicker="Add-ons"
+          title="Be part of one moment of the week"
+          sub={
+            <>
+              Buy an add-on on its own or together with a core package.
+              {early && ' Prices shown are 8% off, until March 31, 2027.'}
+            </>
+          }
+        />
+        <div className="mt-9 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          {SPONSOR_ADD_ONS.map((a) => (
+            <div key={a.name} className="flex flex-col overflow-hidden rounded-[18px] border border-white/[0.13] bg-[#06101a]">
+              <div className="relative h-[150px]">
+                <Image
+                  src={a.photo}
+                  alt={a.alt}
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: a.position }}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                />
+              </div>
+              <div className="flex flex-1 flex-col px-5 pt-[18px] pb-5">
+                <p className="text-[14px] font-semibold text-[#86DFF7]">{a.when}</p>
+                <h3 className="mt-[3px] text-[19px] font-bold text-white">{a.name}</h3>
+                <p className="mt-2 mb-3.5 flex-1 text-[15px] leading-[1.5] text-white/75">{a.text}</p>
+                <div className="flex flex-wrap items-baseline gap-[9px]">
+                  <Price item={a} early={early} />
+                  <span className="ml-auto text-[14px] text-white/65">{a.spots}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+          <div
+            className="flex flex-col justify-center rounded-[18px] px-6 py-[26px] text-white"
+            style={{ background: 'linear-gradient(150deg, #0f7391, #2c4a72 55%, #a32c40)' }}
+          >
+            <h3 className="display text-[28px] font-semibold leading-[1.15]">Save an extra 10%</h3>
+            <p className="mt-3 text-[16px] leading-[1.5]">When you buy an add-on together with a core package.</p>
+            <p className="mt-4 border-t border-white/30 pt-4 text-[15px] leading-[1.5] text-white/90">
+              Example: lanyards with a Gold package cost <b>{usd(Math.round(alone * 0.9))}</b> instead of {usd(alone)}.
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 text-[14px] text-white/60 md:text-center">Photos from 2026.</p>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────────────── ON SITE ───────────────────────────────── */
+
+const ON_SITE: Photo[] = [
+  { src: '/assets/sponsors/busy-booth.webp', alt: 'Participants crowding around a sponsor booth, 2026', caption: 'A busy booth during the break', position: '50% 40%' },
+  { src: '/assets/sponsors/talking.webp', alt: 'A sponsor talking with an attendee, 2026', caption: 'Talking with an attendee', position: '60% 40%' },
+  { src: '/assets/sponsors/sitting-down.webp', alt: 'People sitting at a table in front of a sponsor booth, 2026', caption: 'Sitting down for a longer talk', position: '50% 60%' },
+  { src: '/assets/sponsors/answering.webp', alt: 'A sponsor team answering questions at their booth, 2026', caption: 'Answering questions at the booth', position: '50% 30%' },
+  { src: '/assets/sponsors/sponsor-area.webp', alt: 'The sponsor area full of participants, 2026', caption: 'The sponsor area during a break', position: '50% 85%' },
+];
+
+function OnSite() {
+  return (
+    <section id="engage" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
+      <div className="container">
+        <SectionHead
+          kicker="SZSEO 2026"
+          title="What it looks like on site"
+          sub="Sponsors and attendees meet at the booths, over coffee and in the evenings."
+        />
+        <div className="mt-9 grid gap-[18px] md:grid-cols-[1.5fr_1fr]">
+          {ON_SITE.slice(0, 2).map((p) => (
+            <PhotoFigure key={p.src} photo={p} className="aspect-[3/2] md:aspect-auto md:h-[400px]" />
+          ))}
+        </div>
+        <div className="mt-[18px] grid gap-[18px] md:grid-cols-3">
+          {ON_SITE.slice(2).map((p) => (
+            <PhotoFigure key={p.src} photo={p} className="aspect-[3/2] md:aspect-auto md:h-[250px]" />
+          ))}
         </div>
       </div>
     </section>
@@ -523,14 +603,17 @@ function WhyThisEvent() {
 
 function QuoteBlock() {
   return (
-    <section className="bg-[#03060d] py-12 lg:py-24">
+    <section className="bg-[#03060d] py-12 lg:py-14">
       <div className="container">
         <SectionHead kicker="In their own words" title="What attendees and sponsors told us" />
         <div className="mt-10 lg:mt-12">
-          <Testimonials2026Video />
+          <Testimonials2026Video poster="/assets/sponsors/video-cover.webp" />
           <p className="mt-3 text-center text-[14px] text-white/60">Filmed at the 2026 conference.</p>
         </div>
         <div className="mt-10 lg:mt-14">
+          <p className="mb-7 text-[18px] md:text-center md:text-[20px] font-semibold leading-[1.5] text-white">
+            All the sponsors who answered our 2026 survey rated us better than other industry events they sponsor.
+          </p>
           <QuoteGrid quotes={SPONSOR_QUOTES} />
         </div>
       </div>
@@ -542,175 +625,41 @@ function QuoteBlock() {
 
 function WhoWeLetIn() {
   return (
-    <section className="bg-[#03060d]">
-      <div
-        className="container flex flex-col"
-        style={{ paddingTop: 'clamp(48px, 6vw, 96px)', paddingBottom: 'clamp(48px, 6vw, 96px)', gap: 64 }}
-      >
-        <div className="flex flex-col gap-3">
-          <span
-            className="uppercase"
-            style={{
-              color: '#F9F9F9',
-              opacity: 0.43,
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 14,
-              fontWeight: 700,
-              lineHeight: '150%',
-              letterSpacing: '0.7px',
-            }}
-          >
-            How We Pick Sponsors
-          </span>
-          <h2
-            className="display uppercase"
-            style={{
-              color: '#F9F9F9',
-              fontFamily: 'Unbounded, system-ui, sans-serif',
-              fontSize: 'clamp(28px, 4vw, 36px)',
-              fontWeight: 600,
-              lineHeight: '120%',
-              letterSpacing: '-2px',
-            }}
-          >
-            Who We Let In. Who We Don&apos;t.
-          </h2>
-          <p
-            style={{
-              color: 'rgba(249, 249, 249, 0.65)',
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 16,
-              fontWeight: 400,
-              lineHeight: '24px',
-            }}
-          >
-            Sponsorship at this conference is not a credit card transaction. We manually review every application to protect the room.
+    <section id="who" className="bg-[#03060d] py-12 lg:py-14 scroll-mt-16">
+      <div className="container grid gap-12 lg:grid-cols-[0.82fr_1fr] lg:gap-[72px]">
+        <div>
+          <SectionHead kicker="How we pick sponsors" title="Who we let in" center={false} />
+          <p className="mt-[18px] mb-7 text-[16px] md:text-[17px] leading-[1.6] text-white/75">
+            We review every application by hand. People come here for the quality of the room, so every sponsor has to be
+            useful to them.
           </p>
+          <PhotoFigure
+            photo={{
+              src: '/assets/sponsors/sponsors-group.webp',
+              alt: 'Group photo of the 2026 sponsors in front of the conference backdrop',
+              caption: 'Sponsors at SZSEO 2026',
+              position: '50% 62%',
+            }}
+            className="aspect-[3/2] md:aspect-auto md:h-[270px]"
+          />
         </div>
-
-        <div className="flex flex-col md:flex-row self-stretch" style={{ gap: 24 }}>
-          {/* What works: about 60% width */}
-          <div
-            className="flex flex-col items-start"
-            style={{
-              flex: '3 1 0%',
-              padding: 'clamp(24px, 4vw, 48px)',
-              gap: 32,
-              borderRadius: 32,
-              border: '1px solid #118BAC',
-              background: '#0D1017',
-            }}
-          >
-            <div
-              className="display uppercase"
-              style={{
-                color: '#118BAC',
-                fontFamily: 'Unbounded, system-ui, sans-serif',
-                fontSize: 'clamp(18px, 2.5vw, 24px)',
-                fontWeight: 600,
-                lineHeight: '120%',
-              }}
-            >
-              What Works
-            </div>
-            <ul className="flex flex-col self-stretch" style={{ gap: 16 }}>
-              {WHAT_WORKS.map((item) => (
-                <li
-                  key={item.title}
-                  className="flex items-start"
-                  style={{
-                    gap: 12,
-                    color: '#F9F9F9',
-                    fontFamily: 'General Sans, system-ui, sans-serif',
-                    fontSize: 15,
-                    fontWeight: 400,
-                    lineHeight: '22px',
-                  }}
-                >
-                  <CheckIcon className="w-5 h-5 shrink-0 mt-0.5 text-[#118bac]" />
-                  <span>
-                    <span style={{ fontWeight: 600 }}>{item.title}:</span> {item.desc}
-                  </span>
-                </li>
-              ))}
-            </ul>
+        <div>
+          <h3 className="mb-4 text-[16px] font-bold text-[#86DFF7]">A good fit</h3>
+          <dl>
+            {GOOD_FIT.map(([name, text]) => (
+              <div key={name} className="grid gap-1.5 border-t border-white/[0.16] py-5 sm:grid-cols-[230px_1fr] sm:items-baseline sm:gap-7 md:py-[22px]">
+                <dt className="text-[18px] md:text-[19px] font-bold leading-[1.35] text-[#F9F9F9]">{name}</dt>
+                <dd className="text-[16px] leading-[1.55] text-white/[0.72]">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-1 border-t border-white/[0.16] pt-[26px]">
+            <h3 className="mb-2.5 text-[16px] font-bold text-white/60">Not a fit</h3>
+            <p className="text-[16px] leading-[1.65] text-white/[0.72]">
+              PPC-only platforms, generic affiliate networks, spam or black-hat services, and tools that make an
+              SEO&apos;s job harder. If it doesn&apos;t suit our attendees, we politely decline.
+            </p>
           </div>
-
-          {/* What doesn't: ~40% width */}
-          <div
-            className="flex flex-col items-start"
-            style={{
-              flex: '2 1 0%',
-              padding: 'clamp(24px, 4vw, 48px)',
-              gap: 32,
-              borderRadius: 32,
-              border: '1px solid rgba(249, 249, 249, 0.30)',
-            }}
-          >
-            <div
-              className="display uppercase"
-              style={{
-                color: '#EB3030',
-                fontFamily: 'Unbounded, system-ui, sans-serif',
-                fontSize: 'clamp(18px, 2.5vw, 24px)',
-                fontWeight: 600,
-                lineHeight: '120%',
-              }}
-            >
-              What Doesn&apos;t
-            </div>
-            <ul className="flex flex-col self-stretch" style={{ gap: 16 }}>
-              {WHAT_DOESNT.map((item) => (
-                <li
-                  key={item.title}
-                  className="flex items-start"
-                  style={{
-                    gap: 12,
-                    color: '#F9F9F9',
-                    fontFamily: 'General Sans, system-ui, sans-serif',
-                    fontSize: 15,
-                    fontWeight: 400,
-                    lineHeight: '22px',
-                  }}
-                >
-                  <XIcon className="w-5 h-5 shrink-0 mt-0.5 text-[#eb3030]" />
-                  <span>
-                    <span style={{ fontWeight: 600 }}>{item.title}:</span> {item.desc}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Why we say no */}
-        <div className="self-stretch max-w-[860px]" style={{ borderLeft: '2px solid #EB3030', paddingLeft: 16 }}>
-          <div
-            className="uppercase mb-2 self-stretch"
-            style={{
-              color: '#F9F9F9',
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 16,
-              fontWeight: 700,
-              lineHeight: '170%',
-              letterSpacing: '0.8px',
-            }}
-          >
-            Why We Say No.
-          </div>
-          <p
-            style={{
-              color: 'rgba(249, 249, 249, 0.65)',
-              fontFamily: 'General Sans, system-ui, sans-serif',
-              fontSize: 13,
-              fontWeight: 400,
-              lineHeight: '20px',
-            }}
-          >
-            The quality of our attendee list is the foundation of this conference. If a
-            prospective sponsor&apos;s product misaligns with our audience, we politely decline.
-            We filter out the noise to ensure attendee trust and your ROI stay completely intact.
-          </p>
         </div>
       </div>
     </section>
@@ -746,7 +695,7 @@ function ApplyToSponsor() {
   }
 
   return (
-    <section id="apply" className="bg-[#03060d]">
+    <section id="apply" className="bg-[#03060d] scroll-mt-10">
       <div
         className="container"
         style={{ paddingTop: 'clamp(48px, 6vw, 96px)', paddingBottom: 'clamp(48px, 6vw, 96px)' }}
@@ -994,12 +943,16 @@ function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
 /* ──────────────────────────────────── PAGE ────────────────────────────────── */
 
 export function SponsorsPage({ earlyBird }: { earlyBird: boolean }) {
+  const early = useEarlyBird(earlyBird);
   return (
     <main className="home5-root">
       <Nav linkBase="/" />
       <Hero />
       <Sponsors2027 />
-      <Packages earlyBird={earlyBird} />
+      <Packages early={early} />
+      <Comparison early={early} />
+      <AddOns early={early} />
+      <OnSite />
       <WhyThisEvent />
       <QuoteBlock />
       <WhoWeLetIn />

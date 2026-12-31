@@ -682,7 +682,19 @@ export function PhotoGrid({ photos = PHOTOS_2026 }: { photos?: { src: string; al
 
 /* ───────────────────────────────── QUOTES ────────────────────────────────── */
 
-export type Quote = { text: string; name: string; role: string; year: string; img: string; logo?: boolean };
+export type Quote = {
+  text: string;
+  name: string;
+  role: string;
+  /** Printed after the name, in brackets. */
+  year?: string;
+  /** Blue line under the role, for example "Sponsor 2026, 2027". Makes the picture larger. */
+  tag?: string;
+  /** Photo, or a logo when `logo` is set. Without one, the first letters of the name show. */
+  img?: string;
+  logo?: boolean;
+  initials?: string;
+};
 
 export function QuoteGrid({ quotes }: { quotes: Quote[] }) {
   return (
@@ -696,20 +708,31 @@ export function QuoteGrid({ quotes }: { quotes: Quote[] }) {
           <img src="/figma-assets/quote-red.png" alt="" className="w-9 h-auto mb-4 self-start" />
           <blockquote className="text-[15px] md:text-[16px] text-white/85 leading-[1.55] flex-1">{q.text}</blockquote>
           <figcaption className="mt-6 flex items-center gap-3">
-            <div className="relative w-10 h-10 shrink-0 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/15">
-              <Image
-                src={q.img}
-                alt=""
-                fill
-                className={q.logo ? 'object-contain p-1.5 brightness-0 invert' : 'object-cover'}
-                sizes="40px"
-              />
+            <div
+              className={`relative shrink-0 rounded-full overflow-hidden ring-1 ring-white/15 ${
+                q.tag ? 'w-14 h-14 bg-[#14222e]' : 'w-10 h-10 bg-white/10'
+              }`}
+            >
+              {q.img ? (
+                <Image
+                  src={q.img}
+                  alt=""
+                  fill
+                  className={q.logo ? 'object-contain p-2 brightness-0 invert' : 'object-cover object-[50%_20%]'}
+                  sizes="56px"
+                />
+              ) : (
+                <span className="flex h-full items-center justify-center font-bold text-white" aria-hidden="true">
+                  {q.initials}
+                </span>
+              )}
             </div>
             <div>
-              <div className="text-[14px] font-bold text-white leading-tight">
-                {q.name} <span className="font-semibold text-[#86DFF7]">({q.year})</span>
+              <div className={`font-bold text-white leading-tight ${q.tag ? 'text-[16px]' : 'text-[14px]'}`}>
+                {q.name} {q.year && <span className="font-semibold text-[#86DFF7]">({q.year})</span>}
               </div>
-              <div className="text-[12px] text-white/60 leading-tight mt-1">{q.role}</div>
+              <div className={`leading-tight mt-1 ${q.tag ? 'text-[14px] text-white/65' : 'text-[12px] text-white/60'}`}>{q.role}</div>
+              {q.tag && <div className="mt-1 text-[14px] font-semibold leading-tight text-[#86DFF7]">{q.tag}</div>}
             </div>
           </figcaption>
         </figure>
@@ -772,7 +795,7 @@ export function SponsorWall2026() {
 
 const TIERS_2027 = ['Platinum', 'Gold', 'Silver', 'Bronze'] as const;
 
-const TIER_COLOR = { Platinum: '#FFFFFF', Gold: '#C9A65A', Silver: '#D6DEE6', Bronze: '#C98B5E' } as const;
+export const TIER_COLOR = { Platinum: '#FFFFFF', Gold: '#C9A65A', Silver: '#D6DEE6', Bronze: '#C98B5E' } as const;
 
 /** Homepage version: one row per level, from the same list as /sponsors. */
 export function SponsorRows2027() {
@@ -831,23 +854,45 @@ export function SponsorRows2027() {
 /** The sponsors who have signed for 2027 so far, one row per tier. Empty tiers are skipped. */
 export function SponsorCards2027() {
   return (
-    <div className="flex flex-col gap-12 md:gap-14">
+    <div className="flex flex-col gap-[38px]">
       {TIERS_2027.map((tier) => {
         const list = SPONSORS_2027.filter((s) => s.tier === tier);
         if (list.length === 0) return null;
+        const color = TIER_COLOR[tier];
+        const big = tier === 'Platinum' || tier === 'Gold';
         return (
           <div key={tier}>
-            <h3 className="mb-5 text-center display uppercase text-[18px] md:text-[20px] font-medium text-[#EB3030]">
+            <h3 className="mb-[18px] text-center display uppercase text-[18px] md:text-[20px] font-medium" style={{ color }}>
               {tier}
             </h3>
             <div className="flex flex-wrap justify-center gap-5">
               {list.map((s) => (
-                <div key={s.logo.alt} className="w-full sm:w-[calc(50%-10px)] lg:w-[340px] text-center">
-                  <LogoCard logo={s.logo} className="h-[130px] md:h-[170px]" />
+                <a
+                  key={s.logo.alt}
+                  href={s.logo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group relative flex w-full items-center justify-center overflow-hidden rounded-3xl bg-[#06101a]/70 ${
+                    big ? 'h-[150px] sm:w-[520px] md:h-[190px]' : 'h-[130px] sm:w-[calc(50%-10px)] md:h-[140px] lg:w-[340px]'
+                  }`}
+                  style={{ border: `${big ? 2 : 1.5}px solid ${color}` }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={s.logo.src}
+                    alt={s.logo.alt}
+                    className="max-w-[70%] opacity-[0.88] transition-opacity group-hover:opacity-100"
+                    style={{ maxHeight: s.cardH, width: 'auto', filter: 'brightness(0) invert(1)' }}
+                  />
                   {s.returning && (
-                    <div className="mt-3 text-[13px] font-semibold text-white/65">Returning Sponsor 2026</div>
+                    <span
+                      className="absolute bottom-0 right-0 rounded-tl-[14px] px-4 py-[7px] text-[13px] font-bold text-[#03060d]"
+                      style={{ background: color }}
+                    >
+                      Returning
+                    </span>
                   )}
-                </div>
+                </a>
               ))}
             </div>
           </div>

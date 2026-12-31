@@ -61,23 +61,28 @@ export const SPONSORS_2027: {
   returning: boolean;
   /** Logo height in the homepage rows. */
   rowH: number;
+  /** Logo height in the cards on /sponsors. */
+  cardH: number;
 }[] = [
   {
     tier: 'Gold',
     logo: { src: '/assets/swishdm.webp', alt: 'Swish', h: 42, href: 'https://swishdm.com/' },
     rowH: 50,
+    cardH: 58,
     returning: true,
   },
   {
     tier: 'Silver',
     logo: { src: '/assets/meup.png', alt: 'MeUP', h: 30, href: 'https://meup.com/' },
     rowH: 32,
+    cardH: 34,
     returning: true,
   },
   {
     tier: 'Silver',
     logo: { src: '/figma-assets/sponsor-dynadot.png', alt: 'Dynadot', h: 40, href: 'https://www.dynadot.com/' },
     rowH: 40,
+    cardH: 42,
     returning: true,
   },
   {
@@ -85,12 +90,14 @@ export const SPONSORS_2027: {
     tier: 'Silver',
     logo: { src: '/assets/nozzle.webp', alt: 'Nozzle', h: 48, href: 'https://nozzle.io/' },
     rowH: 42,
+    cardH: 46,
     returning: false,
   },
   {
     tier: 'Bronze',
     logo: { src: '/assets/cloom-tech.webp', alt: 'Cloom Tech', h: 44, href: 'https://cloomtech.com/' },
     rowH: 40,
+    cardH: 46,
     returning: true,
   },
 ];

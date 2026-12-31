@@ -61,6 +61,7 @@ export function KingswayPlayer({
   poster,
   className = '',
   label,
+  ratio = '16 / 9',
 }: {
   /** The vendor's player id, from the embed snippet. */
   playerId: string;
@@ -68,6 +69,7 @@ export function KingswayPlayer({
   poster: string;
   className?: string;
   label?: string;
+  ratio?: string;
 }) {
   // The player SDK scans for [data-kingsway-player] once and then sets a flag on
   // window. Next swaps pages without reloading, so arriving here by clicking a
@@ -98,7 +100,7 @@ export function KingswayPlayer({
         aria-label={label}
         className={className}
         style={{
-          aspectRatio: '16 / 9',
+          aspectRatio: ratio,
           backgroundImage: `url('${poster}')`,
           backgroundSize: 'auto 100%',
           backgroundPosition: 'center',

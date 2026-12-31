@@ -11,7 +11,7 @@ export const EVENT = {
   tagline: 'The largest international SEO event in China',
   refundUntil: 'August 20, 2027',
   earlyBirdEnds: 'March 31, 2027',
-  firstSpeakers: 'The first 2027 speakers will be announced in March 2027.',
+  firstSpeakers: 'The first 2027 speakers will be announced in March 2027',
 } as const;
 
 export const SUPPORT_EMAIL = 'support@shenzhenseoconference.com';
@@ -311,21 +311,249 @@ export const FEATURED_2026 = [
 
 /* ─────────────────────────────── SPONSORSHIP ─────────────────────────────── */
 
-export type SponsorPackage = {
+type SponsorPhoto = { photo: string; alt: string; position?: string };
+
+export type SponsorPackage = SponsorPhoto & {
   name: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
   early: number;
   regular: number;
+  /** How many of this package exist in total. */
   slots: string;
-  booth: string;
-  intro: string;
-  warmIntros: string;
-  tickets: string;
-  vip: string;
+  forWho: string;
+  bullets: string[];
 };
 
 export const SPONSOR_PACKAGES: SponsorPackage[] = [
-  { name: 'Platinum', early: 32200, regular: 35000, slots: '2', booth: 'Premium, custom-designed', intro: '60 seconds', warmIntros: '10', tickets: '7', vip: '3' },
-  { name: 'Gold', early: 14720, regular: 16000, slots: '5', booth: 'Medium', intro: '20 seconds', warmIntros: '5', tickets: '5', vip: '2' },
-  { name: 'Silver', early: 8280, regular: 9000, slots: '10', booth: 'Small', intro: 'None', warmIntros: 'None', tickets: '3', vip: '1' },
-  { name: 'Bronze', early: 5520, regular: 6000, slots: '5', booth: 'No booth', intro: 'None', warmIntros: 'None', tickets: '2', vip: '1' },
+  {
+    name: 'Platinum',
+    early: 32200,
+    regular: 35000,
+    slots: '2',
+    forWho: 'For companies that want maximum visibility.',
+    bullets: [
+      'Custom-designed booth, 4 days',
+      '10 curated introductions',
+      '60 seconds on the main stage',
+      '45-second promotional video',
+      '7 tickets, 3 with VIP access',
+    ],
+    photo: '/assets/sponsors/booth-platinum.webp',
+    alt: 'A platinum sponsor booth with its team at the 2026 conference',
+    position: '50% 55%',
+  },
+  {
+    name: 'Gold',
+    early: 14720,
+    regular: 16000,
+    slots: '5',
+    forWho: 'For demos, leads and business conversations.',
+    bullets: [
+      'Medium booth, 4 days',
+      '5 curated introductions',
+      '20 seconds on the main stage',
+      '5 tickets, 2 with VIP access',
+    ],
+    photo: '/assets/sponsors/booth-gold.webp',
+    alt: 'The SwishDM team at their booth at the 2026 conference',
+    position: '50% 40%',
+  },
+  {
+    name: 'Silver',
+    early: 8280,
+    regular: 9000,
+    slots: '10',
+    forWho: 'For a physical presence on a smaller budget.',
+    bullets: ['Small booth, 4 days', 'Group thank-you on the main stage', '3 tickets, 1 with VIP access'],
+    photo: '/assets/sponsors/booth-silver.webp',
+    alt: 'Two people at the Dynadot booth at the 2026 conference',
+    position: '50% 45%',
+  },
+  {
+    name: 'Bronze',
+    early: 5520,
+    regular: 6000,
+    slots: '5',
+    forWho: 'For visibility without a booth.',
+    bullets: [
+      'Your logo on site, in the app and on screens',
+      'Group thank-you on the main stage',
+      '2 tickets, 1 with VIP access',
+    ],
+    photo: '/assets/sponsors/screen-bronze.webp',
+    alt: 'Sponsor logos on the main-stage screen at the 2026 conference',
+    position: '60% 50%',
+  },
+];
+
+/**
+ * The full comparison under the packages. Values go Platinum, Gold, Silver,
+ * Bronze. A dash means it is not included. Prices and spots are added from
+ * SPONSOR_PACKAGES.
+ */
+export const SPONSOR_COMPARISON: { group: string; rows: [string, [string, string, string, string]][] }[] = [
+  {
+    group: 'Booth, September 20–23',
+    rows: [
+      ['Booth, with production and setup', ['Custom-designed', 'Medium', 'Small', '–']],
+      ['Placement', ['High-traffic', 'Prominent', 'Standard', '–']],
+    ],
+  },
+  {
+    group: 'Meeting people',
+    rows: [
+      ['Curated introductions', ['10', '5', '–', '–']],
+      ['Sponsor meeting space', ['Priority access', 'If available', '–', '–']],
+      ['Sponsor tickets', ['7', '5', '3', '2']],
+      ['Of which with VIP access and one night at MGM Shenzhen', ['3', '2', '1', '1']],
+    ],
+  },
+  {
+    group: 'Visibility',
+    rows: [
+      ['Main-stage introduction by the host', ['60 seconds', '20 seconds', 'Group thank-you', 'Group thank-you']],
+      ['Promotional video', ['45 seconds', '–', '–', '–']],
+      ['Logo on website, sponsor wall, app and main-stage screens', ['Yes', 'Yes', 'Yes', 'Yes']],
+      ['Logo on selected presentation slides', ['Yes', 'Yes', '–', '–']],
+    ],
+  },
+  {
+    group: 'Support',
+    rows: [
+      ['Priority on exclusive partnerships', ['First', 'Second', '–', '–']],
+      ['Sponsor support and post-event report', ['Yes', 'Yes', 'Yes', 'Yes']],
+    ],
+  },
+];
+
+export type SponsorAddOn = SponsorPhoto & {
+  name: string;
+  when: string;
+  text: string;
+  early: number;
+  regular: number;
+  spots: string;
+};
+
+export const SPONSOR_ADD_ONS: SponsorAddOn[] = [
+  {
+    name: 'Side event booth',
+    when: 'September 19',
+    text: 'A small branded booth at the free half-day side event.',
+    early: 2300,
+    regular: 2500,
+    spots: '10 spots',
+    photo: '/assets/sponsors/side-event-booth.webp',
+    alt: 'Participants talking in the hallway of the 2026 side event',
+    position: '50% 72%',
+  },
+  {
+    name: 'Side event social',
+    when: 'September 19, evening',
+    text: 'Title sponsor of the evening social.',
+    early: 4600,
+    regular: 5000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/side-event-social.webp',
+    alt: 'Evening social under a white pavilion, 2026',
+    position: '50% 78%',
+  },
+  {
+    name: 'Welcome Networking',
+    when: 'September 20, evening',
+    text: 'Meet Deluxe and VIP attendees and speakers after the tours and workshops.',
+    early: 5520,
+    regular: 6000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/welcome-networking.webp',
+    alt: 'Participants raising a glass at the 2026 welcome evening',
+    position: '50% 40%',
+  },
+  {
+    name: 'Speaker Dinner',
+    when: 'September 21, evening',
+    text: 'Dinner with about 60 guests, a two-minute introduction and 1 VIP pass.',
+    early: 9200,
+    regular: 10000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/speaker-dinner.webp',
+    alt: 'Speakers talking before the 2026 speaker dinner',
+    position: '50% 32%',
+  },
+  {
+    name: 'Social Party',
+    when: 'September 21, evening',
+    text: 'The evening after the SEO Mastermind and Matchmaking.',
+    early: 5520,
+    regular: 6000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/social-party.webp',
+    alt: 'A group talking at a 2026 evening party',
+    position: '50% 40%',
+  },
+  {
+    name: 'Opening Party',
+    when: 'September 22, evening',
+    text: 'Title sponsor of a party open to all attendees.',
+    early: 9200,
+    regular: 10000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/opening-party.webp',
+    alt: 'Guests at the rooftop opening party with the Shenzhen skyline, 2026',
+    position: '50% 80%',
+  },
+  {
+    name: 'Closing Party',
+    when: 'September 23, evening',
+    text: 'Title sponsor of the last party at the main conference.',
+    early: 9200,
+    regular: 10000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/closing-party.webp',
+    alt: 'The 2026 closing party on an open-air terrace at night',
+    position: '50% 60%',
+  },
+  {
+    name: 'VIP Networking Day',
+    when: 'September 24',
+    text: 'A two-minute introduction and 2 VIP passes at MGM Shenzhen.',
+    early: 16560,
+    regular: 18000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/vip-day.webp',
+    alt: 'VIP dinner outside MGM Shenzhen, 2026',
+    position: '50% 60%',
+  },
+  {
+    name: 'Registration',
+    when: 'At check-in',
+    text: 'Your logo on the check-in backdrop and signs.',
+    early: 5520,
+    regular: 6000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/registration.webp',
+    alt: 'Participants checking in at the 2026 registration backdrop',
+    position: '50% 30%',
+  },
+  {
+    name: 'Lanyards',
+    when: 'All week',
+    text: 'Your logo on the official lanyards everyone wears.',
+    early: 5520,
+    regular: 6000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/lanyards.webp',
+    alt: 'Official conference lanyards, 2026',
+    position: '50% 50%',
+  },
+  {
+    name: 'Refreshments',
+    when: 'September 22–23',
+    text: 'Your brand on 1,000 water bottle labels and 500 coasters.',
+    early: 5520,
+    regular: 6000,
+    spots: '1 sponsor',
+    photo: '/assets/sponsors/refreshments.webp',
+    alt: 'Participants at a table with bottled water, 2026',
+    position: '50% 100%',
+  },
 ];
