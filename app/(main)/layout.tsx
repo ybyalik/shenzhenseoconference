@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import '../globals.css'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 import StickyCTA from '@/components/sticky-cta'
@@ -45,6 +46,7 @@ export default function MainLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <GoogleAnalytics />
         <QueryClientProvider>
           <TooltipProvider>
             <div className="flex flex-col min-h-screen">

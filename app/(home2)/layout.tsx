@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Bebas_Neue, DM_Sans } from 'next/font/google'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import { Toaster } from '@/components/ui/toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QueryClientProvider } from '@/components/providers/query-client-provider'
@@ -51,6 +52,7 @@ export default function Home2RootLayout({
   return (
     <html lang="en">
       <body className={`${bebas.variable} ${dmSans.variable} bg-[#020f1a] text-white`}>
+        <GoogleAnalytics />
         <QueryClientProvider>
           <TooltipProvider>
             {/* Navigation - transparent over hero */}

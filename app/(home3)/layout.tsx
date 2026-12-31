@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Sora } from 'next/font/google'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import { Toaster } from '@/components/ui/toaster'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QueryClientProvider } from '@/components/providers/query-client-provider'
@@ -33,6 +34,7 @@ export default function Home3RootLayout({
   return (
     <html lang="en">
       <body className={`${sora.variable} bg-white text-[#020725]`} style={{ fontFamily: 'var(--font-sora), sans-serif' }}>
+        <GoogleAnalytics />
         <QueryClientProvider>
           <TooltipProvider>
             <Nav />

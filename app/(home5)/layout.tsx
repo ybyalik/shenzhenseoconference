@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Unbounded } from 'next/font/google';
+import { GoogleAnalytics } from '@/components/google-analytics';
 import { EVENT } from '@/lib/event-2027';
 import { pageMeta } from '@/lib/seo';
 import '../globals.css';
@@ -30,6 +31,7 @@ export default function Home5Layout({ children }: { children: React.ReactNode })
   return (
     <html lang="en">
       <body className={`${unbounded.variable} home5-root`}>
+        <GoogleAnalytics />
         {children}
       </body>
     </html>

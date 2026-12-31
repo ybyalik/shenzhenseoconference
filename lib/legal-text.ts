@@ -151,7 +151,7 @@ If you join our WeChat or WhatsApp groups, other members can see your account na
 
 ## Cookies
 
-We do not use advertising or tracking cookies on this website. Our ticket checkout (Luma) and our videos (YouTube) are run by other companies. They may set their own cookies when you buy a ticket or play a video. You can block or delete cookies in your browser.
+We do not use advertising cookies. We use Google Analytics to count visits and see which pages people read. It sets its own cookies. Our ticket checkout (Luma) and our videos (YouTube) are run by other companies. They may set their own cookies when you buy a ticket or play a video. You can block or delete cookies in your browser.
 
 ## Where Your Data Goes
 
