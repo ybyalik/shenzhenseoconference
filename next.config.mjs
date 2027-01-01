@@ -28,6 +28,14 @@ const nextConfig = {
   allowedDevOrigins: ['localhost', '127.0.0.1'],
   async redirects() {
     return [
+      // One address for everything: www goes to the same page without www.
+      // Form posts and page files are left alone, for people who still have a www page open.
+      {
+        source: '/:path((?!api/|_next/).*)',
+        has: [{ type: 'host', value: 'www.shenzhenseoconference.com' }],
+        destination: 'https://shenzhenseoconference.com/:path',
+        statusCode: 301,
+      },
       {
         source: '/plan-your-trip',
         destination: '/visit-shenzhen',

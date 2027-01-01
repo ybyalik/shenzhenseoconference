@@ -56,6 +56,24 @@ const PLAYER_SDK_SRC = 'https://websdk.kingswayvideo.com/vod-player/latest/vod-p
 /** Same one-shot pattern as the list widgets, under a different name. */
 const PLAYER_INIT_FLAG = '__KINGSWAY_EMBED_INIT_DONE__';
 
+let scanTimer: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * Makes the player script look for [data-kingsway-player] boxes. It looks once,
+ * sets a flag and then refuses, so the flag is cleared and the script runs again.
+ * Players that appear together share one run.
+ */
+function scanForPlayers() {
+  clearTimeout(scanTimer);
+  scanTimer = setTimeout(() => {
+    delete (window as unknown as Record<string, unknown>)[PLAYER_INIT_FLAG];
+    const script = document.createElement('script');
+    script.src = PLAYER_SDK_SRC;
+    script.onload = () => script.remove();
+    document.head.appendChild(script);
+  }, 0);
+}
+
 export function KingswayPlayer({
   playerId,
   poster,
@@ -71,45 +89,24 @@ export function KingswayPlayer({
   label?: string;
   ratio?: string;
 }) {
-  // The player SDK scans for [data-kingsway-player] once and then sets a flag on
-  // window. Next swaps pages without reloading, so arriving here by clicking a
-  // link would leave the video unbuilt until a manual refresh. Clearing the flag
-  // and running the script again makes it rescan. Same fix as the carousels.
-  useEffect(() => {
-    const w = window as unknown as Record<string, unknown>;
-    if (!w[PLAYER_INIT_FLAG]) return;
-
-    delete w[PLAYER_INIT_FLAG];
-
-    const script = document.createElement('script');
-    script.src = PLAYER_SDK_SRC;
-    script.defer = true;
-    document.head.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
-  }, []);
+  useEffect(scanForPlayers, []);
 
   return (
-    <>
-      <div
-        data-kingsway-player={playerId}
-        data-width="100%"
-        data-height="100%"
-        aria-label={label}
-        className={className}
-        style={{
-          aspectRatio: ratio,
-          backgroundImage: `url('${poster}')`,
-          backgroundSize: 'auto 100%',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          backgroundColor: '#000',
-        }}
-      />
-      <Script id="kingsway-vod-player" src={PLAYER_SDK_SRC} strategy="afterInteractive" />
-    </>
+    <div
+      data-kingsway-player={playerId}
+      data-width="100%"
+      data-height="100%"
+      aria-label={label}
+      className={className}
+      style={{
+        aspectRatio: ratio,
+        backgroundImage: `url('${poster}')`,
+        backgroundSize: 'auto 100%',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#000',
+      }}
+    />
   );
 }
 
